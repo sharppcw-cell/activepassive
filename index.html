@@ -71,6 +71,38 @@
       border: 3px solid #fde68a;
       box-shadow: 0 10px 0 #fcd34d, 0 22px 40px rgba(30, 58, 95, 0.14);
     }
+    .owl-stage {
+      width: 112px; height: 102px; margin: 0 auto 4px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .owl-svg { width: 112px; height: 102px; overflow: visible; filter: drop-shadow(0 6px 8px rgba(30,58,95,0.16)); }
+    .owl-wing {
+      transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: center;
+    }
+    #wingLeft { transform-origin: 26px 64px; }
+    #wingRight { transform-origin: 94px 64px; }
+    /* Default: wings down at sides */
+    .owl-svg #wingLeft { transform: translate(0, 0) rotate(0deg); }
+    .owl-svg #wingRight { transform: translate(0, 0) rotate(0deg); }
+    /* Covering BOTH eyes when typing password */
+    .owl-svg.hide-both #wingLeft { transform: translate(16px, -28px) rotate(-52deg); }
+    .owl-svg.hide-both #wingRight { transform: translate(-16px, -28px) rotate(52deg); }
+    /* Peeking: right wing stays down, left wing covers left eye (or vice versa) */
+    .owl-svg.peek-one #wingLeft { transform: translate(16px, -28px) rotate(-52deg); }
+    .owl-svg.peek-one #wingRight { transform: translate(-6px, 4px) rotate(12deg); }
+
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap .code-input { padding-right: 46px; }
+    .pw-toggle {
+      position: absolute; right: 8px;
+      width: 34px; height: 34px; border: none; border-radius: 10px;
+      background: #e2e8f0; color: #1e3a5f; font-size: 1.05rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s ease;
+    }
+    .pw-toggle:hover { background: #cbd5e1; }
+
     .splash-owl {
       font-size: 3.4rem; line-height: 1; margin-bottom: 6px;
       filter: drop-shadow(0 6px 6px rgba(0,0,0,0.12));
@@ -420,13 +452,52 @@
   <!-- ================= LOGIN SPLASH ================= -->
   <div class="splash" id="splashScreen">
     <div class="splash-card">
-      <div class="splash-owl">🦉</div>
+      <div class="owl-stage">
+        <svg class="owl-svg" id="loginOwl" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-label="JD Owl Mascot">
+          <!-- Body -->
+          <ellipse cx="60" cy="68" rx="34" ry="34" fill="#8d5524"/>
+          <ellipse cx="60" cy="76" rx="22" ry="22" fill="#f3e5ab"/>
+          <!-- Belly feathers -->
+          <path d="M49 69 Q53 74 57 69 M63 69 Q67 74 71 69 M56 79 Q60 84 64 79" stroke="#d4a373" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <!-- Ears / Tufts -->
+          <path d="M32 38 L26 20 L46 31 Z" fill="#6f4119"/>
+          <path d="M88 38 L94 20 L74 31 Z" fill="#6f4119"/>
+          <!-- Head -->
+          <ellipse cx="60" cy="44" rx="31" ry="26" fill="#a4642c"/>
+          <!-- Eye sockets -->
+          <circle cx="46" cy="43" r="13" fill="#ffffff" stroke="#6f4119" stroke-width="2"/>
+          <circle cx="74" cy="43" r="13" fill="#ffffff" stroke="#6f4119" stroke-width="2"/>
+          <!-- Pupils -->
+          <circle cx="46" cy="43" r="5.5" fill="#1e293b"/>
+          <circle cx="74" cy="43" r="5.5" fill="#1e293b"/>
+          <circle cx="48" cy="41" r="2" fill="#ffffff"/>
+          <circle cx="76" cy="41" r="2" fill="#ffffff"/>
+          <!-- Beak -->
+          <path d="M54 51 L66 51 L60 61 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.2" stroke-linejoin="round"/>
+          <!-- Feet -->
+          <ellipse cx="47" cy="101" rx="8" ry="4" fill="#f59e0b"/>
+          <ellipse cx="73" cy="101" rx="8" ry="4" fill="#f59e0b"/>
+          <!-- Wings (animated over eyes) -->
+          <g class="owl-wing" id="wingLeft">
+            <path d="M31 49 C12 52, 8 78, 22 92 C28 96, 36 86, 35 68 Z" fill="#6f4119" stroke="#532f11" stroke-width="1.8"/>
+          </g>
+          <g class="owl-wing" id="wingRight">
+            <path d="M89 49 C108 52, 112 78, 98 92 C92 96, 84 86, 85 68 Z" fill="#6f4119" stroke="#532f11" stroke-width="1.8"/>
+          </g>
+        </svg>
+      </div>
       <div class="splash-badge">JD Coaching &bull; Interactive Lab</div>
       <h2 class="splash-title">Welcome to JD</h2>
-      <p class="splash-sub">English Learning Hub &bull; <span id="splashTotalQ">33000+</span> Questions<br/>12 Tenses &times; 4 Types + Active-Passive</p>
+      <p class="splash-sub">English Learning Hub</p>
       <div class="code-box">
         <label for="studentCodeInput">🔐 Student Access Code</label>
-        <input type="text" id="studentCodeInput" class="code-input" placeholder="Enter Code" autocomplete="off" onkeydown="if(event.key==='Enter') verifyAndOpen()" />
+        <div class="pw-wrap">
+          <input type="password" id="studentCodeInput" class="code-input" placeholder="Enter Code" autocomplete="off"
+            onfocus="updateOwlPose(true)"
+            onblur="setTimeout(() => updateOwlPose(false), 120)"
+            onkeydown="if(event.key==='Enter') verifyAndOpen()" />
+          <button type="button" class="pw-toggle" id="pwToggleBtn" onclick="toggleCodeVisibility()" title="Show / Hide Code">👁️</button>
+        </div>
       </div>
       <p class="auth-msg" id="authMsg"></p>
       <button class="open-btn" id="openGameBtn" onclick="verifyAndOpen()">Open Karen &rarr;</button>
@@ -715,12 +786,38 @@ function goHomeHub() {
   updateUIStats();
 }
 
+
+let isCodeShown = false;
+function updateOwlPose(isFocused) {
+  const owl = document.getElementById("loginOwl");
+  if (!owl) return;
+  owl.classList.remove("hide-both", "peek-one");
+  if (isCodeShown) {
+    owl.classList.add("peek-one");
+  } else if (isFocused) {
+    owl.classList.add("hide-both");
+  }
+}
+
+function toggleCodeVisibility() {
+  const inp = document.getElementById("studentCodeInput");
+  const btn = document.getElementById("pwToggleBtn");
+  isCodeShown = !isCodeShown;
+  inp.type = isCodeShown ? "text" : "password";
+  btn.textContent = isCodeShown ? "🙈" : "👁️";
+  updateOwlPose(document.activeElement === inp);
+}
+
 function replayIntro() {
   const splash = document.getElementById("splashScreen");
   splash.style.display = "flex";
   void splash.offsetWidth;
   splash.classList.remove("hide");
   document.getElementById("studentCodeInput").value = "";
+  isCodeShown = false;
+  document.getElementById("studentCodeInput").type = "password";
+  const ptb = document.getElementById("pwToggleBtn"); if (ptb) ptb.textContent = "👁️";
+  updateOwlPose(false);
   setAuthMsg("");
 }
 
@@ -772,11 +869,20 @@ async function syncProgressToFirebase() {
   } catch (e) {}
 }
 
-/* ================= SMART ERROR EXPLAINER (Hindi Reason) ================= */
+/* ================= HELPERS & SMART ERROR EXPLAINER ================= */
 function escapeHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function escapeJs(s){ return String(s).replace(/'/g,"\\'"); }
+const norm = s => s.toLowerCase().replace(/[.?!,'’"]/g, "").replace(/\s+/g, " ").trim();
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+// Fix proper-noun capitalization when placed after helping verbs (e.g. "Will Sita...", "Does Ram...")
+const lowSub = a => (a === "I" || a === "Ram" || a === "Sita") ? a : a.toLowerCase();
 
-function explainMistake(userRaw, expectedRaw, item) {
+function explainMistake(userRaw, expectedRaw, item, isMcq = false) {
+  if (isMcq) {
+    const stLbl = STYPE_LABELS[item.stype] || "Affirmative";
+    return `आपने जो ऑप्शन चुना वह '${item.tag} (${stLbl})' के नियम से मैच नहीं करता। सही फॉर्मूला है: ${item.hint}`;
+  }
+
   const u = norm(userRaw);
   const e = norm(expectedRaw);
   if (!u) return "आपने उत्तर बॉक्स खाली छोड़ दिया। सही उत्तर ऊपर दिया गया है।";
@@ -786,13 +892,20 @@ function explainMistake(userRaw, expectedRaw, item) {
   const extra = uWords.filter(w => !eWords.includes(w));
   const missing = eWords.filter(w => !uWords.includes(w));
 
+  // If typed sentence is completely different (more than half words differ), give tense rule instead of 'the' error
+  const commonCount = uWords.filter(w => eWords.includes(w)).length;
+  if (eWords.length > 0 && commonCount / eWords.length < 0.45) {
+    const stLbl = STYPE_LABELS[item.stype] || "Affirmative";
+    return `आपका वाक्य '${item.tag} (${stLbl})' के सही फॉर्मूले से काफ़ी अलग है। कृपया ऊपर दिया गया फॉर्मूला देखकर बनाएँ।`;
+  }
+
   // 1. Extra 'the' before sports/games
   const sports = ["cricket", "football", "hockey", "chess", "badminton", "tennis", "kabaddi"];
   if (extra.includes("the") && eWords.some(w => sports.includes(w))) {
     const sp = eWords.find(w => sports.includes(w));
     return `खेलों के नाम (जैसे '${sp}') के साथ 'the' (article) नहीं लगाया जाता।`;
   }
-  // 2. Extra 'the' / 'a' / 'an'
+  // 2. Extra/missing 'the' / 'a' / 'an'
   if (extra.includes("the") && !eWords.includes("the")) {
     return `इस वाक्य में 'the' लगाने की ज़रूरत नहीं है (extra 'the' हटाएँ)।`;
   }
@@ -818,10 +931,10 @@ function explainMistake(userRaw, expectedRaw, item) {
   if (extra.some(w => pastHv.includes(w)) && missing.some(w => preHv.includes(w))) {
     return `यह वाक्य Present (वर्तमान काल) का है, इसलिए was/were की जगह is/am/are लगेगा।`;
   }
-  if (extra.includes("is") && missing.includes("are") || extra.includes("are") && missing.includes("is")) {
+  if ((extra.includes("is") && missing.includes("are")) || (extra.includes("are") && missing.includes("is"))) {
     return `एकवचन (singular) के साथ 'is' और बहुवचन (plural) के साथ 'are' लगता है।`;
   }
-  if (extra.includes("was") && missing.includes("were") || extra.includes("were") && missing.includes("was")) {
+  if ((extra.includes("was") && missing.includes("were")) || (extra.includes("were") && missing.includes("was"))) {
     return `एकवचन (singular) के साथ 'was' और बहुवचन (plural) के साथ 'were' लगता है।`;
   }
   // 5. Passive 'being' / 'been' / 'by'
@@ -848,10 +961,6 @@ function explainMistake(userRaw, expectedRaw, item) {
 }
 
 /* ================= 12 TENSES x 4 SENTENCE TYPES + ACCURATE HINDI ================= */
-const norm = s => s.toLowerCase().replace(/[.?!,'’"]/g, "").replace(/\s+/g, " ").trim();
-const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const lowSub = a => a === "I" ? "I" : a.toLowerCase();
-
 const SUBS = [
   { a:"He", p:"him", n:"s", hi:"वह", hiNe:"उसने", g:"m", lvl:"1-5" },
   { a:"She", p:"her", n:"s", hi:"वह", hiNe:"उसने", g:"f", lvl:"1-5" },
@@ -945,17 +1054,18 @@ const STYPE_LABELS = { AFF:"Affirmative", NEG:"Negative", INT:"Interrogative", I
 const BANK = [];
 
 function addTenseSet(s, v, o, lvl, tag, enForms, hiForms, hints, hasPassive, pForms, pHints) {
+  const sid = `${s.a}|${v.base}|${o.o}`;
   for (const st of ["AFF", "NEG", "INT", "INTNEG"]) {
-    BANK.push({ cat:"H2E", lvl, stype:st, tag, prompt:`Translate into English (${STYPE_LABELS[st]}):`, q:hiForms[st], hi:"", a:enForms[st], hint:hints[st] });
+    BANK.push({ cat:"H2E", lvl, stype:st, tag, sid, prompt:`Translate into English (${STYPE_LABELS[st]}):`, q:hiForms[st], hi:"", a:enForms[st], hint:hints[st] });
   }
-  BANK.push({ cat:"E2E", lvl, stype:"NEG", tag:`${tag} (→ Negative)`, prompt:`Change into Negative (${tag}):`, q:enForms.AFF, hi:hiForms.NEG, a:enForms.NEG, hint:hints.NEG });
-  BANK.push({ cat:"E2E", lvl, stype:"INT", tag:`${tag} (→ Interrogative)`, prompt:`Change into Interrogative (${tag}):`, q:enForms.AFF, hi:hiForms.INT, a:enForms.INT, hint:hints.INT });
-  BANK.push({ cat:"E2E", lvl, stype:"INTNEG", tag:`${tag} (→ Int. Negative)`, prompt:`Change into Interrogative Negative (${tag}):`, q:enForms.AFF, hi:hiForms.INTNEG, a:enForms.INTNEG, hint:hints.INTNEG });
+  BANK.push({ cat:"E2E", lvl, stype:"NEG", tag:`${tag} (→ Negative)`, sid, prompt:`Change into Negative (${tag}):`, q:enForms.AFF, hi:hiForms.NEG, a:enForms.NEG, hint:hints.NEG });
+  BANK.push({ cat:"E2E", lvl, stype:"INT", tag:`${tag} (→ Interrogative)`, sid, prompt:`Change into Interrogative (${tag}):`, q:enForms.AFF, hi:hiForms.INT, a:enForms.INT, hint:hints.INT });
+  BANK.push({ cat:"E2E", lvl, stype:"INTNEG", tag:`${tag} (→ Int. Negative)`, sid, prompt:`Change into Interrogative Negative (${tag}):`, q:enForms.AFF, hi:hiForms.INTNEG, a:enForms.INTNEG, hint:hints.INTNEG });
   if (hasPassive && pForms) {
-    BANK.push({ cat:"AP", lvl, stype:"AFF", tag, prompt:"Convert into Passive Voice:", q:enForms.AFF, hi:hiForms.AFF, a:pForms.AFF, hint:pHints.AFF });
-    BANK.push({ cat:"AP", lvl, stype:"NEG", tag, prompt:"Convert into Passive Voice (Negative):", q:enForms.NEG, hi:hiForms.NEG, a:pForms.NEG, hint:pHints.NEG });
-    BANK.push({ cat:"AP", lvl, stype:"INT", tag, prompt:"Convert into Passive Voice (Interrogative):", q:enForms.INT, hi:hiForms.INT, a:pForms.INT, hint:pHints.INT });
-    BANK.push({ cat:"AP", lvl, stype:"INTNEG", tag, prompt:"Convert into Passive Voice (Int. Negative):", q:enForms.INTNEG, hi:hiForms.INTNEG, a:pForms.INTNEG, hint:pHints.INTNEG });
+    BANK.push({ cat:"AP", lvl, stype:"AFF", tag, sid, prompt:"Convert into Passive Voice:", q:enForms.AFF, hi:hiForms.AFF, a:pForms.AFF, hint:pHints.AFF });
+    BANK.push({ cat:"AP", lvl, stype:"NEG", tag, sid, prompt:"Convert into Passive Voice (Negative):", q:enForms.NEG, hi:hiForms.NEG, a:pForms.NEG, hint:pHints.NEG });
+    BANK.push({ cat:"AP", lvl, stype:"INT", tag, sid, prompt:"Convert into Passive Voice (Interrogative):", q:enForms.INT, hi:hiForms.INT, a:pForms.INT, hint:pHints.INT });
+    BANK.push({ cat:"AP", lvl, stype:"INTNEG", tag, sid, prompt:"Convert into Passive Voice (Int. Negative):", q:enForms.INTNEG, hi:hiForms.INTNEG, a:pForms.INTNEG, hint:pHints.INTNEG });
   }
 }
 
@@ -1093,7 +1203,7 @@ const BOARD_PYQ = [
 ];
 BANK.push(...BOARD_PYQ);
 
-document.getElementById("splashTotalQ").textContent = BANK.length.toLocaleString("en-IN") + "+";
+const stq = document.getElementById("splashTotalQ"); if (stq) stq.textContent = BANK.length.toLocaleString("en-IN") + "+";
 document.getElementById("hubTotalCount").textContent = BANK.length.toLocaleString("en-IN");
 document.getElementById("cntH2E").textContent = BANK.filter(x=>x.cat==="H2E").length.toLocaleString("en-IN") + " Questions";
 document.getElementById("cntE2E").textContent = BANK.filter(x=>x.cat==="E2E").length.toLocaleString("en-IN") + " Questions";
@@ -1208,13 +1318,23 @@ function renderCurrent() {
   if (style === "MCQ" && current) buildMCQ();
 }
 
+// Smart MCQ builder: prefers distractors with the SAME sentence (sid) so students practice the exact tense/rule!
 function buildMCQ() {
   const grid = document.getElementById("mcqGrid");
   grid.innerHTML = "";
   const opts = [current.a];
-  const same = BANK.filter(x => x.cat === current.cat && x.a !== current.a);
-  while (opts.length < 4 && same.length > 0) {
-    const p = same[Math.floor(Math.random() * same.length)].a;
+
+  if (current.sid) {
+    const sameSid = BANK.filter(x => x.cat === current.cat && x.sid === current.sid && x.a !== current.a);
+    sameSid.sort(() => Math.random() - 0.5);
+    for (const item of sameSid) {
+      if (opts.length >= 4) break;
+      if (!opts.includes(item.a)) opts.push(item.a);
+    }
+  }
+  const sameCat = BANK.filter(x => x.cat === current.cat && x.a !== current.a);
+  while (opts.length < 4 && sameCat.length > 0) {
+    const p = sameCat[Math.floor(Math.random() * sameCat.length)].a;
     if (!opts.includes(p)) opts.push(p);
   }
   opts.sort(() => Math.random() - 0.5);
@@ -1233,14 +1353,14 @@ function showFeedbackHtml(html, kind) {
   fb.style.display = "block";
 }
 
-function recordResult(isOk, userText) {
+function recordResult(isOk, userText, isMcq = false) {
   attemptCount++;
   if (isOk) {
     correctCount++; score += 10 + Math.min(streak * 2, 20); streak++;
     showFeedbackHtml(`✅ Correct! <strong>${escapeHtml(current.a)}</strong>`, "ok");
   } else {
     streak = 0;
-    const reason = explainMistake(userText, current.a, current);
+    const reason = explainMistake(userText, current.a, current, isMcq);
     mistakes.unshift({ q: current.q, yours: userText || "(blank)", right: current.a, tag: current.tag, reason });
     showFeedbackHtml(
       `❌ Galat! <strong>Sahi jawab:</strong> ${escapeHtml(current.a)}<br/>` +
@@ -1256,7 +1376,7 @@ function checkTyped() {
   if (!current || answeredCurrent) return;
   const userRaw = document.getElementById("userInput").value.trim();
   const isOk = norm(userRaw) === norm(current.a);
-  answeredCurrent = true; recordResult(isOk, userRaw);
+  answeredCurrent = true; recordResult(isOk, userRaw, false);
 }
 
 function checkMCQ(btn, opt) {
@@ -1268,7 +1388,7 @@ function checkMCQ(btn, opt) {
     else if (b === btn && !isOk) b.classList.add("wrong");
     b.disabled = true;
   });
-  recordResult(isOk, opt);
+  recordResult(isOk, opt, true);
 }
 
 function showHint() { if (current) showFeedbackHtml(`💡 Hint (${escapeHtml(current.tag)} - ${escapeHtml(STYPE_LABELS[current.stype] || "")}): ${escapeHtml(current.hint)}`, "hint"); }
