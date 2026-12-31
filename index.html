@@ -404,6 +404,43 @@
     .mistakes-panel { margin-top: 18px; border-top: 2px dashed #e2e8f0; padding-top: 12px; }
     .mistake-item { font-size: 0.86rem; padding: 10px 12px; border: 1.5px solid #e2e8f0; border-radius: 14px; margin-bottom: 8px; background: #f8fafc; }
 
+    /* ================= STUDENT PROFILE MODAL ================= */
+    .prof-avatar-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .prof-avatar {
+      width: 96px; height: 96px; border-radius: 50%;
+      border: 3px solid #60a5fa; background: #1e293b;
+      object-fit: cover; display: flex; align-items: center; justify-content: center;
+      font-size: 2.6rem; overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    }
+    .prof-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prof-photo-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .prof-photo-btn {
+      padding: 8px 14px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.28);
+      background: #1e3a5f; color: #ffffff; font-weight: 800; font-size: 0.82rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .prof-photo-btn.cam { background: #2563eb; border-color: #60a5fa; }
+    .prof-photo-btn.gal { background: #059669; border-color: #34d399; }
+    .prof-label { display: block; font-size: 0.78rem; font-weight: 700; color: #cbd5e1; margin: 0 0 4px 2px; }
+    .hub-mini-avatar {
+      width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
+      border: 1.5px solid #0284c7; vertical-align: middle; margin-right: 4px;
+    }
+    .admin-prof-box {
+      display: flex; gap: 12px; align-items: center;
+      background: rgba(30,41,59,0.75); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
+    }
+    .admin-prof-img {
+      width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+      border: 2px solid #60a5fa; flex-shrink: 0; background: #0f172a;
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+    }
+
     /* ================= MODALS ================= */
     .modal-ov {
       position: fixed; inset: 0; z-index: 10050; display: none;
@@ -512,7 +549,7 @@
         <button class="clay-icon-btn" title="Login Screen" onclick="replayIntro()">🏠</button>
         <div class="top-right-btns">
           <button class="clay-admin-btn" onclick="openAdminModal()">🔑 Admin</button>
-          <button class="clay-icon-btn" title="My Progress" onclick="openMyProgressModal()">⚙️</button>
+          <button class="clay-icon-btn" title="Student Profile & Settings" onclick="openProfileModal()">⚙️</button>
         </div>
       </div>
 
@@ -707,6 +744,74 @@
     </div>
   </div>
 
+  <!-- ================= STUDENT PROFILE & SETTINGS MODAL ================= -->
+  <div class="modal-ov" id="profileModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>⚙️ Student Profile & Settings</h3>
+        <button class="close-x" onclick="closeProfileModal()">✕</button>
+      </div>
+
+      <div class="prof-avatar-wrap">
+        <div class="prof-avatar" id="profAvatarPreview">👤</div>
+        <div class="prof-photo-btns">
+          <button type="button" class="prof-photo-btn cam" onclick="document.getElementById('profCameraInput').click()">📷 Camera</button>
+          <button type="button" class="prof-photo-btn gal" onclick="document.getElementById('profGalleryInput').click()">🖼️ Gallery</button>
+        </div>
+        <input type="file" id="profCameraInput" accept="image/*" capture="user" style="display:none;" onchange="handleProfilePhoto(this)" />
+        <input type="file" id="profGalleryInput" accept="image/*" style="display:none;" onchange="handleProfilePhoto(this)" />
+      </div>
+
+      <label class="prof-label">Student Name (पूरा नाम)</label>
+      <input type="text" id="profName" class="admin-input" placeholder="e.g. Ram Sharma" />
+
+      <div class="admin-row">
+        <div>
+          <label class="prof-label">Class (कक्षा)</label>
+          <select id="profClass" class="admin-input">
+            <option value="">Select Class</option>
+            <option value="1">Class 1</option>
+            <option value="2">Class 2</option>
+            <option value="3">Class 3</option>
+            <option value="4">Class 4</option>
+            <option value="5">Class 5</option>
+            <option value="6">Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8">Class 8</option>
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+            <option value="11">Class 11</option>
+            <option value="12">Class 12</option>
+          </select>
+        </div>
+        <div>
+          <label class="prof-label">Mobile Number</label>
+          <input type="tel" id="profPhone" class="admin-input" placeholder="10-digit mobile" maxlength="10" />
+        </div>
+      </div>
+
+      <div class="admin-row">
+        <div>
+          <label class="prof-label">Father's Name (पिता का नाम)</label>
+          <input type="text" id="profFather" class="admin-input" placeholder="Father's name" />
+        </div>
+        <div>
+          <label class="prof-label">Mother's Name (माता का नाम)</label>
+          <input type="text" id="profMother" class="admin-input" placeholder="Mother's name" />
+        </div>
+      </div>
+
+      <label class="prof-label">School Name (विद्यालय का नाम)</label>
+      <input type="text" id="profSchool" class="admin-input" placeholder="e.g. JD Public School" />
+
+      <label class="prof-label">Address / Village (पता)</label>
+      <input type="text" id="profAddress" class="admin-input" placeholder="Village / Colony / City" />
+
+      <p id="profMsg" style="min-height:18px;margin:0 0 8px;font-size:0.84rem;color:#86efac;font-weight:700;text-align:center;"></p>
+      <button class="admin-btn green" id="profSaveBtn" onclick="saveStudentProfile()">💾 Save Profile</button>
+    </div>
+  </div>
+
   <!-- ================= ADMIN MODAL (PIN: 989798) ================= -->
   <div class="modal-ov" id="adminModal">
     <div class="modal-card">
@@ -844,6 +949,7 @@ async function verifyAndOpen() {
     }
     localStorage.setItem("jd_ap_last_code", code);
     showHub(student.name || "Student", code);
+    loadStudentProfile(code, student);
     syncProgressToFirebase();
   } catch (err) {
     setAuthMsg("Internet ya Firebase connection check karein.");
@@ -1438,6 +1544,146 @@ function openMyProgressModal() {
 }
 
 /* ================= ADMIN PANEL (989798) ================= */
+
+let CURRENT_PROFILE = {};
+
+function openProfileModal() {
+  document.getElementById("profMsg").textContent = "";
+  const p = CURRENT_PROFILE || {};
+  document.getElementById("profName").value = p.name || ACTIVE_STUDENT_NAME || "";
+  document.getElementById("profClass").value = p.className || "";
+  document.getElementById("profPhone").value = p.phone || "";
+  document.getElementById("profFather").value = p.fatherName || "";
+  document.getElementById("profMother").value = p.motherName || "";
+  document.getElementById("profSchool").value = p.school || "";
+  document.getElementById("profAddress").value = p.address || "";
+  renderProfAvatar(p.photo || "");
+  document.getElementById("profileModal").classList.add("open");
+}
+
+function closeProfileModal() {
+  document.getElementById("profileModal").classList.remove("open");
+}
+
+function renderProfAvatar(dataUrl) {
+  const el = document.getElementById("profAvatarPreview");
+  if (dataUrl) {
+    el.innerHTML = `<img src="${dataUrl}" alt="Student Photo" />`;
+  } else {
+    el.textContent = "👤";
+  }
+}
+
+function handleProfilePhoto(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      const maxSize = 220;
+      let w = img.width, h = img.height;
+      if (w > h) { if (w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; } }
+      else { if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; } }
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      const compressed = canvas.toDataURL("image/jpeg", 0.72);
+      CURRENT_PROFILE.photo = compressed;
+      renderProfAvatar(compressed);
+      document.getElementById("profMsg").style.color = "#93c5fd";
+      document.getElementById("profMsg").textContent = "Photo selected! Ab Save Profile dabayein.";
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+  input.value = "";
+}
+
+async function saveStudentProfile() {
+  const btn = document.getElementById("profSaveBtn");
+  const msgEl = document.getElementById("profMsg");
+  const name = document.getElementById("profName").value.trim();
+  const className = document.getElementById("profClass").value;
+  const phone = document.getElementById("profPhone").value.trim();
+  const fatherName = document.getElementById("profFather").value.trim();
+  const motherName = document.getElementById("profMother").value.trim();
+  const school = document.getElementById("profSchool").value.trim();
+  const address = document.getElementById("profAddress").value.trim();
+
+  if (!name) {
+    msgEl.style.color = "#fca5a5";
+    msgEl.textContent = "Kripya apna Naam zaroor likhein.";
+    return;
+  }
+
+  CURRENT_PROFILE = {
+    name, className, phone, fatherName, motherName, school, address,
+    photo: CURRENT_PROFILE.photo || ""
+  };
+  ACTIVE_STUDENT_NAME = name;
+  localStorage.setItem("jd_ap_profile_" + (ACTIVE_STUDENT_CODE || "LOCAL"), JSON.stringify(CURRENT_PROFILE));
+  applyProfileToHub();
+
+  btn.disabled = true;
+  msgEl.style.color = "#93c5fd";
+  msgEl.textContent = "Saving...";
+
+  if (ACTIVE_STUDENT_CODE) {
+    try {
+      const res = await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(ACTIVE_STUDENT_CODE)}/profile.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(CURRENT_PROFILE)
+      });
+      await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(ACTIVE_STUDENT_CODE)}/name.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(name)
+      });
+      if (!res.ok) throw new Error("Save failed");
+      msgEl.style.color = "#86efac";
+      msgEl.textContent = "✅ Profile save ho gayi!";
+    } catch (e) {
+      msgEl.style.color = "#fde047";
+      msgEl.textContent = "Saved on phone (internet check karein).";
+    }
+  } else {
+    msgEl.style.color = "#86efac";
+    msgEl.textContent = "✅ Profile save ho gayi!";
+  }
+  btn.disabled = false;
+}
+
+function applyProfileToHub() {
+  const dispName = ACTIVE_STUDENT_NAME || "Student";
+  const label = ACTIVE_STUDENT_CODE ? `${dispName} (${ACTIVE_STUDENT_CODE})` : dispName;
+  const hubEl = document.getElementById("hubStudentName");
+  const badgeEl = document.getElementById("studentNameBadge");
+  if (CURRENT_PROFILE && CURRENT_PROFILE.photo) {
+    hubEl.innerHTML = `<img class="hub-mini-avatar" src="${CURRENT_PROFILE.photo}" alt="" />${escapeHtml(label)}`;
+    badgeEl.innerHTML = `<img class="hub-mini-avatar" src="${CURRENT_PROFILE.photo}" alt="" />${escapeHtml(label)}`;
+  } else {
+    hubEl.textContent = label;
+    badgeEl.textContent = label;
+  }
+}
+
+async function loadStudentProfile(code, studentObj) {
+  if (studentObj && studentObj.profile) {
+    CURRENT_PROFILE = studentObj.profile;
+  } else {
+    try {
+      CURRENT_PROFILE = JSON.parse(localStorage.getItem("jd_ap_profile_" + code) || "{}");
+    } catch (e) { CURRENT_PROFILE = {}; }
+  }
+  if (!CURRENT_PROFILE.name && studentObj && studentObj.name) {
+    CURRENT_PROFILE.name = studentObj.name;
+  }
+  applyProfileToHub();
+}
+
 let cachedStudents = {};
 function openAdminModal() {
   document.getElementById("adminModal").classList.add("open");
@@ -1514,10 +1760,20 @@ function viewStudentProgress(code) {
   const mArr = Array.isArray(p.recentMistakes) ? p.recentMistakes : [];
   document.getElementById("adminDashView").style.display = "none";
   document.getElementById("adminStudentView").style.display = "block";
+  const pf = s.profile || {};
+  const avHtml = pf.photo ? `<img class="admin-prof-img" src="${pf.photo}" alt="" />` : `<div class="admin-prof-img">👤</div>`;
   document.getElementById("studentReportBody").innerHTML = `
-    <div style="border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:10px;">
-      <h4 style="margin:0;">👤 ${escapeHtml(s.name||"Student")} (${escapeHtml(code)})</h4>
-      <div class="st-meta">Last Active: <strong>${escapeHtml(p.lastActive||"Never")}</strong></div>
+    <div class="admin-prof-box">
+      ${avHtml}
+      <div style="font-size:0.8rem;line-height:1.45;">
+        <div style="font-size:0.98rem;font-weight:900;color:#fff;">${escapeHtml(pf.name || s.name || "Student")} <span style="color:#93c5fd;">(${escapeHtml(code)})</span></div>
+        ${pf.className ? `<div>🎓 Class: <strong>${escapeHtml(pf.className)}</strong>${pf.phone ? ` &bull; 📞 ${escapeHtml(pf.phone)}` : ""}</div>` : (pf.phone ? `<div>📞 ${escapeHtml(pf.phone)}</div>` : "")}
+        ${pf.fatherName ? `<div>👨 Father: ${escapeHtml(pf.fatherName)}</div>` : ""}
+        ${pf.motherName ? `<div>👩 Mother: ${escapeHtml(pf.motherName)}</div>` : ""}
+        ${pf.school ? `<div>🏫 School: ${escapeHtml(pf.school)}</div>` : ""}
+        ${pf.address ? `<div>📍 ${escapeHtml(pf.address)}</div>` : ""}
+        <div class="st-meta">Last Active: <strong>${escapeHtml(p.lastActive||"Never")}</strong></div>
+      </div>
     </div>
     <div class="report-grid">
       <div class="report-stat"><div class="val" style="color:#fbbf24;">${p.score||0}</div><div class="lbl">Score</div></div>
