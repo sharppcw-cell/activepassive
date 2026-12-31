@@ -130,6 +130,7 @@
     .pill.score-pill { background: #fef3c7; color: #92400e; border-color: #fde68a; }
     .pill.streak-pill { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
     .pill.correct-pill { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .pill.user-pill { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
     body.bw .pill { background: #ffffff !important; color: #000000 !important; border: 1.5px solid #000000 !important; }
 
     .controls {
@@ -334,7 +335,7 @@
     }
     body.bw .mistake-item { background: #ffffff; border-color: #000000; }
 
-    /* Original Welcome Splash / Intro Overlay */
+    /* Welcome Splash / Intro Overlay with Student Code + Device Lock */
     .splash {
       position: fixed;
       inset: 0;
@@ -354,9 +355,9 @@
     }
     .splash-card {
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       text-align: center;
-      padding: 34px 26px;
+      padding: 32px 24px;
       border-radius: 18px;
       border: 1.5px solid rgba(255,255,255,0.22);
       background: rgba(255,255,255,0.06);
@@ -387,7 +388,7 @@
     }
     .splash-title {
       margin: 0;
-      font-size: 2.1rem;
+      font-size: 2.05rem;
       font-weight: 900;
       letter-spacing: 0.4px;
       background: linear-gradient(90deg, #ffffff 0%, #93c5fd 50%, #ffffff 100%);
@@ -401,16 +402,57 @@
       100% { background-position: 200% center; }
     }
     .splash-sub {
-      margin: 10px 0 24px;
+      margin: 10px 0 18px;
       color: #cbd5e1;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 500;
     }
+    .code-box {
+      margin: 0 auto 14px;
+      max-width: 300px;
+      text-align: left;
+    }
+    .code-box label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+    .code-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,0.32);
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      outline: none;
+    }
+    .code-input:focus {
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.25);
+    }
+    .auth-msg {
+      min-height: 22px;
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fca5a5;
+    }
+    .auth-msg.ok { color: #86efac; }
     .open-btn {
       position: relative;
       overflow: hidden;
+      width: 100%;
+      max-width: 300px;
       padding: 13px 32px;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
       letter-spacing: 0.5px;
       color: #0f172a;
@@ -419,10 +461,11 @@
       border-radius: 12px;
       cursor: pointer;
       box-shadow: 0 10px 28px rgba(255,255,255,0.22);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
     .open-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 34px rgba(255,255,255,0.32); }
     .open-btn:active { transform: scale(0.97); }
+    .open-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
     .open-btn::after {
       content: "";
       position: absolute;
@@ -434,6 +477,11 @@
     @keyframes btnSweep {
       0% { left: -120%; }
       60%, 100% { left: 160%; }
+    }
+    .splash-note {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: #94a3b8;
     }
     .replay-intro-btn {
       display: inline-flex;
@@ -490,12 +538,28 @@
   </style>
 </head>
 <body>
+  <!-- Welcome Splash Screen with Student Code + Device Lock -->
   <div class="splash" id="splashScreen" role="dialog" aria-modal="true" aria-label="Welcome to JD Coaching">
     <div class="splash-card">
       <div class="splash-badge">JD Coaching &bull; Interactive Lab</div>
       <h2 class="splash-title">Welcome to JD</h2>
       <p class="splash-sub">Active &rarr; Passive Voice Game &bull; 1,943+ Curated Practice Questions</p>
-      <button class="open-btn" id="openGameBtn" onclick="openGame()">Open Karen &rarr;</button>
+
+      <div class="code-box">
+        <label for="studentCodeInput">🔐 Student Access Code</label>
+        <input
+          type="text"
+          id="studentCodeInput"
+          class="code-input"
+          placeholder="e.g. JD101"
+          autocomplete="off"
+          onkeydown="if(event.key==='Enter') verifyAndOpen()"
+        />
+      </div>
+
+      <p class="auth-msg" id="authMsg"></p>
+      <button class="open-btn" id="openGameBtn" onclick="verifyAndOpen()">Open Karen &rarr;</button>
+      <div class="splash-note">🔒 1 code = 1 device locked for authorized JD Coaching students only.</div>
     </div>
   </div>
 
@@ -503,9 +567,10 @@
     <header>
       <div class="brand">
         <h1>JD Coaching — Active &rarr; Passive Game</h1>
-        <small>Classroom Edition &bull; <span id="bankCount">0</span>+ Curated Questions <span class="online-dot"></span> Offline Ready</small>
+        <small>Classroom Edition &bull; <span id="bankCount">0</span>+ Curated Questions <span class="online-dot"></span> Verified Access</small>
       </div>
       <div class="stats">
+        <span class="pill user-pill" id="userBadge" style="display:none;">👤 <span id="studentNameBadge">Student</span></span>
         <span class="pill score-pill">🏆 Score: <span id="score">0</span></span>
         <span class="pill streak-pill">🔥 Streak: <span id="streak">0</span></span>
         <span class="pill correct-pill">✅ Correct: <span id="correctCount">0</span>/<span id="attemptCount">0</span></span>
@@ -580,6 +645,117 @@
   </div>
 
 <script>
+/* =====================================================================
+   FIREBASE REALTIME DATABASE CONFIG (Replace with your project's DB URL)
+   Example: "https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app"
+   ===================================================================== */
+const FIREBASE_DB_URL = "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com";
+
+// Unique persistent Device ID stored in this browser
+function getOrCreateDeviceId() {
+  let id = localStorage.getItem("jd_ap_device_id");
+  if (!id) {
+    id = "DEV-" + Math.random().toString(36).slice(2, 10).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
+    localStorage.setItem("jd_ap_device_id", id);
+  }
+  return id;
+}
+
+const DEVICE_ID = getOrCreateDeviceId();
+
+function setAuthMsg(text, isOk = false) {
+  const el = document.getElementById("authMsg");
+  el.textContent = text;
+  el.className = "auth-msg" + (isOk ? " ok" : "");
+}
+
+function unlockGameUI(studentName, code) {
+  const badge = document.getElementById("userBadge");
+  document.getElementById("studentNameBadge").textContent = `${studentName} (${code})`;
+  badge.style.display = "inline-flex";
+
+  const splash = document.getElementById("splashScreen");
+  const app = document.querySelector(".app");
+  splash.classList.add("hide");
+  app.classList.add("anim-ready");
+  setTimeout(() => { splash.style.display = "none"; }, 480);
+}
+
+async function verifyAndOpen() {
+  const btn = document.getElementById("openGameBtn");
+  const code = document.getElementById("studentCodeInput").value.trim().toUpperCase();
+
+  if (!code) {
+    setAuthMsg("Please enter your Student Code (e.g. JD101).");
+    return;
+  }
+
+  if (FIREBASE_DB_URL.includes("YOUR_PROJECT_ID")) {
+    setAuthMsg("Setup pending: Please set FIREBASE_DB_URL in index.html.");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Checking...";
+  setAuthMsg("Verifying access...", true);
+
+  try {
+    const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
+    const res = await fetch(`${baseUrl}/allowed_students/${encodeURIComponent(code)}.json`, { cache: "no-store" });
+    if (!res.ok) throw new Error("Network error");
+    const student = await res.json();
+
+    if (!student) {
+      setAuthMsg("Invalid Student Code. Contact JD Coaching.");
+      return;
+    }
+    if (student.active !== true) {
+      setAuthMsg("Access blocked! Contact JD Coaching.");
+      return;
+    }
+
+    // Extra Security: 1 Code = 1 Device Lock
+    if (student.deviceId && student.deviceId !== DEVICE_ID) {
+      setAuthMsg("This code is already locked to another phone.");
+      return;
+    }
+
+    // First-time login on this device: bind deviceId in Firebase
+    if (!student.deviceId) {
+      const bindRes = await fetch(`${baseUrl}/allowed_students/${encodeURIComponent(code)}/deviceId.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(DEVICE_ID)
+      });
+      if (!bindRes.ok) {
+        setAuthMsg("Could not lock device. Check Firebase rules.");
+        return;
+      }
+    }
+
+    localStorage.setItem("jd_ap_last_code", code);
+    setAuthMsg("Verified! Opening...", true);
+    unlockGameUI(student.name || "Student", code);
+  } catch (err) {
+    setAuthMsg("Internet ya Firebase connection check karein.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Open Karen →";
+  }
+}
+
+function replayIntro() {
+  const splash = document.getElementById("splashScreen");
+  splash.style.display = "flex";
+  void splash.offsetWidth;
+  splash.classList.remove("hide");
+  const lastCode = localStorage.getItem("jd_ap_last_code");
+  if (lastCode) document.getElementById("studentCodeInput").value = lastCode;
+}
+
+/* =====================================================================
+   GAME ENGINE (1,943+ Curated Active -> Passive Questions)
+   ===================================================================== */
 const norm = s => s.toLowerCase().replace(/[.?!,'’"]/g, "").replace(/\s+/g, " ").trim();
 
 const SUBS = [
@@ -652,7 +828,7 @@ for (const s of SUBS) {
       const oPre = o.n === "s" ? "is" : "are";
       const oPast = o.n === "s" ? "was" : "were";
       const oHas = o.n === "s" ? "has" : "have";
-      const shallWill = s.a === "I" || s.a === "We" ? "will" : "will";
+      const shallWill = "will";
       const sV1 = s.n === "s" ? v.s : v.base;
 
       BANK.push({ cat:"TENSE", tag:"Present Indefinite", q:`${s.a} ${sV1} ${o.o}.`, a:`${o.cap} ${oPre} ${v.v3} by ${s.p}.`, hint:"Obj + is/am/are + V3 + by + Sub" });
@@ -954,19 +1130,10 @@ function toggleSpeed() {
   }, 1000);
 }
 
-function openGame() {
-  const splash = document.getElementById("splashScreen");
-  const app = document.querySelector(".app");
-  splash.classList.add("hide");
-  app.classList.add("anim-ready");
-  setTimeout(() => { splash.style.display = "none"; }, 480);
-}
-
-function replayIntro() {
-  const splash = document.getElementById("splashScreen");
-  splash.style.display = "flex";
-  void splash.offsetWidth;
-  splash.classList.remove("hide");
+// Pre-fill last used student code on load
+const savedCode = localStorage.getItem("jd_ap_last_code");
+if (savedCode) {
+  document.getElementById("studentCodeInput").value = savedCode;
 }
 
 saveState();
