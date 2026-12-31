@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JD Coaching — Active to Passive Voice 1000+ Game</title>
+  <title>JD Coaching — English Learning Hub (Class 1–12)</title>
   <style>
     :root {
+      --sky: linear-gradient(180deg, #38bdf8 0%, #bae6fd 52%, #86efac 52%, #22c55e 100%);
       --bg: linear-gradient(135deg, #eef2ff 0%, #f8fafc 55%, #e0e7ff 100%);
       --card: #ffffff;
       --text: #0f172a;
@@ -14,15 +15,13 @@
       --accent: #2563eb;
       --accent-2: #4f46e5;
       --accent-green: #059669;
-      --accent-text: #ffffff;
       --ok-bg: #ecfdf5;
       --ok-border: #059669;
       --err-bg: #fef2f2;
       --err-border: #dc2626;
       --hint-bg: #fef9c3;
       --hint-border: #eab308;
-      --shadow: 0 14px 34px rgba(15, 23, 42, 0.10);
-      --pattern-opacity: 0.25;
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
     }
     body.bw {
       --bg: #ffffff;
@@ -33,7 +32,6 @@
       --accent: #000000;
       --accent-2: #000000;
       --accent-green: #000000;
-      --accent-text: #ffffff;
       --ok-bg: #f5f5f5;
       --ok-border: #000000;
       --err-bg: #f5f5f5;
@@ -41,7 +39,6 @@
       --hint-bg: #f5f5f5;
       --hint-border: #000000;
       --shadow: none;
-      --pattern-opacity: 0;
     }
     * { box-sizing: border-box; }
     body {
@@ -49,819 +46,597 @@
       background: var(--bg);
       color: var(--text);
       margin: 0;
-      padding: 18px 14px 40px;
+      padding: 0;
       min-height: 100vh;
       line-height: 1.45;
-      position: relative;
     }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: var(--pattern-opacity);
-      z-index: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%236366f1' stroke-width='1'%3E%3Cpath d='M0 35h140M0 70h140M0 105h140' opacity='0.22'/%3E%3Cpath d='M18 22h22v18H18zM29 22v18'/%3E%3Ccircle cx='106' cy='32' r='9'/%3E%3Cpath d='M102 32l3 3 6-7'/%3E%3Cpath d='M22 96l18 10-18 10z'/%3E%3Cpath d='M94 98h26M107 88v20'/%3E%3C/g%3E%3C/svg%3E");
-    }
-    body.bw::before { display: none; }
 
-    .app {
+    /* ================= SPLASH LOGIN ================= */
+    .splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 20% 20%, #1e293b 0%, #0f172a 55%, #020617 100%);
+      color: #ffffff;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .splash.hide { opacity: 0; transform: scale(1.03); pointer-events: none; }
+    .splash-card {
+      width: 100%; max-width: 440px; text-align: center;
+      padding: 30px 22px; border-radius: 20px;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .splash-badge {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 1.3px;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      margin-bottom: 12px;
+    }
+    .splash-title {
+      margin: 0; font-size: 2rem; font-weight: 900;
+      background: linear-gradient(90deg, #ffffff, #93c5fd, #ffffff);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .splash-sub { margin: 8px 0 18px; color: #cbd5e1; font-size: 0.94rem; }
+    .code-box { margin: 0 auto 12px; max-width: 290px; text-align: left; }
+    .code-box label { display: block; font-size: 0.82rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    .code-input {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,0.32);
+      background: rgba(15,23,42,0.75); color: #ffffff;
+      font-size: 1.05rem; font-weight: 800; text-align: center;
+      letter-spacing: 1.6px; text-transform: uppercase; outline: none;
+    }
+    .auth-msg { min-height: 20px; margin: 0 0 10px; font-size: 0.86rem; font-weight: 700; color: #fca5a5; }
+    .auth-msg.ok { color: #86efac; }
+    .open-btn {
+      width: 100%; max-width: 290px; padding: 13px 28px;
+      font-size: 1.04rem; font-weight: 800; color: #0f172a;
+      background: #ffffff; border: none; border-radius: 12px; cursor: pointer;
+    }
+    .open-btn:disabled { opacity: 0.65; cursor: wait; }
+    .splash-note { margin-top: 12px; font-size: 0.78rem; color: #94a3b8; }
+
+    /* ================= FLOATING ADMIN BUTTON ================= */
+    .admin-fab {
+      position: fixed; top: 14px; right: 14px; z-index: 10000;
+      padding: 7px 14px; border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      background: rgba(15, 23, 42, 0.84); color: #f8fafc;
+      font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ================= HOME DASHBOARD (2nd Image Style) ================= */
+    #homeHub {
+      display: none;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #2298f2 0%, #7dd3fc 58%, #4ade80 58%, #16a34a 100%);
+      padding: 14px 14px 32px;
       position: relative;
-      z-index: 1;
-      max-width: 860px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 20px;
-      padding: 22px 20px 26px;
+      overflow-x: hidden;
+    }
+    .hub-wrap { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
+    .hub-topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px;
+    }
+    .hub-icon-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 2.5px solid #ffffff; background: #2563eb; color: #ffffff;
+      font-size: 1.25rem; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,0.18);
+    }
+    .hub-icon-btn.amber { background: #f59e0b; }
+    .hub-banner {
+      background: #0f3057;
+      border: 3px solid #ffffff;
+      border-radius: 999px;
+      padding: 10px 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      margin-bottom: 12px;
+    }
+    .hub-banner h1 {
+      margin: 0; font-size: 1.45rem; font-weight: 900; color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .hub-banner h1 span { color: #facc15; }
+    .hub-banner small {
+      display: block; color: #e2e8f0; font-weight: 700; font-size: 0.8rem; margin-top: 2px;
+    }
+
+    .student-strip {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      background: rgba(255,255,255,0.92);
+      border: 2px solid #ffffff; border-radius: 14px;
+      padding: 8px 12px; margin-bottom: 14px;
+      font-size: 0.85rem; font-weight: 800; color: #0f172a;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .level-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      background: rgba(255,255,255,0.95);
+      border: 2px solid #facc15; border-radius: 16px;
+      padding: 9px 12px; margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .level-bar label { font-size: 0.86rem; font-weight: 800; color: #1e293b; }
+    .level-bar select {
+      flex: 1; min-width: 170px; padding: 7px 10px;
+      border-radius: 10px; border: 2px solid #cbd5e1;
+      font-weight: 700; background: #f8fafc; color: #0f172a;
+    }
+
+    /* 3 Main Category Cards */
+    .hub-cards { display: flex; flex-direction: column; gap: 13px; margin-bottom: 18px; }
+    .hub-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #fffbeb;
+      border: 3.5px solid #f59e0b;
+      border-radius: 22px;
+      padding: 14px 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 0 rgba(217, 119, 6, 0.25), 0 12px 22px rgba(0,0,0,0.14);
+      transition: transform 0.14s ease;
+    }
+    .hub-card:active { transform: translateY(3px); }
+    .hub-card.blue { background: #eff6ff; border-color: #2563eb; box-shadow: 0 8px 0 rgba(37, 99, 235, 0.22), 0 12px 22px rgba(0,0,0,0.14); }
+    .hub-card.green { background: #f0fdf4; border-color: #16a34a; box-shadow: 0 8px 0 rgba(22, 163, 74, 0.22), 0 12px 22px rgba(0,0,0,0.14); }
+    .hc-left {
+      display: flex; align-items: center; gap: 8px;
+      padding-right: 12px; border-right: 2px solid rgba(15, 23, 42, 0.12);
+      min-width: 105px; justify-content: center; flex-wrap: wrap;
+    }
+    .bubble {
+      padding: 4px 10px; border-radius: 12px;
+      font-size: 0.78rem; font-weight: 900; color: #ffffff;
+    }
+    .bubble.orange { background: #ea580c; }
+    .bubble.blue { background: #1d4ed8; }
+    .bubble.sky { background: #0284c7; }
+    .bubble.lime { background: #16a34a; }
+    .hc-mid { flex: 1; text-align: center; }
+    .hc-title { margin: 0; font-size: 1.18rem; font-weight: 900; color: #0f3057; }
+    .hc-sub { margin: 1px 0 0; font-size: 1.05rem; font-weight: 900; color: #dc2626; }
+    .hc-count { font-size: 0.74rem; font-weight: 700; color: #475569; margin-top: 2px; }
+    .hc-arrow {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: #ffffff; font-size: 1.25rem; font-weight: 900;
+      background: #f59e0b;
+    }
+    .hub-card.blue .hc-arrow { background: #2563eb; }
+    .hub-card.green .hc-arrow { background: #16a34a; }
+
+    /* Bottom 4 Navigation Pills */
+    .hub-bottom {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .hub-bottom { grid-template-columns: repeat(4, 1fr); }
+    }
+    .nav-pill {
+      border: 2.5px solid #ffffff; border-radius: 999px;
+      padding: 10px 8px; color: #ffffff; font-weight: 800; font-size: 0.88rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,0.16);
+    }
+    .nav-pill.p1 { background: #2563eb; }
+    .nav-pill.p2 { background: #7c3aed; }
+    .nav-pill.p3 { background: #16a34a; }
+    .nav-pill.p4 { background: #e11d48; }
+
+    /* ================= PRACTICE GAME SCREEN ================= */
+    #gameScreen { display: none; padding: 14px 12px 40px; }
+    .app {
+      max-width: 860px; margin: 0 auto;
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 18px 16px 24px;
       box-shadow: var(--shadow);
     }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 12px;
-      border-bottom: 1.5px solid #e2e8f0;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
+    .game-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 10px;
+      border-bottom: 1.5px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px;
     }
-    body.bw header { border-bottom: 2px solid #000000; }
-    .brand h1 {
-      margin: 0 0 4px;
-      font-size: 1.5rem;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-    .brand small {
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .online-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      display: inline-block;
-    }
-    body.bw .online-dot { background: #000000; }
-
-    .stats {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
+    .game-header h1 { margin: 0 0 3px; font-size: 1.3rem; line-height: 1.2; }
+    .game-header small { color: var(--muted); font-weight: 700; font-size: 0.84rem; }
+    .stats { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.82rem; font-weight: 700; }
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border: 1px solid transparent;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: var(--text);
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px; background: #f1f5f9;
     }
-    .pill.score-pill { background: #fef3c7; color: #92400e; border-color: #fde68a; }
-    .pill.streak-pill { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
-    .pill.correct-pill { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
-    .pill.user-pill { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
-    body.bw .pill { background: #ffffff !important; color: #000000 !important; border: 1.5px solid #000000 !important; }
+    .pill.score-pill { background: #fef3c7; color: #92400e; }
+    .pill.streak-pill { background: #ffedd5; color: #9a3412; }
+    .pill.correct-pill { background: #dcfce7; color: #166534; }
+    .pill.user-pill { background: #e0e7ff; color: #3730a3; }
 
     .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px dashed var(--border);
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--border);
     }
-    .controls label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.92rem;
-    }
-    select, button, input[type="text"], input[type="password"] {
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
+    .controls label { display: inline-flex; align-items: center; gap: 5px; font-size: 0.86rem; }
+    select, button, input[type="text"], input[type="password"] { font-family: inherit; font-size: 0.92rem; }
     select {
-      padding: 8px 11px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: var(--card);
-      color: var(--text);
-      font-weight: 600;
+      padding: 7px 10px; border: 1.5px solid var(--border);
+      border-radius: 10px; background: var(--card); color: var(--text); font-weight: 600;
     }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-text);
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 8px 13px; border: 1.5px solid var(--accent);
+      border-radius: 10px; background: var(--accent); color: #ffffff;
+      font-weight: 700; cursor: pointer;
     }
-    .btn.sec {
-      background: var(--card);
-      border-color: var(--border);
-      color: var(--text);
-    }
-    .btn.hint-btn {
-      background: var(--hint-bg);
-      border-color: var(--hint-border);
-      color: #713f12;
-    }
-    .btn.next-btn {
-      background: linear-gradient(90deg, var(--accent-2), var(--accent-green));
-      border-color: transparent;
-      color: #ffffff;
-    }
-    body.bw .btn.hint-btn,
-    body.bw .btn.next-btn,
-    body.bw .btn.sec {
-      background: #ffffff !important;
-      color: #000000 !important;
-      border-color: #000000 !important;
-    }
-    body.bw .btn.primary-check {
-      background: #000000 !important;
-      color: #ffffff !important;
-      border-color: #000000 !important;
-    }
-    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn:active { transform: translateY(0); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.sec { background: var(--card); border-color: var(--border); color: var(--text); }
+    .btn.hint-btn { background: var(--hint-bg); border-color: var(--hint-border); color: #713f12; }
+    .btn.next-btn { background: linear-gradient(90deg, var(--accent-2), var(--accent-green)); border-color: transparent; color: #fff; }
+    .btn.home-btn { background: #0f3057; border-color: #0f3057; color: #ffffff; }
 
     .q-box {
-      border: 1px solid #dbeafe;
-      border-left: 5px solid var(--accent-2);
-      border-radius: 16px;
-      padding: 18px 18px 20px;
-      background: #f8faff;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.05);
-    }
-    body.bw .q-box {
-      background: #ffffff !important;
-      border: 2px solid #000000 !important;
-      box-shadow: none !important;
+      border: 1px solid #dbeafe; border-left: 5px solid var(--accent-2);
+      border-radius: 16px; padding: 16px; background: #f8faff; margin-bottom: 12px;
     }
     .tag-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-bottom: 8px;
     }
+    .badge-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .rule-badge {
-      background: #e0e7ff;
-      color: #3730a3;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      background: #e0e7ff; color: #3730a3;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
     }
-    body.bw .rule-badge {
-      background: #ffffff !important;
-      color: #000000 !important;
-      border: 1px solid #000000;
+    .pyq-badge {
+      background: #fee2e2; color: #991b1b;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
     }
-    .sentence {
-      font-size: 1.42rem;
-      font-weight: 800;
-      margin: 6px 0 4px;
-      color: var(--text);
+    .cls-badge {
+      background: #dcfce7; color: #166534;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
     }
+    .prompt-label { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+    .sentence { font-size: 1.35rem; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
     .sentence-hi {
-      font-size: 1.04rem;
-      font-weight: 600;
-      color: #334155;
-      margin: 2px 0 0;
-      padding-left: 10px;
-      border-left: 3px solid #93c5fd;
-    }
-    body.bw .sentence-hi {
-      color: #000000 !important;
-      border-left-color: #000000 !important;
-    }
-    .prompt-label {
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 500;
+      font-size: 1rem; font-weight: 600; color: #334155;
+      margin: 2px 0 0; padding-left: 10px; border-left: 3px solid #93c5fd;
     }
     .answer-area input[type="text"] {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      font-size: 1.02rem;
-      font-weight: 600;
-      background: var(--card);
-      color: var(--text);
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
+      border-radius: 12px; font-size: 1rem; font-weight: 600;
     }
-    .answer-area input[type="text"]:focus {
-      outline: none;
-      border-color: var(--accent-2);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
-    }
-    body.bw .answer-area input[type="text"] { border: 2px solid #000000; box-shadow: none; }
-
-    .mcq-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 9px;
-      margin-top: 8px;
-    }
+    .mcq-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+    @media (min-width: 640px) { .mcq-grid { grid-template-columns: 1fr 1fr; } }
     .mcq-btn {
-      text-align: left;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.98rem;
-      font-weight: 600;
-      cursor: pointer;
+      text-align: left; padding: 11px 13px; border: 1.5px solid var(--border);
+      border-radius: 12px; background: var(--card); color: var(--text);
+      font-size: 0.96rem; font-weight: 600; cursor: pointer;
     }
-    .mcq-btn:hover { background: #f1f5f9; border-color: var(--accent-2); }
     .mcq-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); }
     .mcq-btn.wrong { background: var(--err-bg); border-color: var(--err-border); }
-    .action-row {
-      display: flex;
-      gap: 9px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      display: none;
-      font-weight: 600;
+      margin-top: 12px; padding: 11px 13px; border: 1.5px solid var(--border);
+      border-radius: 12px; display: none; font-weight: 600; font-size: 0.94rem;
     }
     .feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); color: #065f46; }
     .feedback.err { background: var(--err-bg); border-color: var(--err-border); color: #991b1b; }
     .feedback.hint { background: var(--hint-bg); border-color: var(--hint-border); color: #713f12; }
-    body.bw .feedback { color: #000000 !important; }
-
-    .timer-bar {
-      font-weight: 800;
-      font-size: 0.96rem;
-      color: #b91c1c;
-    }
-    .mistakes-panel {
-      margin-top: 20px;
-      border-top: 1.5px solid var(--border);
-      padding-top: 14px;
-    }
-    .mistakes-panel h3 {
-      margin: 0 0 8px;
-      font-size: 1rem;
-    }
+    .mistakes-panel { margin-top: 18px; border-top: 1.5px solid var(--border); padding-top: 12px; }
     .mistake-item {
-      font-size: 0.9rem;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 8px;
-      background: #f8fafc;
-    }
-    body.bw .mistake-item { background: #ffffff; border-color: #000000; }
-
-    /* Welcome Splash / Intro Overlay with Student Code + Device Lock */
-    .splash {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at 20% 20%, #1e293b 0%, #0f172a 55%, #020617 100%);
-      color: #ffffff;
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    .splash.hide {
-      opacity: 0;
-      transform: scale(1.04);
-      pointer-events: none;
-    }
-    .admin-fab {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 10000;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(15, 23, 42, 0.78);
-      color: #e2e8f0;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-    .admin-fab:hover {
-      background: rgba(37, 99, 235, 0.9);
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
-    .splash-card {
-      width: 100%;
-      max-width: 480px;
-      text-align: center;
-      padding: 32px 24px;
-      border-radius: 18px;
-      border: 1.5px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.06);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
-      animation: splashPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @keyframes splashPop {
-      0% { opacity: 0; transform: translateY(24px) scale(0.95); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .splash-badge {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28);
-      margin-bottom: 14px;
-      animation: pulseGlow 2.4s ease-in-out infinite;
-    }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.25); }
-      50% { box-shadow: 0 0 22px 4px rgba(255,255,255,0.18); }
-    }
-    .splash-title {
-      margin: 0;
-      font-size: 2.05rem;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      background: linear-gradient(90deg, #ffffff 0%, #93c5fd 50%, #ffffff 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmerText 3.2s linear infinite;
-    }
-    @keyframes shimmerText {
-      0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
-    }
-    .splash-sub {
-      margin: 10px 0 18px;
-      color: #cbd5e1;
-      font-size: 0.96rem;
-      font-weight: 500;
-    }
-    .code-box {
-      margin: 0 auto 14px;
-      max-width: 300px;
-      text-align: left;
-    }
-    .code-box label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-      letter-spacing: 0.4px;
-    }
-    .code-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(255,255,255,0.32);
-      background: rgba(15, 23, 42, 0.72);
-      color: #ffffff;
-      font-size: 1.05rem;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      outline: none;
-    }
-    .code-input:focus {
-      border-color: #93c5fd;
-      box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.25);
-    }
-    .auth-msg {
-      min-height: 22px;
-      margin: 0 0 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #fca5a5;
-    }
-    .auth-msg.ok { color: #86efac; }
-    .open-btn {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      max-width: 300px;
-      padding: 13px 32px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: #0f172a;
-      background: #ffffff;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(255,255,255,0.22);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-    }
-    .open-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 34px rgba(255,255,255,0.32); }
-    .open-btn:active { transform: scale(0.97); }
-    .open-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
-    .open-btn::after {
-      content: "";
-      position: absolute;
-      top: 0; left: -120%;
-      width: 60%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(15,23,42,0.18), transparent);
-      animation: btnSweep 2.6s ease-in-out infinite;
-    }
-    @keyframes btnSweep {
-      0% { left: -120%; }
-      60%, 100% { left: 160%; }
-    }
-    .splash-note {
-      margin-top: 14px;
-      font-size: 0.78rem;
-      color: #94a3b8;
-    }
-    .replay-intro-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: var(--card);
-      color: var(--text);
-      font-weight: 700;
-      cursor: pointer;
+      font-size: 0.86rem; padding: 9px 11px; border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 7px; background: #f8fafc;
     }
 
-    /* Admin Modal */
-    .admin-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 10050;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(6px);
+    /* ================= MODALS (Admin + Progress) ================= */
+    .modal-ov {
+      position: fixed; inset: 0; z-index: 10050; display: none;
+      align-items: center; justify-content: center; padding: 16px;
+      background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(6px);
     }
-    .admin-modal.open { display: flex; }
-    .admin-card {
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1.5px solid rgba(255,255,255,0.2);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    .modal-ov.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+      background: #0f172a; color: #f8fafc;
+      border: 1.5px solid rgba(255,255,255,0.2); border-radius: 18px; padding: 20px;
     }
-    .admin-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255,255,255,0.14);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 10px; margin-bottom: 14px;
     }
-    .admin-head h3 { margin: 0; font-size: 1.15rem; }
+    .modal-head h3 { margin: 0; font-size: 1.12rem; }
     .close-x {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-weight: 800;
-      cursor: pointer;
+      background: rgba(255,255,255,0.12); color: #fff; border: none;
+      border-radius: 8px; padding: 5px 10px; font-weight: 800; cursor: pointer;
     }
     .admin-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(30, 41, 59, 0.9);
-      color: #ffffff;
-      font-weight: 600;
-      margin-bottom: 10px;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.25); background: rgba(30,41,59,0.9);
+      color: #ffffff; font-weight: 600; margin-bottom: 10px;
     }
-    .admin-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .admin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .admin-btn {
-      width: 100%;
-      padding: 10px 14px;
-      border: none;
-      border-radius: 10px;
-      background: #2563eb;
-      color: #ffffff;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; padding: 10px 14px; border: none; border-radius: 10px;
+      background: #2563eb; color: #ffffff; font-weight: 700; cursor: pointer;
     }
     .admin-btn.green { background: #059669; }
     .admin-btn.red { background: #dc2626; }
     .admin-btn.amber { background: #d97706; }
     .admin-btn.purple { background: #6d28d9; }
-    .admin-btn.sm {
-      width: auto;
-      padding: 5px 9px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-    }
+    .admin-btn.sm { width: auto; padding: 5px 9px; font-size: 0.78rem; border-radius: 8px; }
     .student-item {
-      border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(30, 41, 59, 0.65);
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-top: 9px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(30,41,59,0.65);
+      border-radius: 12px; padding: 10px 12px; margin-top: 8px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
-    .st-meta { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; }
+    .st-meta { font-size: 0.79rem; color: #94a3b8; margin-top: 2px; }
     .st-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-
-    /* Student Detail Progress Report View inside Admin Modal */
-    .report-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 12px 0;
-    }
+    .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
     .report-stat {
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
+      background: rgba(30,41,59,0.85); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 12px; text-align: center;
     }
-    .report-stat .val {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: #ffffff;
-    }
-    .report-stat .lbl {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      margin-top: 2px;
-    }
+    .report-stat .val { font-size: 1.3rem; font-weight: 900; }
+    .report-stat .lbl { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; }
     .report-mistake {
-      background: rgba(127, 29, 29, 0.25);
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      border-radius: 10px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-      font-size: 0.82rem;
-      color: #fee2e2;
-    }
-
-    .app.anim-ready {
-      animation: appReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @keyframes appReveal {
-      0% { opacity: 0; transform: translateY(18px) scale(0.985); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .q-animate {
-      animation: qSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @keyframes qSlideIn {
-      0% { opacity: 0; transform: translateX(18px); }
-      100% { opacity: 1; transform: translateX(0); }
-    }
-    .feedback.ok { animation: popOk 0.35s ease both; }
-    .feedback.err { animation: shakeErr 0.38s ease both; }
-    @keyframes popOk {
-      0% { transform: scale(0.96); }
-      60% { transform: scale(1.02); }
-      100% { transform: scale(1); }
-    }
-    @keyframes shakeErr {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-    .pill.bump { animation: pillBump 0.32s ease; }
-    @keyframes pillBump {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.12); }
-      100% { transform: scale(1); }
-    }
-    body.bw .splash { background: #000000; }
-
-    @media (min-width: 640px) {
-      .mcq-grid { grid-template-columns: 1fr 1fr; }
+      background: rgba(127,29,29,0.28); border: 1px solid rgba(248,113,113,0.35);
+      border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; font-size: 0.82rem; color: #fee2e2;
     }
   </style>
 </head>
 <body>
-  <!-- Floating Admin Button -->
   <button class="admin-fab" onclick="openAdminModal()">🔑 Admin</button>
 
-  <!-- Admin Panel Pop-up Modal -->
-  <div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-label="Admin Panel">
-    <div class="admin-card">
-      <div class="admin-head">
+  <!-- ================= LOGIN SPLASH ================= -->
+  <div class="splash" id="splashScreen">
+    <div class="splash-card">
+      <div class="splash-badge">JD Coaching &bull; Interactive Lab</div>
+      <h2 class="splash-title">Welcome to JD</h2>
+      <p class="splash-sub">English Learning Hub &bull; <span id="splashTotalQ">6000+</span> Questions<br/>Hindi &rarr; English | English &rarr; English | Active-Passive</p>
+      <div class="code-box">
+        <label for="studentCodeInput">🔐 Student Access Code</label>
+        <input type="text" id="studentCodeInput" class="code-input" placeholder="Enter Code" autocomplete="off" onkeydown="if(event.key==='Enter') verifyAndOpen()" />
+      </div>
+      <p class="auth-msg" id="authMsg"></p>
+      <button class="open-btn" id="openGameBtn" onclick="verifyAndOpen()">Open Karen &rarr;</button>
+      <div class="splash-note">🔒 1 code = 1 device locked for JD Coaching students only.</div>
+    </div>
+  </div>
+
+  <!-- ================= HOME DASHBOARD HUB (2nd Image Style) ================= -->
+  <div id="homeHub">
+    <div class="hub-wrap">
+      <div class="hub-topbar">
+        <button class="hub-icon-btn" title="Logout / Login Screen" onclick="replayIntro()">🏠</button>
+        <button class="hub-icon-btn amber" style="margin-right:76px;" title="My Progress" onclick="openMyProgressModal()">⚙️</button>
+      </div>
+
+      <div class="hub-banner">
+        <h1>JD Coaching — <span>English Learning</span></h1>
+        <small>Learn &bull; Practice &bull; Grow &bull; <span id="hubTotalCount">0</span> Questions Library</small>
+      </div>
+
+      <div class="student-strip">
+        <span>👤 <span id="hubStudentName">Student</span></span>
+        <span>🏆 Score: <span id="hubScore">0</span></span>
+        <span>🔥 Streak: <span id="hubStreak">0</span></span>
+        <span>✅ <span id="hubCorrect">0</span>/<span id="hubAttempt">0</span></span>
+      </div>
+
+      <div class="level-bar">
+        <label for="classLevelSelect">🎓 <strong>Class / Level:</strong></label>
+        <select id="classLevelSelect" onchange="saveLevel()">
+          <option value="ALL">All Classes (1 to 12 Mix)</option>
+          <option value="1-5">Class 1–5 (Basic / Easy)</option>
+          <option value="6-8">Class 6–8 (Medium)</option>
+          <option value="9-10">Class 9–10 (Board / PYQ)</option>
+          <option value="11-12">Class 11–12 (Advanced / PYQ)</option>
+        </select>
+      </div>
+
+      <div class="hub-cards">
+        <div class="hub-card" onclick="openCategory('H2E', 'TYPE')">
+          <div class="hc-left">
+            <span class="bubble orange">हिन्दी</span>
+            <span class="bubble blue">English</span>
+          </div>
+          <div class="hc-mid">
+            <div class="hc-title">Hindi to English</div>
+            <div class="hc-sub">Tense</div>
+            <div class="hc-count" id="cntH2E">0 Questions</div>
+          </div>
+          <div class="hc-arrow">➜</div>
+        </div>
+
+        <div class="hub-card blue" onclick="openCategory('E2E', 'TYPE')">
+          <div class="hc-left">
+            <span class="bubble sky">English</span>
+            <span class="bubble blue">English</span>
+          </div>
+          <div class="hc-mid">
+            <div class="hc-title">English to English</div>
+            <div class="hc-sub">Tense</div>
+            <div class="hc-count" id="cntE2E">0 Questions</div>
+          </div>
+          <div class="hc-arrow">➜</div>
+        </div>
+
+        <div class="hub-card green" onclick="openCategory('AP', 'TYPE')">
+          <div class="hc-left">
+            <span class="bubble amber" style="background:#f59e0b;">Active</span>
+            <span class="bubble lime">Passive</span>
+          </div>
+          <div class="hc-mid">
+            <div class="hc-title">Active Passive</div>
+            <div class="hc-sub" style="color:#15803d;">Voice Game</div>
+            <div class="hc-count" id="cntAP">0 Questions</div>
+          </div>
+          <div class="hc-arrow">➜</div>
+        </div>
+      </div>
+
+      <div class="hub-bottom">
+        <button class="nav-pill p1" onclick="openMyProgressModal()">⭐ My Progress</button>
+        <button class="nav-pill p2" onclick="openCategory('ALL', 'MCQ')">🏆 Quiz</button>
+        <button class="nav-pill p3" onclick="openCategory('ALL', 'TYPE')">📖 Practice</button>
+        <button class="nav-pill p4" onclick="openCategory('PYQ', 'TYPE')">📊 Board PYQ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PRACTICE GAME SCREEN ================= -->
+  <div id="gameScreen">
+    <div class="app">
+      <div class="game-header">
+        <div>
+          <h1 id="gameTitle">JD Coaching — Practice</h1>
+          <small><span id="poolCountBadge">0</span> Questions in this Mode</small>
+        </div>
+        <div class="stats">
+          <span class="pill user-pill" id="userBadge">👤 <span id="studentNameBadge">Student</span></span>
+          <span class="pill score-pill">🏆 <span id="score">0</span></span>
+          <span class="pill streak-pill">🔥 <span id="streak">0</span></span>
+          <span class="pill correct-pill">✅ <span id="correctCount">0</span>/<span id="attemptCount">0</span></span>
+          <span class="pill" id="timerWrap" style="display:none;">⏱️ <span id="timer">60</span>s</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn home-btn" onclick="goHomeHub()">&larr; Home Menu</button>
+        <label>
+          <strong>Level:</strong>
+          <select id="gameLevelSelect" onchange="syncLevelFromGame()">
+            <option value="ALL">Class 1–12 All</option>
+            <option value="1-5">Class 1–5</option>
+            <option value="6-8">Class 6–8</option>
+            <option value="9-10">Class 9–10 (Board)</option>
+            <option value="11-12">Class 11–12 (Adv)</option>
+          </select>
+        </label>
+        <label>
+          <strong>Topic:</strong>
+          <select id="categorySelect" onchange="onCategoryChange()">
+            <option value="ALL">All Mixed</option>
+            <option value="H2E">Hindi → English Tense</option>
+            <option value="E2E">English → English Tense</option>
+            <option value="AP">Active → Passive</option>
+            <option value="PYQ">10th & 12th Board PYQ</option>
+          </select>
+        </label>
+        <label>
+          <strong>Style:</strong>
+          <select id="styleSelect" onchange="renderCurrent()">
+            <option value="TYPE">Type Answer</option>
+            <option value="MCQ">MCQ (4 Options)</option>
+          </select>
+        </label>
+        <button class="btn sec" onclick="toggleSpeed()" id="speedBtn">⏱️ 60s</button>
+        <button class="btn sec" onclick="document.body.classList.toggle('bw')">◑ B&amp;W</button>
+      </div>
+
+      <div class="q-box">
+        <div class="tag-row">
+          <span id="qCounter">Question #1</span>
+          <div class="badge-group">
+            <span class="cls-badge" id="qClassBadge">Class 6–8</span>
+            <span class="pyq-badge" id="qPyqBadge" style="display:none;">Board PYQ</span>
+            <span class="rule-badge" id="qTag">Rule</span>
+          </div>
+        </div>
+        <div class="prompt-label" id="qPromptLabel">Convert:</div>
+        <div class="sentence" id="qText">Loading...</div>
+        <div class="sentence-hi" id="qHindi"></div>
+      </div>
+
+      <div class="answer-area" id="typeArea">
+        <input type="text" id="userInput" placeholder="Type your answer here and press Enter..." onkeydown="if(event.key==='Enter') checkTyped()" />
+        <div class="action-row">
+          <button class="btn" onclick="checkTyped()">✓ Check Answer</button>
+          <button class="btn hint-btn" onclick="showHint()">💡 Hint (Formula)</button>
+          <button class="btn sec" onclick="revealAnswer()">👁 Show Answer</button>
+          <button class="btn next-btn" onclick="nextQuestion()">Next Question &rarr;</button>
+        </div>
+      </div>
+
+      <div id="mcqArea" style="display:none;">
+        <div class="mcq-grid" id="mcqGrid"></div>
+        <div class="action-row">
+          <button class="btn hint-btn" onclick="showHint()">💡 Hint (Formula)</button>
+          <button class="btn next-btn" onclick="nextQuestion()">Next Question &rarr;</button>
+        </div>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="mistakes-panel" id="mistakesPanel" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong>Mistake Review (<span id="mistakeCount">0</span>)</strong>
+          <button class="btn sec" style="padding:4px 10px;font-size:0.8rem;" onclick="clearMistakes()">Clear</button>
+        </div>
+        <div id="mistakesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MY PROGRESS / RESULTS MODAL ================= -->
+  <div class="modal-ov" id="progressModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>📊 My Progress & Results</h3>
+        <button class="close-x" onclick="document.getElementById('progressModal').classList.remove('open')">✕</button>
+      </div>
+      <div id="myProgressBody"></div>
+      <button class="admin-btn red" style="margin-top:10px;" onclick="resetScore()">↺ Reset My Score</button>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN MODAL (PIN: 989798) ================= -->
+  <div class="modal-ov" id="adminModal">
+    <div class="modal-card">
+      <div class="modal-head">
         <h3>🛡️ JD Admin Panel</h3>
         <button class="close-x" onclick="closeAdminModal()">✕</button>
       </div>
-
-      <!-- Admin PIN Login View -->
       <div id="adminLoginView">
-        <p style="margin:0 0 10px;font-size:0.88rem;color:#cbd5e1;">Enter Admin Password to manage students:</p>
-        <input type="password" id="adminPassInput" class="admin-input" placeholder="Enter Admin PIN" onkeydown="if(event.key==='Enter') checkAdminLogin()" />
+        <p style="margin:0 0 10px;font-size:0.88rem;color:#cbd5e1;">Enter Admin Password:</p>
+        <input type="password" id="adminPassInput" class="admin-input" placeholder="Admin PIN" onkeydown="if(event.key==='Enter') checkAdminLogin()" />
         <p id="adminAuthMsg" style="min-height:18px;margin:0 0 8px;font-size:0.84rem;color:#fca5a5;font-weight:700;"></p>
         <button class="admin-btn" onclick="checkAdminLogin()">Login as Admin</button>
       </div>
-
-      <!-- Admin Dashboard View -->
       <div id="adminDashView" style="display:none;">
         <div style="background:rgba(255,255,255,0.05);padding:12px;border-radius:12px;margin-bottom:14px;">
-          <div style="font-weight:800;margin-bottom:8px;font-size:0.92rem;">➕ Add New Student</div>
+          <div style="font-weight:800;margin-bottom:8px;font-size:0.9rem;">➕ Add New Student</div>
           <div class="admin-row">
-            <input type="text" id="newStudentName" class="admin-input" placeholder="Student Name (e.g. Priya)" />
+            <input type="text" id="newStudentName" class="admin-input" placeholder="Name (e.g. Priya)" />
             <input type="text" id="newStudentCode" class="admin-input" placeholder="Code (e.g. PRIYA22)" style="text-transform:uppercase;" />
           </div>
           <button class="admin-btn green" onclick="adminAddStudent()">Save Student to Firebase</button>
           <p id="adminActionMsg" style="min-height:18px;margin:8px 0 0;font-size:0.82rem;color:#86efac;font-weight:700;"></p>
         </div>
-
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
           <strong style="font-size:0.92rem;">Students List (<span id="adminStudentCount">0</span>)</strong>
           <button class="admin-btn sm" onclick="loadAdminStudents()">↻ Refresh</button>
         </div>
         <div id="adminStudentList">Loading...</div>
       </div>
-
-      <!-- Individual Student Progress Report View -->
       <div id="adminStudentView" style="display:none;">
         <button class="admin-btn sm" style="margin-bottom:12px;" onclick="backToAdminDash()">&larr; Back to List</button>
-        <div id="studentReportBody">Loading report...</div>
+        <div id="studentReportBody">Loading...</div>
       </div>
-    </div>
-  </div>
-
-  <!-- Welcome Splash Screen with Student Code + Device Lock -->
-  <div class="splash" id="splashScreen" role="dialog" aria-modal="true" aria-label="Welcome to JD Coaching">
-    <div class="splash-card">
-      <div class="splash-badge">JD Coaching &bull; Interactive Lab</div>
-      <h2 class="splash-title">Welcome to JD</h2>
-      <p class="splash-sub">Active &rarr; Passive Voice Game &bull; 1,943+ Curated Practice Questions</p>
-
-      <div class="code-box">
-        <label for="studentCodeInput">🔐 Student Access Code</label>
-        <input
-          type="text"
-          id="studentCodeInput"
-          class="code-input"
-          placeholder="e.g. JD101"
-          autocomplete="off"
-          onkeydown="if(event.key==='Enter') verifyAndOpen()"
-        />
-      </div>
-
-      <p class="auth-msg" id="authMsg"></p>
-      <button class="open-btn" id="openGameBtn" onclick="verifyAndOpen()">Open Karen &rarr;</button>
-      <div class="splash-note">🔒 1 code = 1 device locked for authorized JD Coaching students only.</div>
-    </div>
-  </div>
-
-  <div class="app">
-    <header>
-      <div class="brand">
-        <h1>JD Coaching — Active &rarr; Passive Game</h1>
-        <small>Classroom Edition &bull; <span id="bankCount">0</span>+ Curated Questions <span class="online-dot"></span> Verified Access</small>
-      </div>
-      <div class="stats">
-        <span class="pill user-pill" id="userBadge" style="display:none;">👤 <span id="studentNameBadge">Student</span></span>
-        <span class="pill score-pill">🏆 Score: <span id="score">0</span></span>
-        <span class="pill streak-pill">🔥 Streak: <span id="streak">0</span></span>
-        <span class="pill correct-pill">✅ Correct: <span id="correctCount">0</span>/<span id="attemptCount">0</span></span>
-        <span class="pill" id="timerWrap" style="display:none;">⏱️ Time: <span class="timer-bar" id="timer">60</span>s</span>
-      </div>
-    </header>
-
-    <div class="controls">
-      <label>
-        <strong>🎛️ Mode:</strong>
-        <select id="modeSelect" onchange="resetMode()">
-          <option value="ALL">All Mixed (1000+)</option>
-          <option value="TENSE">8 Tenses Drill</option>
-          <option value="MODAL">Modals (can/should/must...)</option>
-          <option value="INTERROGATIVE">Interrogative (Who/Do/Did...)</option>
-          <option value="IMPERATIVE">Imperative (Order/Request/Advice)</option>
-          <option value="PREPOSITION">Preposition Verbs (to/in/at/with)</option>
-          <option value="BYDROP">No 'by' / Double Obj / Infinitive</option>
-        </select>
-      </label>
-
-      <label>
-        <strong>🎨 Style:</strong>
-        <select id="styleSelect" onchange="renderCurrent()">
-          <option value="TYPE">Type Answer</option>
-          <option value="MCQ">MCQ (4 Options)</option>
-        </select>
-      </label>
-
-      <button class="btn sec" onclick="toggleSpeed()" id="speedBtn">⏱️ 60s Speed Mode</button>
-      <button class="btn sec" onclick="document.body.classList.toggle('bw')">◑ B&amp;W Mode</button>
-      <button class="btn sec" onclick="resetScore()">↺ Reset Score</button>
-      <button class="replay-intro-btn" onclick="replayIntro()">🏠 Welcome Screen</button>
-    </div>
-
-    <div class="q-box">
-      <div class="tag-row">
-        <span id="qCounter">Question #1</span>
-        <span class="rule-badge" id="qTag">Rule: Present Indefinite</span>
-      </div>
-      <div class="prompt-label">Convert into Passive Voice:</div>
-      <div class="sentence" id="qText">Loading...</div>
-      <div class="sentence-hi" id="qHindi"></div>
-    </div>
-
-    <div class="answer-area" id="typeArea">
-      <input type="text" id="userInput" placeholder="Type passive sentence here and press Enter..." onkeydown="if(event.key==='Enter') checkTyped()" />
-      <div class="action-row">
-        <button class="btn primary-check" onclick="checkTyped()">✓ Check Answer</button>
-        <button class="btn hint-btn" onclick="showHint()">💡 Hint (Formula)</button>
-        <button class="btn sec" onclick="revealAnswer()">👁 Show Answer</button>
-        <button class="btn next-btn" onclick="nextQuestion()">Next Question &rarr;</button>
-      </div>
-    </div>
-
-    <div id="mcqArea" style="display:none;">
-      <div class="mcq-grid" id="mcqGrid"></div>
-      <div class="action-row">
-        <button class="btn hint-btn" onclick="showHint()">💡 Hint (Formula)</button>
-        <button class="btn next-btn" onclick="nextQuestion()">Next Question &rarr;</button>
-      </div>
-    </div>
-
-    <div class="feedback" id="feedback"></div>
-
-    <div class="mistakes-panel" id="mistakesPanel" style="display:none;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3>Mistake Review (<span id="mistakeCount">0</span>)</h3>
-        <button class="btn sec" style="padding:4px 10px;font-size:0.85rem;" onclick="clearMistakes()">Clear</button>
-      </div>
-      <div id="mistakesList"></div>
     </div>
   </div>
 
 <script>
-/* =====================================================================
-   FIREBASE REALTIME DATABASE URL (jd-activepassive)
-   ===================================================================== */
 const FIREBASE_DB_URL = "https://jd-activepassive-default-rtdb.firebaseio.com";
 const ADMIN_PASS = "989798";
-let ACTIVE_STUDENT_CODE = localStorage.getItem("jd_ap_last_code") || "";
+let ACTIVE_STUDENT_CODE = "";
+let ACTIVE_STUDENT_NAME = "Student";
 
-function getBaseUrl() {
-  return FIREBASE_DB_URL.replace(/\/+$/, "");
-}
-
+function getBaseUrl() { return FIREBASE_DB_URL.replace(/\/+$/, ""); }
 function getOrCreateDeviceId() {
   let id = localStorage.getItem("jd_ap_device_id");
   if (!id) {
@@ -870,7 +645,6 @@ function getOrCreateDeviceId() {
   }
   return id;
 }
-
 const DEVICE_ID = getOrCreateDeviceId();
 
 function setAuthMsg(text, isOk = false) {
@@ -879,295 +653,24 @@ function setAuthMsg(text, isOk = false) {
   el.className = "auth-msg" + (isOk ? " ok" : "");
 }
 
-function unlockGameUI(studentName, code) {
+function showHub(name, code) {
+  ACTIVE_STUDENT_NAME = name;
   ACTIVE_STUDENT_CODE = code;
-  const badge = document.getElementById("userBadge");
-  document.getElementById("studentNameBadge").textContent = `${studentName} (${code})`;
-  badge.style.display = "inline-flex";
-
+  document.getElementById("hubStudentName").textContent = `${name} (${code})`;
+  document.getElementById("studentNameBadge").textContent = `${name} (${code})`;
   const splash = document.getElementById("splashScreen");
-  const app = document.querySelector(".app");
   splash.classList.add("hide");
-  app.classList.add("anim-ready");
-  setTimeout(() => { splash.style.display = "none"; }, 480);
+  setTimeout(() => { splash.style.display = "none"; }, 420);
+  document.getElementById("homeHub").style.display = "block";
+  document.getElementById("gameScreen").style.display = "none";
+  updateUIStats();
 }
 
-async function verifyAndOpen() {
-  const btn = document.getElementById("openGameBtn");
-  const code = document.getElementById("studentCodeInput").value.trim().toUpperCase();
-
-  if (!code) {
-    setAuthMsg("Please enter your Student Code (e.g. JD101).");
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = "Checking...";
-  setAuthMsg("Verifying access...", true);
-
-  try {
-    const res = await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}.json`, { cache: "no-store" });
-    if (!res.ok) throw new Error("Network error");
-    const student = await res.json();
-
-    if (!student) {
-      setAuthMsg("Invalid Student Code. Contact JD Coaching.");
-      return;
-    }
-    if (student.active !== true) {
-      setAuthMsg("Access blocked! Contact JD Coaching.");
-      return;
-    }
-
-    if (student.deviceId && student.deviceId !== DEVICE_ID) {
-      setAuthMsg("This code is already locked to another phone.");
-      return;
-    }
-
-    if (!student.deviceId) {
-      const bindRes = await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}/deviceId.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(DEVICE_ID)
-      });
-      if (!bindRes.ok) {
-        setAuthMsg("Could not lock device. Check Firebase rules.");
-        return;
-      }
-    }
-
-    localStorage.setItem("jd_ap_last_code", code);
-    setAuthMsg("Verified! Opening...", true);
-    unlockGameUI(student.name || "Student", code);
-    syncProgressToFirebase();
-  } catch (err) {
-    setAuthMsg("Internet ya Firebase connection check karein.");
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Open Karen →";
-  }
-}
-
-/* =====================================================================
-   LIVE PROGRESS SYNC TO FIREBASE (Score, Attempts, Accuracy, Mistakes)
-   ===================================================================== */
-async function syncProgressToFirebase() {
-  if (!ACTIVE_STUDENT_CODE) return;
-  try {
-    const nowStr = new Date().toLocaleString("en-IN", {
-      day: "2-digit", month: "short", year: "numeric",
-      hour: "2-digit", minute: "2-digit", hour12: true
-    });
-    const payload = {
-      score: score,
-      streak: streak,
-      correctCount: correctCount,
-      attemptCount: attemptCount,
-      lastActive: nowStr,
-      lastMode: document.getElementById("modeSelect").value,
-      recentMistakes: mistakes.slice(0, 5)
-    };
-    await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(ACTIVE_STUDENT_CODE)}/progress.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-  } catch (e) {
-    // Silent fail on offline so student can keep practicing
-  }
-}
-
-/* =====================================================================
-   ADMIN PANEL (Password: 989798) WITH "VIEW" PROGRESS BUTTON
-   ===================================================================== */
-let cachedStudents = {};
-
-function openAdminModal() {
-  document.getElementById("adminModal").classList.add("open");
-  document.getElementById("adminAuthMsg").textContent = "";
-  document.getElementById("adminPassInput").value = "";
-}
-
-function closeAdminModal() {
-  document.getElementById("adminModal").classList.remove("open");
-}
-
-function checkAdminLogin() {
-  const pass = document.getElementById("adminPassInput").value.trim();
-  if (pass === ADMIN_PASS) {
-    document.getElementById("adminLoginView").style.display = "none";
-    document.getElementById("adminStudentView").style.display = "none";
-    document.getElementById("adminDashView").style.display = "block";
-    loadAdminStudents();
-  } else {
-    document.getElementById("adminAuthMsg").textContent = "Galat password!";
-  }
-}
-
-function backToAdminDash() {
-  document.getElementById("adminStudentView").style.display = "none";
-  document.getElementById("adminDashView").style.display = "block";
-  loadAdminStudents();
-}
-
-function setAdminMsg(msg, isErr = false) {
-  const el = document.getElementById("adminActionMsg");
-  el.style.color = isErr ? "#fca5a5" : "#86efac";
-  el.textContent = msg;
-}
-
-async function adminAddStudent() {
-  const name = document.getElementById("newStudentName").value.trim();
-  const code = document.getElementById("newStudentCode").value.trim().toUpperCase().replace(/\s+/g, "");
-
-  if (!name || !code) {
-    setAdminMsg("Naam aur Code dono daalein.", true);
-    return;
-  }
-
-  setAdminMsg("Saving...");
-  try {
-    const res = await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}.json`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: name, active: true })
-    });
-    if (!res.ok) throw new Error("Save failed");
-    document.getElementById("newStudentName").value = "";
-    document.getElementById("newStudentCode").value = "";
-    setAdminMsg(`Saved: ${name} (${code})`);
-    loadAdminStudents();
-  } catch (e) {
-    setAdminMsg("Save nahi ho paya. Internet check karein.", true);
-  }
-}
-
-async function loadAdminStudents() {
-  const listEl = document.getElementById("adminStudentList");
-  listEl.innerHTML = "<div style='font-size:0.85rem;color:#94a3b8;'>Loading students...</div>";
-  try {
-    const res = await fetch(`${getBaseUrl()}/allowed_students.json`, { cache: "no-store" });
-    const data = await res.json();
-    cachedStudents = data || {};
-    if (!data) {
-      document.getElementById("adminStudentCount").textContent = "0";
-      listEl.innerHTML = "<div style='font-size:0.85rem;color:#94a3b8;'>Abhi koi student nahi hai.</div>";
-      return;
-    }
-    const keys = Object.keys(data).sort();
-    document.getElementById("adminStudentCount").textContent = keys.length;
-    listEl.innerHTML = keys.map(code => {
-      const s = data[code] || {};
-      const p = s.progress || {};
-      const isActive = s.active === true;
-      const lockedText = s.deviceId ? "🔒 Locked" : "🟢 New";
-      const attempts = p.attemptCount || 0;
-      const scoreVal = p.score || 0;
-      return `
-        <div class="student-item">
-          <div>
-            <strong>${escapeHtml(s.name || "Student")}</strong> <span style="color:#93c5fd;">(${escapeHtml(code)})</span>
-            <div class="st-meta">${isActive ? "✅ Allowed" : "⛔ Blocked"} &bull; ${lockedText} &bull; 🏆 ${scoreVal} pts (${attempts} Qs)</div>
-          </div>
-          <div class="st-actions">
-            <button class="admin-btn sm purple" onclick="viewStudentProgress('${escapeJs(code)}')">👁 View</button>
-            <button class="admin-btn sm ${isActive ? "amber" : "green"}" onclick="toggleStudentActive('${escapeJs(code)}', ${!isActive})">
-              ${isActive ? "Block" : "Allow"}
-            </button>
-            ${s.deviceId ? `<button class="admin-btn sm" onclick="resetStudentDevice('${escapeJs(code)}')">Reset Lock</button>` : ""}
-            <button class="admin-btn sm red" onclick="deleteStudent('${escapeJs(code)}')">Delete</button>
-          </div>
-        </div>
-      `;
-    }).join("");
-  } catch (e) {
-    listEl.innerHTML = "<div style='font-size:0.85rem;color:#fca5a5;'>Error loading list.</div>";
-  }
-}
-
-function viewStudentProgress(code) {
-  const s = cachedStudents[code] || {};
-  const p = s.progress || {};
-  const attempts = p.attemptCount || 0;
-  const correct = p.correctCount || 0;
-  const acc = attempts > 0 ? Math.round((correct / attempts) * 100) : 0;
-  const mistakesArr = Array.isArray(p.recentMistakes) ? p.recentMistakes : [];
-
-  document.getElementById("adminDashView").style.display = "none";
-  document.getElementById("adminStudentView").style.display = "block";
-
-  const mistakesHtml = mistakesArr.length > 0
-    ? mistakesArr.map(m => `
-        <div class="report-mistake">
-          <strong>${escapeHtml(m.tag || "Rule")}:</strong> ${escapeHtml(m.q || "")}<br/>
-          <span style="color:#fca5a5;">Bacche ne likha:</span> ${escapeHtml(m.yours || "(blank)")}<br/>
-          <span style="color:#86efac;">Sahi jawab:</span> ${escapeHtml(m.right || "")}
-        </div>
-      `).join("")
-    : `<div style="font-size:0.84rem;color:#94a3b8;">Abhi tak koi galti record nahi hui hai.</div>`;
-
-  document.getElementById("studentReportBody").innerHTML = `
-    <div style="border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:10px;">
-      <h4 style="margin:0;font-size:1.15rem;">👤 ${escapeHtml(s.name || "Student")} <span style="color:#93c5fd;">(${escapeHtml(code)})</span></h4>
-      <div class="st-meta" style="margin-top:4px;">
-        Last Active: <strong>${escapeHtml(p.lastActive || "Abhi login nahi kiya")}</strong><br/>
-        Device: <strong>${s.deviceId ? "🔒 Phone Locked (" + escapeHtml(s.deviceId.slice(0, 12)) + "...)" : "🟢 Unlocked"}</strong>
-      </div>
-    </div>
-
-    <div class="report-grid">
-      <div class="report-stat">
-        <div class="val" style="color:#fbbf24;">${p.score || 0}</div>
-        <div class="lbl">🏆 Total Score</div>
-      </div>
-      <div class="report-stat">
-        <div class="val" style="color:#34d399;">${acc}%</div>
-        <div class="lbl">🎯 Accuracy (${correct}/${attempts})</div>
-      </div>
-      <div class="report-stat">
-        <div class="val" style="color:#fb923c;">${p.streak || 0}</div>
-        <div class="lbl">🔥 Current Streak</div>
-      </div>
-      <div class="report-stat">
-        <div class="val" style="font-size:1rem;color:#93c5fd;">${escapeHtml(p.lastMode || "ALL")}</div>
-        <div class="lbl">🎛️ Last Mode</div>
-      </div>
-    </div>
-
-    <div style="font-weight:800;font-size:0.9rem;margin:12px 0 8px;">❌ Recent Mistakes (${mistakesArr.length})</div>
-    ${mistakesHtml}
-  `;
-}
-
-async function toggleStudentActive(code, newStatus) {
-  await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}/active.json`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(newStatus)
-  });
-  loadAdminStudents();
-}
-
-async function resetStudentDevice(code) {
-  await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}/deviceId.json`, {
-    method: "DELETE"
-  });
-  loadAdminStudents();
-}
-
-async function deleteStudent(code) {
-  if (!confirm(`Delete student ${code}?`)) return;
-  await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}.json`, {
-    method: "DELETE"
-  });
-  loadAdminStudents();
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-}
-function escapeJs(s) {
-  return String(s).replace(/'/g,"\'");
+function goHomeHub() {
+  if (speedTimer) { clearInterval(speedTimer); speedTimer = null; document.getElementById("timerWrap").style.display = "none"; document.getElementById("speedBtn").textContent = "⏱️ 60s"; }
+  document.getElementById("gameScreen").style.display = "none";
+  document.getElementById("homeHub").style.display = "block";
+  updateUIStats();
 }
 
 function replayIntro() {
@@ -1175,262 +678,232 @@ function replayIntro() {
   splash.style.display = "flex";
   void splash.offsetWidth;
   splash.classList.remove("hide");
-  const lastCode = localStorage.getItem("jd_ap_last_code");
-  if (lastCode) document.getElementById("studentCodeInput").value = lastCode;
+  document.getElementById("studentCodeInput").value = "";
+  setAuthMsg("");
 }
 
-/* =====================================================================
-   GAME ENGINE WITH HINDI TRANSLATIONS (1,943+ Active -> Passive Qs)
-   ===================================================================== */
+async function verifyAndOpen() {
+  const btn = document.getElementById("openGameBtn");
+  const code = document.getElementById("studentCodeInput").value.trim().toUpperCase();
+  if (!code) { setAuthMsg("Please enter your Student Code."); return; }
+
+  btn.disabled = true; btn.textContent = "Checking...";
+  setAuthMsg("Verifying access...", true);
+  try {
+    const res = await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}.json`, { cache: "no-store" });
+    if (!res.ok) throw new Error("Network");
+    const student = await res.json();
+    if (!student) { setAuthMsg("Invalid Student Code. Contact JD Coaching."); return; }
+    if (student.active !== true) { setAuthMsg("Access blocked! Contact JD Coaching."); return; }
+    if (student.deviceId && student.deviceId !== DEVICE_ID) {
+      setAuthMsg("This code is already locked to another phone."); return;
+    }
+    if (!student.deviceId) {
+      await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}/deviceId.json`, {
+        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(DEVICE_ID)
+      });
+    }
+    localStorage.setItem("jd_ap_last_code", code);
+    showHub(student.name || "Student", code);
+    syncProgressToFirebase();
+  } catch (err) {
+    setAuthMsg("Internet ya Firebase connection check karein.");
+  } finally {
+    btn.disabled = false; btn.textContent = "Open Karen →";
+  }
+}
+
+async function syncProgressToFirebase() {
+  if (!ACTIVE_STUDENT_CODE) return;
+  try {
+    const nowStr = new Date().toLocaleString("en-IN", { day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit", hour12:true });
+    await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(ACTIVE_STUDENT_CODE)}/progress.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        score, streak, correctCount, attemptCount,
+        lastActive: nowStr,
+        lastMode: document.getElementById("categorySelect").value + " (" + document.getElementById("classLevelSelect").value + ")",
+        recentMistakes: mistakes.slice(0, 5)
+      })
+    });
+  } catch (e) {}
+}
+
+/* ================= QUESTION LIBRARY (6,000+ QUESTIONS) ================= */
 const norm = s => s.toLowerCase().replace(/[.?!,'’"]/g, "").replace(/\s+/g, " ").trim();
 
 const SUBS = [
-  { a: "He", p: "him", n: "s", hi: "वह", hiNe: "उसने", g: "m" },
-  { a: "She", p: "her", n: "s", hi: "वह", hiNe: "उसने", g: "f" },
-  { a: "Ram", p: "Ram", n: "s", hi: "राम", hiNe: "राम ने", g: "m" },
-  { a: "Sita", p: "Sita", n: "s", hi: "सीता", hiNe: "सीता ने", g: "f" },
-  { a: "I", p: "me", n: "i", hi: "मैं", hiNe: "मैंने", g: "i" },
-  { a: "We", p: "us", n: "p", hi: "हम", hiNe: "हमने", g: "p" },
-  { a: "They", p: "them", n: "p", hi: "वे", hiNe: "उन्होंने", g: "p" },
-  { a: "The boy", p: "the boy", n: "s", hi: "लड़का", hiNe: "लड़के ने", g: "m" },
-  { a: "The teacher", p: "the teacher", n: "s", hi: "शिक्षक", hiNe: "शिक्षक ने", g: "m" }
+  { a:"He", p:"him", n:"s", hi:"वह", hiNe:"उसने", g:"m", lvl:"1-5" },
+  { a:"She", p:"her", n:"s", hi:"वह", hiNe:"उसने", g:"f", lvl:"1-5" },
+  { a:"Ram", p:"Ram", n:"s", hi:"राम", hiNe:"राम ने", g:"m", lvl:"1-5" },
+  { a:"Sita", p:"Sita", n:"s", hi:"सीता", hiNe:"सीता ने", g:"f", lvl:"1-5" },
+  { a:"I", p:"me", n:"i", hi:"मैं", hiNe:"मैंने", g:"i", lvl:"1-5" },
+  { a:"We", p:"us", n:"p", hi:"हम", hiNe:"हमने", g:"p", lvl:"6-8" },
+  { a:"They", p:"them", n:"p", hi:"वे", hiNe:"उन्होंने", g:"p", lvl:"6-8" },
+  { a:"The boy", p:"the boy", n:"s", hi:"लड़का", hiNe:"लड़के ने", g:"m", lvl:"6-8" },
+  { a:"The teacher", p:"the teacher", n:"s", hi:"शिक्षक", hiNe:"शिक्षक ने", g:"m", lvl:"9-10" },
+  { a:"The doctor", p:"the doctor", n:"s", hi:"डॉक्टर", hiNe:"डॉक्टर ने", g:"m", lvl:"9-10" }
 ];
 
-const PAIRS = [
-  {
-    v: { base:"write", s:"writes", past:"wrote", v3:"written", ing:"writing", hiRoot:"लिख", hiV3:"लिखा" },
-    objs: [
-      { o:"a letter", cap:"A letter", n:"s", hi:"एक पत्र" },
-      { o:"the notes", cap:"The notes", n:"p", hi:"नोट्स" },
-      { o:"a story", cap:"A story", n:"s", hi:"एक कहानी" }
-    ]
-  },
-  {
-    v: { base:"read", s:"reads", past:"read", v3:"read", ing:"reading", hiRoot:"पढ़", hiV3:"पढ़ा" },
-    objs: [
-      { o:"a book", cap:"A book", n:"s", hi:"एक किताब" },
-      { o:"the newspapers", cap:"The newspapers", n:"p", hi:"अखबार" },
-      { o:"this chapter", cap:"This chapter", n:"s", hi:"यह अध्याय" }
-    ]
-  },
-  {
-    v: { base:"clean", s:"cleans", past:"cleaned", v3:"cleaned", ing:"cleaning", hiRoot:"साफ़ कर", hiV3:"साफ़ किया" },
-    objs: [
-      { o:"the room", cap:"The room", n:"s", hi:"कमरा" },
-      { o:"the windows", cap:"The windows", n:"p", hi:"खिड़कियाँ" },
-      { o:"the table", cap:"The table", n:"s", hi:"मेज़" }
-    ]
-  },
-  {
-    v: { base:"repair", s:"repairs", past:"repaired", v3:"repaired", ing:"repairing", hiRoot:"मरम्मत कर", hiV3:"मरम्मत की" },
-    objs: [
-      { o:"the car", cap:"The car", n:"s", hi:"कार की" },
-      { o:"the bicycles", cap:"The bicycles", n:"p", hi:"साइकिलों की" },
-      { o:"this laptop", cap:"This laptop", n:"s", hi:"इस लैपटॉप की" }
-    ]
-  },
-  {
-    v: { base:"solve", s:"solves", past:"solved", v3:"solved", ing:"solving", hiRoot:"हल कर", hiV3:"हल किया" },
-    objs: [
-      { o:"this sum", cap:"This sum", n:"s", hi:"यह सवाल" },
-      { o:"the questions", cap:"The questions", n:"p", hi:"प्रश्न" },
-      { o:"the puzzle", cap:"The puzzle", n:"s", hi:"पहेली" }
-    ]
-  },
-  {
-    v: { base:"drink", s:"drinks", past:"drank", v3:"drunk", ing:"drinking", hiRoot:"पी", hiV3:"पिया" },
-    objs: [
-      { o:"hot milk", cap:"Hot milk", n:"s", hi:"गर्म दूध" },
-      { o:"cold water", cap:"Cold water", n:"s", hi:"ठंडा पानी" }
-    ]
-  },
-  {
-    v: { base:"paint", s:"paints", past:"painted", v3:"painted", ing:"painting", hiRoot:"रंग", hiV3:"रंगा" },
-    objs: [
-      { o:"a picture", cap:"A picture", n:"s", hi:"एक चित्र" },
-      { o:"the walls", cap:"The walls", n:"p", hi:"दीवारें" }
-    ]
-  },
-  {
-    v: { base:"open", s:"opens", past:"opened", v3:"opened", ing:"opening", hiRoot:"खोल", hiV3:"खोला" },
-    objs: [
-      { o:"the door", cap:"The door", n:"s", hi:"दरवाज़ा" },
-      { o:"the boxes", cap:"The boxes", n:"p", hi:"डिब्बे" }
-    ]
-  },
-  {
-    v: { base:"buy", s:"buys", past:"bought", v3:"bought", ing:"buying", hiRoot:"खरीद", hiV3:"खरीदा" },
-    objs: [
-      { o:"a new car", cap:"A new car", n:"s", hi:"एक नई कार" },
-      { o:"fresh apples", cap:"Fresh apples", n:"p", hi:"ताज़े सेब" }
-    ]
-  }
+const VERB_SETS = [
+  { base:"write", s:"writes", past:"wrote", v3:"written", ing:"writing", hiR:"लिख", hiV3:"लिखा", lvl:"1-5", objs:[
+    { o:"a letter", cap:"A letter", n:"s", hi:"एक पत्र" },
+    { o:"a story", cap:"A story", n:"s", hi:"एक कहानी" },
+    { o:"the notes", cap:"The notes", n:"p", hi:"नोट्स" }
+  ]},
+  { base:"read", s:"reads", past:"read", v3:"read", ing:"reading", hiR:"पढ़", hiV3:"पढ़ा", lvl:"1-5", objs:[
+    { o:"a book", cap:"A book", n:"s", hi:"एक किताब" },
+    { o:"the newspaper", cap:"The newspaper", n:"s", hi:"अखबार" },
+    { o:"this chapter", cap:"This chapter", n:"s", hi:"यह अध्याय" }
+  ]},
+  { base:"eat", s:"eats", past:"ate", v3:"eaten", ing:"eating", hiR:"खा", hiV3:"खाया", lvl:"1-5", objs:[
+    { o:"an apple", cap:"An apple", n:"s", hi:"एक सेब" },
+    { o:"sweet mangoes", cap:"Sweet mangoes", n:"p", hi:"मीठे आम" },
+    { o:"dinner", cap:"Dinner", n:"s", hi:"रात का खाना" }
+  ]},
+  { base:"drink", s:"drinks", past:"drank", v3:"drunk", ing:"drinking", hiR:"पी", hiV3:"पिया", lvl:"1-5", objs:[
+    { o:"hot milk", cap:"Hot milk", n:"s", hi:"गर्म दूध" },
+    { o:"cold water", cap:"Cold water", n:"s", hi:"ठंडा पानी" }
+  ]},
+  { base:"clean", s:"cleans", past:"cleaned", v3:"cleaned", ing:"cleaning", hiR:"साफ़ कर", hiV3:"साफ़ किया", lvl:"6-8", objs:[
+    { o:"the room", cap:"The room", n:"s", hi:"कमरा" },
+    { o:"the windows", cap:"The windows", n:"p", hi:"खिड़कियाँ" },
+    { o:"the table", cap:"The table", n:"s", hi:"मेज़" }
+  ]},
+  { base:"open", s:"opens", past:"opened", v3:"opened", ing:"opening", hiR:"खोल", hiV3:"खोला", lvl:"1-5", objs:[
+    { o:"the door", cap:"The door", n:"s", hi:"दरवाज़ा" },
+    { o:"the boxes", cap:"The boxes", n:"p", hi:"डिब्बे" }
+  ]},
+  { base:"paint", s:"paints", past:"painted", v3:"painted", ing:"painting", hiR:"रंग", hiV3:"रंगा", lvl:"6-8", objs:[
+    { o:"a picture", cap:"A picture", n:"s", hi:"एक चित्र" },
+    { o:"the walls", cap:"The walls", n:"p", hi:"दीवारें" }
+  ]},
+  { base:"solve", s:"solves", past:"solved", v3:"solved", ing:"solving", hiR:"हल कर", hiV3:"हल किया", lvl:"9-10", objs:[
+    { o:"this sum", cap:"This sum", n:"s", hi:"यह सवाल" },
+    { o:"the questions", cap:"The questions", n:"p", hi:"प्रश्न" },
+    { o:"the puzzle", cap:"The puzzle", n:"s", hi:"पहेली" }
+  ]},
+  { base:"repair", s:"repairs", past:"repaired", v3:"repaired", ing:"repairing", hiR:"मरम्मत कर", hiV3:"मरम्मत की", lvl:"9-10", objs:[
+    { o:"the car", cap:"The car", n:"s", hi:"कार की" },
+    { o:"this laptop", cap:"This laptop", n:"s", hi:"इस लैपटॉप की" }
+  ]},
+  { base:"buy", s:"buys", past:"bought", v3:"bought", ing:"buying", hiR:"खरीद", hiV3:"खरीदा", lvl:"6-8", objs:[
+    { o:"a new car", cap:"A new car", n:"s", hi:"एक नई कार" },
+    { o:"fresh apples", cap:"Fresh apples", n:"p", hi:"ताज़े सेब" }
+  ]},
+  { base:"sing", s:"sings", past:"sang", v3:"sung", ing:"singing", hiR:"गा", hiV3:"गाया", lvl:"1-5", objs:[
+    { o:"a song", cap:"A song", n:"s", hi:"एक गीत" },
+    { o:"sweet songs", cap:"Sweet songs", n:"p", hi:"मधुर गीत" }
+  ]},
+  { base:"play", s:"plays", past:"played", v3:"played", ing:"playing", hiR:"खेल", hiV3:"खेला", lvl:"1-5", objs:[
+    { o:"cricket", cap:"Cricket", n:"s", hi:"क्रिकेट" },
+    { o:"football", cap:"Football", n:"s", hi:"फुटबॉल" }
+  ]}
 ];
 
-function hiEndTa(g) { return g === "f" ? "ती है।" : g === "i" ? "ता हूँ।" : g === "p" ? "ते हैं।" : "ता है।"; }
-function hiEndRaha(g) { return g === "f" ? "रही है।" : g === "i" ? "रहा हूँ।" : g === "p" ? "रहे हैं।" : "रहा है।"; }
-function hiEndRahaPast(g) { return g === "f" ? "रही थी।" : g === "p" ? "रहे थे।" : "रहा था।"; }
-function hiEndGa(g) { return g === "f" ? "एगी।" : g === "i" ? "ऊँगा।" : g === "p" ? "एँगे।" : "एगा।"; }
-function hiAuxHa() { return "है।"; }
-function hiModalWord(m) {
-  return { can:"सकता", could:"सकता था", should:"चाहिए", must:"ज़रूर चाहिए", may:"सकता", would:"चाहेगा" }[m] || m;
-}
-function hiTenseSentence(s, v, o, type) {
-  const r = v.hiRoot;
-  if (type === "PRE_IND") return `${s.hi} ${o.hi} ${r}${hiEndTa(s.g)}`;
-  if (type === "PRE_CON") return `${s.hi} ${o.hi} ${r} ${hiEndRaha(s.g)}`;
-  if (type === "PRE_PER") return `${s.hiNe} ${o.hi} ${v.hiV3} है।`;
-  if (type === "PAST_IND") return `${s.hiNe} ${o.hi} ${v.hiV3}।`;
-  if (type === "PAST_CON") return `${s.hi} ${o.hi} ${r} ${hiEndRahaPast(s.g)}`;
-  if (type === "PAST_PER") return `${s.hiNe} ${o.hi} ${v.hiV3} था।`;
-  if (type === "FUT_IND") return `${s.hi} ${o.hi} ${r}${hiEndGa(s.g)}`;
-  if (type === "FUT_PER") return `${s.hi} ${o.hi} ${v.hiV3} चुका होगा।`;
-  return "";
-}
-
-function hvPre(n) { return n === "s" ? "is" : n === "i" ? "am" : "are"; }
-function hvPast(n) { return n === "s" || n === "i" ? "was" : "were"; }
-function hvHas(n) { return n === "s" ? "has" : "have"; }
-function doDoes(n) { return n === "s" ? "Does" : "Do"; }
+function hvPre(n){ return n==="s"?"is":n==="i"?"am":"are"; }
+function hvPast(n){ return (n==="s"||n==="i")?"was":"were"; }
+function hvHas(n){ return n==="s"?"has":"have"; }
+function doDoes(n){ return n==="s"?"Does":"Do"; }
+function hiTa(g){ return g==="f"?"ती है।":g==="i"?"ता हूँ।":g==="p"?"ते हैं।":"ता है।"; }
+function hiRaha(g){ return g==="f"?"रही है।":g==="i"?"रहा हूँ।":g==="p"?"रहे हैं।":"रहा है।"; }
+function hiRahaPast(g){ return g==="f"?"रही थी।":g==="p"?"रहे थे।":"रहा था।"; }
+function hiGa(g){ return g==="f"?"एगी।":g==="i"?"ऊँगा।":g==="p"?"एँगे।":"एगा।"; }
 
 const BANK = [];
 
+// 1) ACTIVE -> PASSIVE (8 Tenses)
 for (const s of SUBS) {
-  for (const p of PAIRS) {
-    const v = p.v;
-    for (const o of p.objs) {
-      const oPre = o.n === "s" ? "is" : "are";
-      const oPast = o.n === "s" ? "was" : "were";
-      const oHas = o.n === "s" ? "has" : "have";
-      const shallWill = "will";
-      const sV1 = s.n === "s" ? v.s : v.base;
+  for (const v of VERB_SETS) {
+    for (const o of v.objs) {
+      const oPre = o.n==="s"?"is":"are";
+      const oPast = o.n==="s"?"was":"were";
+      const oHas = o.n==="s"?"has":"have";
+      const sV1 = s.n==="s"?v.s:v.base;
+      const lvl = (v.lvl==="9-10"||s.lvl==="9-10") ? "9-10" : (v.lvl==="6-8"||s.lvl==="6-8") ? "6-8" : "1-5";
 
-      BANK.push({ cat:"TENSE", tag:"Present Indefinite", q:`${s.a} ${sV1} ${o.o}.`, hi: hiTenseSentence(s, v, o, "PRE_IND"), a:`${o.cap} ${oPre} ${v.v3} by ${s.p}.`, hint:"Obj + is/am/are + V3 + by + Sub" });
-      BANK.push({ cat:"TENSE", tag:"Present Continuous", q:`${s.a} ${hvPre(s.n)} ${v.ing} ${o.o}.`, hi: hiTenseSentence(s, v, o, "PRE_CON"), a:`${o.cap} ${oPre} being ${v.v3} by ${s.p}.`, hint:"Obj + is/am/are + being + V3 + by + Sub" });
-      BANK.push({ cat:"TENSE", tag:"Present Perfect", q:`${s.a} ${hvHas(s.n)} ${v.v3} ${o.o}.`, hi: hiTenseSentence(s, v, o, "PRE_PER"), a:`${o.cap} ${oHas} been ${v.v3} by ${s.p}.`, hint:"Obj + has/have + been + V3 + by + Sub" });
-      BANK.push({ cat:"TENSE", tag:"Past Indefinite", q:`${s.a} ${v.past} ${o.o}.`, hi: hiTenseSentence(s, v, o, "PAST_IND"), a:`${o.cap} ${oPast} ${v.v3} by ${s.p}.`, hint:"Obj + was/were + V3 + by + Sub" });
-      BANK.push({ cat:"TENSE", tag:"Past Continuous", q:`${s.a} ${hvPast(s.n)} ${v.ing} ${o.o}.`, hi: hiTenseSentence(s, v, o, "PAST_CON"), a:`${o.cap} ${oPast} being ${v.v3} by ${s.p}.`, hint:"Obj + was/were + being + V3 + by + Sub" });
-      BANK.push({ cat:"TENSE", tag:"Past Perfect", q:`${s.a} had ${v.v3} ${o.o}.`, hi: hiTenseSentence(s, v, o, "PAST_PER"), a:`${o.cap} had been ${v.v3} by ${s.p}.`, hint:"Obj + had been + V3 + by + Sub" });
-      BANK.push({ cat:"TENSE", tag:"Future Indefinite", q:`${s.a} ${shallWill} ${v.base} ${o.o}.`, hi: hiTenseSentence(s, v, o, "FUT_IND"), a:`${o.cap} will be ${v.v3} by ${s.p}.`, hint:"Obj + will/shall be + V3 + by + Sub" });
-      BANK.push({ cat:"TENSE", tag:"Future Perfect", q:`${s.a} ${shallWill} have ${v.v3} ${o.o}.`, hi: hiTenseSentence(s, v, o, "FUT_PER"), a:`${o.cap} will have been ${v.v3} by ${s.p}.`, hint:"Obj + will/shall have been + V3 + by + Sub" });
+      const preInd = `${s.a} ${sV1} ${o.o}.`;
+      const preCon = `${s.a} ${hvPre(s.n)} ${v.ing} ${o.o}.`;
+      const prePer = `${s.a} ${hvHas(s.n)} ${v.v3} ${o.o}.`;
+      const pastInd = `${s.a} ${v.past} ${o.o}.`;
+      const pastCon = `${s.a} ${hvPast(s.n)} ${v.ing} ${o.o}.`;
+      const pastPer = `${s.a} had ${v.v3} ${o.o}.`;
+      const futInd = `${s.a} will ${v.base} ${o.o}.`;
+      const futPer = `${s.a} will have ${v.v3} ${o.o}.`;
+
+      const hiPI = `${s.hi} ${o.hi} ${v.hiR}${hiTa(s.g)}`;
+      const hiPC = `${s.hi} ${o.hi} ${v.hiR} ${hiRaha(s.g)}`;
+      const hiPP = `${s.hiNe} ${o.hi} ${v.hiV3} है।`;
+      const hiPaI = `${s.hiNe} ${o.hi} ${v.hiV3}।`;
+      const hiPaC = `${s.hi} ${o.hi} ${v.hiR} ${hiRahaPast(s.g)}`;
+      const hiPaP = `${s.hiNe} ${o.hi} ${v.hiV3} था।`;
+      const hiFI = `${s.hi} ${o.hi} ${v.hiR}${hiGa(s.g)}`;
+      const hiFP = `${s.hi} ${o.hi} ${v.hiV3} चुका होगा।`;
+
+      // Active -> Passive entries
+      BANK.push({ cat:"AP", lvl, tag:"Present Indefinite", prompt:"Convert into Passive Voice:", q:preInd, hi:hiPI, a:`${o.cap} ${oPre} ${v.v3} by ${s.p}.`, hint:"Obj + is/am/are + V3 + by + Sub" });
+      BANK.push({ cat:"AP", lvl, tag:"Present Continuous", prompt:"Convert into Passive Voice:", q:preCon, hi:hiPC, a:`${o.cap} ${oPre} being ${v.v3} by ${s.p}.`, hint:"Obj + is/am/are + being + V3 + by + Sub" });
+      BANK.push({ cat:"AP", lvl, tag:"Present Perfect", prompt:"Convert into Passive Voice:", q:prePer, hi:hiPP, a:`${o.cap} ${oHas} been ${v.v3} by ${s.p}.`, hint:"Obj + has/have + been + V3 + by + Sub" });
+      BANK.push({ cat:"AP", lvl, tag:"Past Indefinite", prompt:"Convert into Passive Voice:", q:pastInd, hi:hiPaI, a:`${o.cap} ${oPast} ${v.v3} by ${s.p}.`, hint:"Obj + was/were + V3 + by + Sub" });
+      BANK.push({ cat:"AP", lvl, tag:"Past Continuous", prompt:"Convert into Passive Voice:", q:pastCon, hi:hiPaC, a:`${o.cap} ${oPast} being ${v.v3} by ${s.p}.`, hint:"Obj + was/were + being + V3 + by + Sub" });
+      BANK.push({ cat:"AP", lvl, tag:"Past Perfect", prompt:"Convert into Passive Voice:", q:pastPer, hi:hiPaP, a:`${o.cap} had been ${v.v3} by ${s.p}.`, hint:"Obj + had been + V3 + by + Sub" });
+      BANK.push({ cat:"AP", lvl, tag:"Future Indefinite", prompt:"Convert into Passive Voice:", q:futInd, hi:hiFI, a:`${o.cap} will be ${v.v3} by ${s.p}.`, hint:"Obj + will be + V3 + by + Sub" });
+      BANK.push({ cat:"AP", lvl:"11-12", tag:"Future Perfect", prompt:"Convert into Passive Voice:", q:futPer, hi:hiFP, a:`${o.cap} will have been ${v.v3} by ${s.p}.`, hint:"Obj + will have been + V3 + by + Sub" });
+
+      // 2) HINDI -> ENGLISH TENSE (8 Tenses)
+      BANK.push({ cat:"H2E", lvl, tag:"Present Indefinite", prompt:"Translate into English:", q:hiPI, hi:"", a:preInd, hint:"Sub + V1(s/es) + Obj" });
+      BANK.push({ cat:"H2E", lvl, tag:"Present Continuous", prompt:"Translate into English:", q:hiPC, hi:"", a:preCon, hint:"Sub + is/am/are + V4(ing) + Obj" });
+      BANK.push({ cat:"H2E", lvl, tag:"Present Perfect", prompt:"Translate into English:", q:hiPP, hi:"", a:prePer, hint:"Sub + has/have + V3 + Obj" });
+      BANK.push({ cat:"H2E", lvl, tag:"Past Indefinite", prompt:"Translate into English:", q:hiPaI, hi:"", a:pastInd, hint:"Sub + V2 + Obj" });
+      BANK.push({ cat:"H2E", lvl, tag:"Past Continuous", prompt:"Translate into English:", q:hiPaC, hi:"", a:pastCon, hint:"Sub + was/were + V4(ing) + Obj" });
+      BANK.push({ cat:"H2E", lvl:"9-10", tag:"Past Perfect", prompt:"Translate into English:", q:hiPaP, hi:"", a:pastPer, hint:"Sub + had + V3 + Obj" });
+      BANK.push({ cat:"H2E", lvl, tag:"Future Indefinite", prompt:"Translate into English:", q:hiFI, hi:"", a:futInd, hint:"Sub + will + V1 + Obj" });
+      BANK.push({ cat:"H2E", lvl:"11-12", tag:"Future Perfect", prompt:"Translate into English:", q:hiFP, hi:"", a:futPer, hint:"Sub + will have + V3 + Obj" });
+
+      // 3) ENGLISH -> ENGLISH TENSE CONVERSION
+      BANK.push({ cat:"E2E", lvl, tag:"→ Present Continuous", prompt:"Change into Present Continuous Tense:", q:preInd, hi:hiPC, a:preCon, hint:"Sub + is/am/are + V4(ing) + Obj" });
+      BANK.push({ cat:"E2E", lvl, tag:"→ Past Indefinite", prompt:"Change into Past Indefinite Tense:", q:preInd, hi:hiPaI, a:pastInd, hint:"Sub + V2 + Obj" });
+      BANK.push({ cat:"E2E", lvl, tag:"→ Future Indefinite", prompt:"Change into Future Indefinite Tense:", q:preInd, hi:hiFI, a:futInd, hint:"Sub + will + V1 + Obj" });
+      BANK.push({ cat:"E2E", lvl:"6-8", tag:"→ Present Perfect", prompt:"Change into Present Perfect Tense:", q:pastInd, hi:hiPP, a:prePer, hint:"Sub + has/have + V3 + Obj" });
+      BANK.push({ cat:"E2E", lvl:"9-10", tag:"→ Past Continuous", prompt:"Change into Past Continuous Tense:", q:preCon, hi:hiPaC, a:pastCon, hint:"Sub + was/were + V4(ing) + Obj" });
+      BANK.push({ cat:"E2E", lvl:"11-12", tag:"→ Past Perfect", prompt:"Change into Past Perfect Tense:", q:pastInd, hi:hiPaP, a:pastPer, hint:"Sub + had + V3 + Obj" });
     }
   }
 }
 
-const MODALS = ["can", "could", "should", "must", "may", "would"];
-for (const s of SUBS.slice(0, 6)) {
-  for (const m of MODALS) {
-    for (const p of PAIRS.slice(0, 5)) {
-      const o = p.objs[0];
-      const hiModal = m === "can" || m === "may"
-        ? `${s.hi} ${o.hi} ${p.v.hiRoot} सकता है।`
-        : m === "could"
-          ? `${s.hi} ${o.hi} ${p.v.hiRoot} सकता था।`
-          : m === "should"
-            ? `${s.hi} को ${o.hi} ${p.v.hiRoot}ना चाहिए।`
-            : m === "must"
-              ? `${s.hi} को ${o.hi} अवश्य ${p.v.hiRoot}ना चाहिए।`
-              : `${s.hi} ${o.hi} ${p.v.hiRoot}ता होगा।`;
-      BANK.push({
-        cat: "MODAL",
-        tag: `Modal (${m})`,
-        q: `${s.a} ${m} ${p.v.base} ${o.o}.`,
-        hi: hiModal,
-        a: `${o.cap} ${m} be ${p.v.v3} by ${s.p}.`,
-        hint: `Obj + ${m} be + V3 + by + Sub`
-      });
-    }
-  }
-}
-
-for (const s of SUBS.slice(0, 6)) {
-  for (const p of PAIRS.slice(0, 5)) {
-    const o = p.objs[0];
-    const oPre = o.n === "s" ? "Is" : "Are";
-    const oPast = o.n === "s" ? "Was" : "Were";
-    BANK.push({
-      cat: "INTERROGATIVE",
-      tag: "Interrogative (Do/Does)",
-      q: `${doDoes(s.n)} ${s.a === "I" ? "I" : s.a.toLowerCase()} ${p.v.base} ${o.o}?`,
-      hi: `क्या ${s.hi} ${o.hi} ${p.v.hiRoot}${hiEndTa(s.g).replace("।", "?")}`,
-      a: `${oPre} ${o.o} ${p.v.v3} by ${s.p}?`,
-      hint: "Is/Am/Are + Obj + V3 + by + Sub?"
-    });
-    BANK.push({
-      cat: "INTERROGATIVE",
-      tag: "Interrogative (Did)",
-      q: `Did ${s.a === "I" ? "I" : s.a.toLowerCase()} ${p.v.base} ${o.o}?`,
-      hi: `क्या ${s.hiNe} ${o.hi} ${p.v.hiV3}?`,
-      a: `${oPast} ${o.o} ${p.v.v3} by ${s.p}?`,
-      hint: "Was/Were + Obj + V3 + by + Sub?"
-    });
-  }
-}
-for (const p of PAIRS) {
-  const o = p.objs[0];
-  const oPast = o.n === "s" ? "was" : "were";
-  BANK.push({
-    cat: "INTERROGATIVE",
-    tag: "Interrogative (Who -> By whom)",
-    q: `Who ${p.v.past} ${o.o}?`,
-    hi: `किसने ${o.hi} ${p.v.hiV3}?`,
-    a: `By whom ${oPast} ${o.o} ${p.v.v3}?`,
-    hint: "By whom + HV + Obj + V3?"
-  });
-}
-
-const IMPERATIVES = [
-  { tag:"Imperative (Order)", q:"Open the door.", hi:"दरवाज़ा खोलो।", a:"Let the door be opened.", hint:"Let + Obj + be + V3" },
-  { tag:"Imperative (Order)", q:"Shut the windows.", hi:"खिड़कियाँ बंद करो।", a:"Let the windows be shut.", hint:"Let + Obj + be + V3" },
-  { tag:"Imperative (Order)", q:"Post this letter.", hi:"यह पत्र डाक में डालो।", a:"Let this letter be posted.", hint:"Let + Obj + be + V3" },
-  { tag:"Imperative (Order)", q:"Call the doctor.", hi:"डॉक्टर को बुलाओ।", a:"Let the doctor be called.", hint:"Let + Obj + be + V3" },
-  { tag:"Imperative (Order)", q:"Clean the blackboard.", hi:"ब्लैकबोर्ड साफ़ करो।", a:"Let the blackboard be cleaned.", hint:"Let + Obj + be + V3" },
-  { tag:"Imperative (Negative Order)", q:"Do not pluck flowers.", hi:"फूल मत तोड़ो।", a:"Let flowers not be plucked.", hint:"Let + Obj + not be + V3" },
-  { tag:"Imperative (Negative Order)", q:"Do not waste time.", hi:"समय बर्बाद मत करो।", a:"Let time not be wasted.", hint:"Let + Obj + not be + V3" },
-  { tag:"Imperative (Negative Order)", q:"Do not touch it.", hi:"इसे मत छुओ।", a:"Let it not be touched.", hint:"Let + Obj + not be + V3" },
-  { tag:"Imperative (Request)", q:"Please help me.", hi:"कृपया मेरी मदद करें।", a:"You are requested to help me.", hint:"You are requested to + V1" },
-  { tag:"Imperative (Request)", q:"Please bring a glass of water.", hi:"कृपया एक गिलास पानी लाइए।", a:"You are requested to bring a glass of water.", hint:"You are requested to + V1" },
-  { tag:"Imperative (Request)", q:"Kindly forgive my mistake.", hi:"कृपया मेरी गलती माफ़ करें।", a:"You are requested to forgive my mistake.", hint:"You are requested to + V1" },
-  { tag:"Imperative (Request)", q:"Please open the gate.", hi:"कृपया गेट खोलें।", a:"You are requested to open the gate.", hint:"You are requested to + V1" },
-  { tag:"Imperative (Advice)", q:"Love your country.", hi:"अपने देश से प्रेम करो।", a:"Your country should be loved.", hint:"Obj + should be + V3" },
-  { tag:"Imperative (Advice)", q:"Respect elders.", hi:"बड़ों का सम्मान करो।", a:"Elders should be respected.", hint:"Obj + should be + V3" },
-  { tag:"Imperative (Advice)", q:"Help the poor.", hi:"गरीबों की मदद करो।", a:"The poor should be helped.", hint:"Obj + should be + V3" },
-  { tag:"Imperative (Advice)", q:"Obey traffic rules.", hi:"यातायात नियमों का पालन करो।", a:"Traffic rules should be obeyed.", hint:"Obj + should be + V3" }
+// 4) PREVIOUS YEAR BOARD QUESTIONS (10th & 12th UP/CBSE Board Style)
+const BOARD_PYQ = [
+  { cat:"AP", lvl:"9-10", pyq:"Class 10 Board", tag:"Interrogative (Who)", prompt:"Convert into Passive Voice:", q:"Who wrote the Ramayana?", hi:"रामायण किसने लिखी?", a:"By whom was the Ramayana written?", hint:"By whom + was/were + Obj + V3?" },
+  { cat:"AP", lvl:"9-10", pyq:"Class 10 Board", tag:"Imperative (Order)", prompt:"Convert into Passive Voice:", q:"Open the door.", hi:"दरवाज़ा खोलो।", a:"Let the door be opened.", hint:"Let + Obj + be + V3" },
+  { cat:"AP", lvl:"9-10", pyq:"Class 10 Board", tag:"Preposition Verb", prompt:"Convert into Passive Voice:", q:"I know him very well.", hi:"मैं उसे बहुत अच्छे से जानता हूँ।", a:"He is known to me very well.", hint:"know → known to (not 'by')" },
+  { cat:"AP", lvl:"9-10", pyq:"Class 10 Board", tag:"Double Object", prompt:"Convert into Passive Voice:", q:"He gave me a book.", hi:"उसने मुझे एक किताब दी।", a:"I was given a book by him.", hint:"Indirect Obj + was/were + V3 + Direct Obj + by + Sub" },
+  { cat:"AP", lvl:"9-10", pyq:"Class 10 Board", tag:"Imperative (Request)", prompt:"Convert into Passive Voice:", q:"Please help me.", hi:"कृपया मेरी मदद करें।", a:"You are requested to help me.", hint:"You are requested to + V1" },
+  { cat:"AP", lvl:"9-10", pyq:"Class 10 Board", tag:"Negative Order", prompt:"Convert into Passive Voice:", q:"Do not waste your time.", hi:"अपना समय बर्बाद मत करो।", a:"Let your time not be wasted.", hint:"Let + Obj + not be + V3" },
+  { cat:"AP", lvl:"11-12", pyq:"Class 12 Board", tag:"Preposition (at)", prompt:"Convert into Passive Voice:", q:"The news surprised everyone.", hi:"इस खबर ने सबको चौंका दिया।", a:"Everyone was surprised at the news.", hint:"surprised takes 'at'" },
+  { cat:"AP", lvl:"11-12", pyq:"Class 12 Board", tag:"Preposition (with)", prompt:"Convert into Passive Voice:", q:"Your work satisfied me.", hi:"तुम्हारे काम ने मुझे संतुष्ट किया।", a:"I was satisfied with your work.", hint:"satisfied takes 'with'" },
+  { cat:"AP", lvl:"11-12", pyq:"Class 12 Board", tag:"No 'by' Agent", prompt:"Convert into Passive Voice:", q:"Someone stole my bicycle.", hi:"किसी ने मेरी साइकिल चुरा ली।", a:"My bicycle was stolen.", hint:"Drop 'by someone'" },
+  { cat:"AP", lvl:"11-12", pyq:"Class 12 Board", tag:"Infinitive Passive", prompt:"Convert into Passive Voice:", q:"He has to finish the work.", hi:"उसे काम पूरा करना है।", a:"The work has to be finished by him.", hint:"to + V1 → to be + V3" },
+  { cat:"AP", lvl:"11-12", pyq:"Class 12 Board", tag:"Preposition (in)", prompt:"Convert into Passive Voice:", q:"This box contains books.", hi:"इस डिब्बे में किताबें हैं।", a:"Books are contained in this box.", hint:"contained takes 'in'" },
+  { cat:"H2E", lvl:"9-10", pyq:"Class 10 Board", tag:"Past Perfect", prompt:"Translate into English:", q:"मेरे स्टेशन पहुँचने से पहले ट्रेन जा चुकी थी।", hi:"", a:"The train had left before I reached the station.", hint:"had + V3 ... before ... V2" },
+  { cat:"H2E", lvl:"9-10", pyq:"Class 10 Board", tag:"Present Perfect Cont.", prompt:"Translate into English:", q:"वह दो घंटे से पढ़ रहा है।", hi:"", a:"He has been reading for two hours.", hint:"has/have been + V4 + for/since" },
+  { cat:"H2E", lvl:"9-10", pyq:"Class 10 Board", tag:"Past Continuous", prompt:"Translate into English:", q:"जब मैं आया, वह सो रहा था।", hi:"", a:"When I came, he was sleeping.", hint:"When + V2, Sub + was/were + V4" },
+  { cat:"H2E", lvl:"11-12", pyq:"Class 12 Board", tag:"Conditional", prompt:"Translate into English:", q:"यदि वह मेहनत करेगा, तो पास हो जाएगा।", hi:"", a:"If he works hard, he will pass.", hint:"If + Present Indef, Future Indef" },
+  { cat:"H2E", lvl:"11-12", pyq:"Class 12 Board", tag:"Passive Translation", prompt:"Translate into English:", q:"ईमानदारी सबसे अच्छी नीति है।", hi:"", a:"Honesty is the best policy.", hint:"Honesty is..." },
+  { cat:"E2E", lvl:"9-10", pyq:"Class 10 Board", tag:"→ Interrogative", prompt:"Change into Interrogative sentence:", q:"He reads a book daily.", hi:"क्या वह रोज़ एक किताब पढ़ता है?", a:"Does he read a book daily?", hint:"Does + Sub + V1 + Obj?" },
+  { cat:"E2E", lvl:"9-10", pyq:"Class 10 Board", tag:"→ Negative", q:"She wrote a letter.", prompt:"Change into Negative sentence:", hi:"उसने पत्र नहीं लिखा।", a:"She did not write a letter.", hint:"Sub + did not + V1 + Obj" },
+  { cat:"E2E", lvl:"11-12", pyq:"Class 12 Board", tag:"→ Past Perfect", prompt:"Change into Past Perfect Tense:", q:"They played cricket.", hi:"उन्होंने क्रिकेट खेला था।", a:"They had played cricket.", hint:"Sub + had + V3 + Obj" }
 ];
-BANK.push(...IMPERATIVES.map(x => ({ cat:"IMPERATIVE", ...x })));
+BANK.push(...BOARD_PYQ);
 
-const PREPS = [
-  { q:"I know him.", hi:"मैं उसे जानता हूँ।", a:"He is known to me.", hint:"know -> known to" },
-  { q:"Everybody knows Mahatma Gandhi.", hi:"हर कोई महात्मा गांधी को जानता है।", a:"Mahatma Gandhi is known to everybody.", hint:"know -> known to" },
-  { q:"Ram married Sita.", hi:"राम ने सीता से शादी की।", a:"Sita was married to Ram.", hint:"marry -> married to" },
-  { q:"Science interests me.", hi:"विज्ञान में मेरी रुचि है।", a:"I am interested in science.", hint:"interest -> interested in" },
-  { q:"Music interests Rohan.", hi:"रोहन को संगीत में रुचि है।", a:"Rohan is interested in music.", hint:"interest -> interested in" },
-  { q:"This box contains books.", hi:"इस डिब्बे में किताबें हैं।", a:"Books are contained in this box.", hint:"contain -> contained in" },
-  { q:"This bottle contains milk.", hi:"इस बोतल में दूध है।", a:"Milk is contained in this bottle.", hint:"contain -> contained in" },
-  { q:"His result surprised us.", hi:"उसके परिणाम ने हमें चौंका दिया।", a:"We were surprised at his result.", hint:"surprise -> surprised at" },
-  { q:"The news shocked everyone.", hi:"इस खबर ने सबको झकझोर दिया।", a:"Everyone was shocked at the news.", hint:"shock -> shocked at" },
-  { q:"Your work satisfied me.", hi:"तुम्हारे काम ने मुझे संतुष्ट किया।", a:"I was satisfied with your work.", hint:"satisfy -> satisfied with" },
-  { q:"His honesty pleased the teacher.", hi:"उसकी ईमानदारी ने शिक्षक को खुश कर दिया।", a:"The teacher was pleased with his honesty.", hint:"please -> pleased with" }
-];
-BANK.push(...PREPS.map(x => ({ cat:"PREPOSITION", tag:"Preposition Verb", ...x })));
+// Counts on Hub
+document.getElementById("splashTotalQ").textContent = BANK.length + "+";
+document.getElementById("hubTotalCount").textContent = BANK.length;
+document.getElementById("cntH2E").textContent = BANK.filter(x=>x.cat==="H2E").length + " Questions";
+document.getElementById("cntE2E").textContent = BANK.filter(x=>x.cat==="E2E").length + " Questions";
+document.getElementById("cntAP").textContent = BANK.filter(x=>x.cat==="AP").length + " Questions";
 
-const SPECIAL = [
-  { tag:"No 'by' (General Agent)", q:"Someone stole my bicycle.", hi:"किसी ने मेरी साइकिल चुरा ली।", a:"My bicycle was stolen.", hint:"Drop 'by someone'" },
-  { tag:"No 'by' (General Agent)", q:"Someone has opened the door.", hi:"किसी ने दरवाज़ा खोल दिया है।", a:"The door has been opened.", hint:"Drop 'by someone'" },
-  { tag:"No 'by' (General Agent)", q:"The police arrested the thieves.", hi:"पुलिस ने चोरों को गिरफ्तार कर लिया।", a:"The thieves were arrested.", hint:"Drop 'by the police'" },
-  { tag:"No 'by' (General Agent)", q:"People speak Hindi in North India.", hi:"उत्तर भारत में लोग हिंदी बोलते हैं।", a:"Hindi is spoken in North India.", hint:"Drop 'by people'" },
-  { tag:"No 'by' (General Agent)", q:"People praise him.", hi:"लोग उसकी प्रशंसा करते हैं।", a:"He is praised.", hint:"Drop 'by people'" },
-  { tag:"No 'by' (General Agent)", q:"They are repairing the road.", hi:"वे सड़क की मरम्मत कर रहे हैं।", a:"The road is being repaired.", hint:"Drop 'by them'" },
-  { tag:"Double Object", q:"Mother gave me a pen.", hi:"माँ ने मुझे एक पेन दिया।", a:"I was given a pen by mother.", hint:"Indirect Obj + HV + V3 + Direct Obj + by + Sub" },
-  { tag:"Double Object", q:"She taught us English.", hi:"उसने हमें अंग्रेज़ी पढ़ाई।", a:"We were taught English by her.", hint:"Obj1 + HV + V3 + Obj2 + by + Sub" },
-  { tag:"Infinitive (to + V1)", q:"He has to finish the work.", hi:"उसे काम पूरा करना है।", a:"The work has to be finished by him.", hint:"to + V1 -> to be + V3" },
-  { tag:"Infinitive (to + V1)", q:"The manager has to sign this file.", hi:"मैनेजर को इस फ़ाइल पर हस्ताक्षर करने हैं।", a:"This file has to be signed by the manager.", hint:"to + V1 -> to be + V3" },
-  { tag:"Going to", q:"We are going to buy a house.", hi:"हम एक घर खरीदने जा रहे हैं।", a:"A house is going to be bought by us.", hint:"going to + V1 -> going to be + V3" }
-];
-BANK.push(...SPECIAL.map(x => ({ cat:"BYDROP", ...x })));
-
-document.getElementById("bankCount").textContent = BANK.length;
-
+/* ================= GAME STATE & NAVIGATION ================= */
 let state = JSON.parse(localStorage.getItem("jd_ap_state") || "{}");
 let score = state.score || 0;
 let streak = state.streak || 0;
@@ -1443,22 +916,78 @@ let answeredCurrent = false;
 let speedTimer = null;
 let timeLeft = 60;
 
-function saveState() {
-  localStorage.setItem("jd_ap_state", JSON.stringify({ score, streak, correctCount, attemptCount, mistakes: mistakes.slice(0, 30) }));
-  const scoreEl = document.getElementById("score");
-  scoreEl.textContent = score;
-  scoreEl.parentElement.classList.remove("bump");
-  void scoreEl.parentElement.offsetWidth;
-  scoreEl.parentElement.classList.add("bump");
+function updateUIStats() {
+  document.getElementById("score").textContent = score;
   document.getElementById("streak").textContent = streak;
   document.getElementById("correctCount").textContent = correctCount;
   document.getElementById("attemptCount").textContent = attemptCount;
+  document.getElementById("hubScore").textContent = score;
+  document.getElementById("hubStreak").textContent = streak;
+  document.getElementById("hubCorrect").textContent = correctCount;
+  document.getElementById("hubAttempt").textContent = attemptCount;
+}
+
+function saveState() {
+  localStorage.setItem("jd_ap_state", JSON.stringify({ score, streak, correctCount, attemptCount, mistakes: mistakes.slice(0, 30) }));
+  updateUIStats();
   renderMistakes();
 }
 
+function saveLevel() {
+  const lvl = document.getElementById("classLevelSelect").value;
+  document.getElementById("gameLevelSelect").value = lvl;
+}
+function syncLevelFromGame() {
+  const lvl = document.getElementById("gameLevelSelect").value;
+  document.getElementById("classLevelSelect").value = lvl;
+  qCounter = 0;
+  nextQuestion();
+}
+
+function openCategory(cat, style) {
+  document.getElementById("homeHub").style.display = "none";
+  document.getElementById("gameScreen").style.display = "block";
+  document.getElementById("categorySelect").value = cat;
+  document.getElementById("styleSelect").value = style || "TYPE";
+  document.getElementById("gameLevelSelect").value = document.getElementById("classLevelSelect").value;
+  updateGameTitle();
+  qCounter = 0;
+  nextQuestion();
+}
+
+function onCategoryChange() {
+  updateGameTitle();
+  qCounter = 0;
+  nextQuestion();
+}
+
+function updateGameTitle() {
+  const c = document.getElementById("categorySelect").value;
+  const titles = {
+    ALL: "JD Coaching — All Mixed Practice",
+    H2E: "JD Coaching — Hindi to English Tense",
+    E2E: "JD Coaching — English to English Tense",
+    AP: "JD Coaching — Active to Passive Voice",
+    PYQ: "JD Coaching — 10th & 12th Board PYQ"
+  };
+  document.getElementById("gameTitle").textContent = titles[c] || titles.ALL;
+}
+
 function getPool() {
-  const mode = document.getElementById("modeSelect").value;
-  return mode === "ALL" ? BANK : BANK.filter(x => x.cat === mode);
+  const cat = document.getElementById("categorySelect").value;
+  const lvl = document.getElementById("gameLevelSelect").value;
+  let pool = BANK;
+  if (cat === "PYQ") {
+    pool = BANK.filter(x => !!x.pyq);
+  } else if (cat !== "ALL") {
+    pool = BANK.filter(x => x.cat === cat);
+  }
+  if (lvl !== "ALL") {
+    const filtered = pool.filter(x => x.lvl === lvl);
+    if (filtered.length > 0) pool = filtered;
+  }
+  document.getElementById("poolCountBadge").textContent = pool.length;
+  return pool;
 }
 
 function nextQuestion() {
@@ -1468,12 +997,17 @@ function nextQuestion() {
   answeredCurrent = false;
   document.getElementById("qCounter").textContent = `Question #${qCounter}`;
   document.getElementById("qTag").textContent = `Rule: ${current.tag}`;
-  const qBox = document.querySelector(".q-box");
-  qBox.classList.remove("q-animate");
-  void qBox.offsetWidth;
-  qBox.classList.add("q-animate");
+  document.getElementById("qClassBadge").textContent = `Class ${current.lvl}`;
+  const pyqB = document.getElementById("qPyqBadge");
+  if (current.pyq) { pyqB.textContent = current.pyq; pyqB.style.display = "inline-block"; }
+  else { pyqB.style.display = "none"; }
+
+  document.getElementById("qPromptLabel").textContent = current.prompt || "Convert:";
   document.getElementById("qText").textContent = current.q;
-  document.getElementById("qHindi").textContent = current.hi || "";
+  const hiEl = document.getElementById("qHindi");
+  if (current.hi) { hiEl.textContent = current.hi; hiEl.style.display = "block"; }
+  else { hiEl.style.display = "none"; }
+
   document.getElementById("userInput").value = "";
   const fb = document.getElementById("feedback");
   fb.style.display = "none";
@@ -1485,22 +1019,20 @@ function renderCurrent() {
   const style = document.getElementById("styleSelect").value;
   document.getElementById("typeArea").style.display = style === "TYPE" ? "block" : "none";
   document.getElementById("mcqArea").style.display = style === "MCQ" ? "block" : "none";
-  if (style === "MCQ" && current) {
-    buildMCQ();
-  }
+  if (style === "MCQ" && current) buildMCQ();
 }
 
 function buildMCQ() {
   const grid = document.getElementById("mcqGrid");
   grid.innerHTML = "";
-  const options = [current.a];
-  const sameCat = BANK.filter(x => x.cat === current.cat && x.a !== current.a);
-  while (options.length < 4 && sameCat.length > 0) {
-    const pick = sameCat[Math.floor(Math.random() * sameCat.length)].a;
-    if (!options.includes(pick)) options.push(pick);
+  const opts = [current.a];
+  const same = BANK.filter(x => x.cat === current.cat && x.a !== current.a);
+  while (opts.length < 4 && same.length > 0) {
+    const p = same[Math.floor(Math.random() * same.length)].a;
+    if (!opts.includes(p)) opts.push(p);
   }
-  options.sort(() => Math.random() - 0.5);
-  options.forEach(opt => {
+  opts.sort(() => Math.random() - 0.5);
+  opts.forEach(opt => {
     const b = document.createElement("button");
     b.className = "mcq-btn";
     b.textContent = opt;
@@ -1526,7 +1058,7 @@ function recordResult(isOk, userText) {
   } else {
     streak = 0;
     mistakes.unshift({ q: current.q, yours: userText || "(blank)", right: current.a, tag: current.tag });
-    showFeedback(`Not quite. Expected: ${current.a}   |   Formula: ${current.hint}`, "err");
+    showFeedback(`Not quite. Expected: ${current.a}  |  Formula: ${current.hint}`, "err");
   }
   saveState();
   syncProgressToFirebase();
@@ -1552,82 +1084,157 @@ function checkMCQ(btn, opt) {
   recordResult(isOk, opt);
 }
 
-function showHint() {
-  if (!current) return;
-  showFeedback(`Hint (${current.tag}): ${current.hint}`, "hint");
-}
-
-function revealAnswer() {
-  if (!current) return;
-  answeredCurrent = true;
-  showFeedback(`Answer: ${current.a}   |   Formula: ${current.hint}`, "hint");
-}
-
-function resetMode() {
-  qCounter = 0;
-  nextQuestion();
-}
-
-function resetScore() {
-  score = 0; streak = 0; correctCount = 0; attemptCount = 0;
-  saveState();
-  syncProgressToFirebase();
-}
-
-function clearMistakes() {
-  mistakes = [];
-  saveState();
-  syncProgressToFirebase();
-}
+function showHint() { if (current) showFeedback(`Hint (${current.tag}): ${current.hint}`, "hint"); }
+function revealAnswer() { if (current) { answeredCurrent = true; showFeedback(`Answer: ${current.a}  |  Formula: ${current.hint}`, "hint"); } }
+function resetScore() { score=0; streak=0; correctCount=0; attemptCount=0; saveState(); syncProgressToFirebase(); document.getElementById("progressModal").classList.remove("open"); }
+function clearMistakes() { mistakes=[]; saveState(); syncProgressToFirebase(); }
 
 function renderMistakes() {
   const panel = document.getElementById("mistakesPanel");
   const list = document.getElementById("mistakesList");
   document.getElementById("mistakeCount").textContent = mistakes.length;
-  if (mistakes.length === 0) {
-    panel.style.display = "none";
-    return;
-  }
+  if (mistakes.length === 0) { panel.style.display = "none"; return; }
   panel.style.display = "block";
-  list.innerHTML = mistakes.slice(0, 10).map(m =>
-    `<div class="mistake-item"><strong>${m.tag}:</strong> ${m.q}<br/>Your answer: <em>${m.yours}</em> &rarr; Correct: <strong>${m.right}</strong></div>`
+  list.innerHTML = mistakes.slice(0, 8).map(m =>
+    `<div class="mistake-item"><strong>${m.tag}:</strong> ${m.q}<br/>Your: <em>${m.yours}</em> &rarr; Correct: <strong>${m.right}</strong></div>`
   ).join("");
 }
 
 function toggleSpeed() {
   const btn = document.getElementById("speedBtn");
   const wrap = document.getElementById("timerWrap");
-  if (speedTimer) {
-    clearInterval(speedTimer);
-    speedTimer = null;
-    wrap.style.display = "none";
-    btn.textContent = "⏱️ 60s Speed Mode";
-    return;
-  }
+  if (speedTimer) { clearInterval(speedTimer); speedTimer = null; wrap.style.display = "none"; btn.textContent = "⏱️ 60s"; return; }
   timeLeft = 60;
   document.getElementById("timer").textContent = timeLeft;
   wrap.style.display = "inline-flex";
-  btn.textContent = "⏹ Stop Timer";
+  btn.textContent = "⏹ Stop";
   nextQuestion();
   speedTimer = setInterval(() => {
     timeLeft--;
     document.getElementById("timer").textContent = timeLeft;
     if (timeLeft <= 0) {
-      clearInterval(speedTimer);
-      speedTimer = null;
-      btn.textContent = "⏱️ 60s Speed Mode";
-      showFeedback(`Time's up! Final Score: ${score} | Correct: ${correctCount}/${attemptCount}`, "hint");
+      clearInterval(speedTimer); speedTimer = null; btn.textContent = "⏱️ 60s";
+      showFeedback(`Time's up! Score: ${score} | Correct: ${correctCount}/${attemptCount}`, "hint");
     }
   }, 1000);
 }
 
-const savedCode = localStorage.getItem("jd_ap_last_code");
-if (savedCode) {
-  document.getElementById("studentCodeInput").value = savedCode;
+function openMyProgressModal() {
+  const acc = attemptCount > 0 ? Math.round((correctCount / attemptCount) * 100) : 0;
+  document.getElementById("myProgressBody").innerHTML = `
+    <div style="font-size:0.9rem;color:#cbd5e1;margin-bottom:8px;">👤 <strong>${escapeHtml(ACTIVE_STUDENT_NAME)}</strong> (${escapeHtml(ACTIVE_STUDENT_CODE)})</div>
+    <div class="report-grid">
+      <div class="report-stat"><div class="val" style="color:#fbbf24;">${score}</div><div class="lbl">🏆 Score</div></div>
+      <div class="report-stat"><div class="val" style="color:#34d399;">${acc}%</div><div class="lbl">🎯 Accuracy (${correctCount}/${attemptCount})</div></div>
+      <div class="report-stat"><div class="val" style="color:#fb923c;">${streak}</div><div class="lbl">🔥 Streak</div></div>
+      <div class="report-stat"><div class="val" style="color:#93c5fd;">${mistakes.length}</div><div class="lbl">❌ Mistakes</div></div>
+    </div>
+  `;
+  document.getElementById("progressModal").classList.add("open");
 }
 
+/* ================= ADMIN PANEL (989798) ================= */
+let cachedStudents = {};
+function openAdminModal() {
+  document.getElementById("adminModal").classList.add("open");
+  document.getElementById("adminAuthMsg").textContent = "";
+  document.getElementById("adminPassInput").value = "";
+}
+function closeAdminModal() { document.getElementById("adminModal").classList.remove("open"); }
+function checkAdminLogin() {
+  if (document.getElementById("adminPassInput").value.trim() === ADMIN_PASS) {
+    document.getElementById("adminLoginView").style.display = "none";
+    document.getElementById("adminStudentView").style.display = "none";
+    document.getElementById("adminDashView").style.display = "block";
+    loadAdminStudents();
+  } else {
+    document.getElementById("adminAuthMsg").textContent = "Galat password!";
+  }
+}
+function backToAdminDash() {
+  document.getElementById("adminStudentView").style.display = "none";
+  document.getElementById("adminDashView").style.display = "block";
+  loadAdminStudents();
+}
+function setAdminMsg(msg, isErr = false) {
+  const el = document.getElementById("adminActionMsg");
+  el.style.color = isErr ? "#fca5a5" : "#86efac";
+  el.textContent = msg;
+}
+async function adminAddStudent() {
+  const name = document.getElementById("newStudentName").value.trim();
+  const code = document.getElementById("newStudentCode").value.trim().toUpperCase().replace(/\s+/g, "");
+  if (!name || !code) { setAdminMsg("Naam aur Code dono daalein.", true); return; }
+  setAdminMsg("Saving...");
+  try {
+    const res = await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}.json`, {
+      method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, active: true })
+    });
+    if (!res.ok) throw new Error();
+    document.getElementById("newStudentName").value = "";
+    document.getElementById("newStudentCode").value = "";
+    setAdminMsg(`Saved: ${name} (${code})`);
+    loadAdminStudents();
+  } catch (e) { setAdminMsg("Save nahi ho paya.", true); }
+}
+async function loadAdminStudents() {
+  const listEl = document.getElementById("adminStudentList");
+  listEl.innerHTML = "<div style='font-size:0.85rem;color:#94a3b8;'>Loading...</div>";
+  try {
+    const res = await fetch(`${getBaseUrl()}/allowed_students.json`, { cache: "no-store" });
+    const data = await res.json();
+    cachedStudents = data || {};
+    if (!data) { document.getElementById("adminStudentCount").textContent = "0"; listEl.innerHTML = "No students."; return; }
+    const keys = Object.keys(data).sort();
+    document.getElementById("adminStudentCount").textContent = keys.length;
+    listEl.innerHTML = keys.map(code => {
+      const s = data[code] || {}; const p = s.progress || {};
+      const isActive = s.active === true;
+      return `
+        <div class="student-item">
+          <div>
+            <strong>${escapeHtml(s.name || "Student")}</strong> <span style="color:#93c5fd;">(${escapeHtml(code)})</span>
+            <div class="st-meta">${isActive?"✅ Allowed":"⛔ Blocked"} &bull; ${s.deviceId?"🔒 Locked":"🟢 New"} &bull; 🏆 ${p.score||0} pts (${p.attemptCount||0} Qs)</div>
+          </div>
+          <div class="st-actions">
+            <button class="admin-btn sm purple" onclick="viewStudentProgress('${escapeJs(code)}')">👁 View</button>
+            <button class="admin-btn sm ${isActive?"amber":"green"}" onclick="toggleStudentActive('${escapeJs(code)}', ${!isActive})">${isActive?"Block":"Allow"}</button>
+            ${s.deviceId ? `<button class="admin-btn sm" onclick="resetStudentDevice('${escapeJs(code)}')">Reset Lock</button>` : ""}
+            <button class="admin-btn sm red" onclick="deleteStudent('${escapeJs(code)}')">Delete</button>
+          </div>
+        </div>`;
+    }).join("");
+  } catch (e) { listEl.innerHTML = "Error loading."; }
+}
+function viewStudentProgress(code) {
+  const s = cachedStudents[code] || {}; const p = s.progress || {};
+  const att = p.attemptCount||0, cor = p.correctCount||0;
+  const acc = att>0 ? Math.round((cor/att)*100) : 0;
+  const mArr = Array.isArray(p.recentMistakes) ? p.recentMistakes : [];
+  document.getElementById("adminDashView").style.display = "none";
+  document.getElementById("adminStudentView").style.display = "block";
+  document.getElementById("studentReportBody").innerHTML = `
+    <div style="border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:10px;">
+      <h4 style="margin:0;">👤 ${escapeHtml(s.name||"Student")} (${escapeHtml(code)})</h4>
+      <div class="st-meta">Last Active: <strong>${escapeHtml(p.lastActive||"Never")}</strong></div>
+    </div>
+    <div class="report-grid">
+      <div class="report-stat"><div class="val" style="color:#fbbf24;">${p.score||0}</div><div class="lbl">Score</div></div>
+      <div class="report-stat"><div class="val" style="color:#34d399;">${acc}%</div><div class="lbl">Accuracy (${cor}/${att})</div></div>
+      <div class="report-stat"><div class="val" style="color:#fb923c;">${p.streak||0}</div><div class="lbl">Streak</div></div>
+      <div class="report-stat"><div class="val" style="font-size:0.9rem;color:#93c5fd;">${escapeHtml(p.lastMode||"-")}</div><div class="lbl">Last Mode</div></div>
+    </div>
+    <div style="font-weight:800;font-size:0.88rem;margin:10px 0 6px;">Recent Mistakes</div>
+    ${mArr.length ? mArr.map(m=>`<div class="report-mistake"><strong>${escapeHtml(m.tag)}:</strong> ${escapeHtml(m.q)}<br/>Your: ${escapeHtml(m.yours)} → <strong>${escapeHtml(m.right)}</strong></div>`).join("") : "<div class='st-meta'>No mistakes yet.</div>"}
+  `;
+}
+async function toggleStudentActive(code, st){ await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}/active.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(st)}); loadAdminStudents(); }
+async function resetStudentDevice(code){ await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}/deviceId.json`,{method:"DELETE"}); loadAdminStudents(); }
+async function deleteStudent(code){ if(!confirm(`Delete ${code}?`))return; await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}.json`,{method:"DELETE"}); loadAdminStudents(); }
+function escapeHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function escapeJs(s){ return String(s).replace(/'/g,"\\'"); }
+
 saveState();
-nextQuestion();
 </script>
 </body>
 </html>
