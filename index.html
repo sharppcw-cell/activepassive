@@ -362,7 +362,7 @@
       padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       color: #e2e8f0;
       font-size: 0.82rem;
       font-weight: 700;
@@ -371,7 +371,7 @@
       transition: background 0.2s ease, transform 0.15s ease;
     }
     .admin-fab:hover {
-      background: rgba(37, 99, 235, 0.85);
+      background: rgba(37, 99, 235, 0.9);
       color: #ffffff;
       transform: translateY(-1px);
     }
@@ -533,8 +533,8 @@
     .admin-modal.open { display: flex; }
     .admin-card {
       width: 100%;
-      max-width: 520px;
-      max-height: 88vh;
+      max-width: 540px;
+      max-height: 90vh;
       overflow-y: auto;
       background: #0f172a;
       color: #f8fafc;
@@ -589,6 +589,7 @@
     .admin-btn.green { background: #059669; }
     .admin-btn.red { background: #dc2626; }
     .admin-btn.amber { background: #d97706; }
+    .admin-btn.purple { background: #6d28d9; }
     .admin-btn.sm {
       width: auto;
       padding: 5px 9px;
@@ -597,18 +598,52 @@
     }
     .student-item {
       border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(30, 41, 59, 0.6);
+      background: rgba(30, 41, 59, 0.65);
       border-radius: 12px;
-      padding: 10px 12px;
-      margin-top: 8px;
+      padding: 11px 12px;
+      margin-top: 9px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
     }
-    .st-meta { font-size: 0.8rem; color: #94a3b8; }
+    .st-meta { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; }
     .st-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Student Detail Progress Report View inside Admin Modal */
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .report-stat {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .report-stat .val {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .report-stat .lbl {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .report-mistake {
+      background: rgba(127, 29, 29, 0.25);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      color: #fee2e2;
+    }
 
     .app.anim-ready {
       animation: appReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -650,7 +685,7 @@
   </style>
 </head>
 <body>
-  <!-- Floating Admin Button (Always accessible at top right) -->
+  <!-- Floating Admin Button -->
   <button class="admin-fab" onclick="openAdminModal()">🔑 Admin</button>
 
   <!-- Admin Panel Pop-up Modal -->
@@ -686,6 +721,12 @@
           <button class="admin-btn sm" onclick="loadAdminStudents()">↻ Refresh</button>
         </div>
         <div id="adminStudentList">Loading...</div>
+      </div>
+
+      <!-- Individual Student Progress Report View -->
+      <div id="adminStudentView" style="display:none;">
+        <button class="admin-btn sm" style="margin-bottom:12px;" onclick="backToAdminDash()">&larr; Back to List</button>
+        <div id="studentReportBody">Loading report...</div>
       </div>
     </div>
   </div>
@@ -802,12 +843,12 @@
    ===================================================================== */
 const FIREBASE_DB_URL = "https://jd-activepassive-default-rtdb.firebaseio.com";
 const ADMIN_PASS = "989798";
+let ACTIVE_STUDENT_CODE = localStorage.getItem("jd_ap_last_code") || "";
 
 function getBaseUrl() {
   return FIREBASE_DB_URL.replace(/\/+$/, "");
 }
 
-// Unique persistent Device ID stored in this browser
 function getOrCreateDeviceId() {
   let id = localStorage.getItem("jd_ap_device_id");
   if (!id) {
@@ -826,6 +867,7 @@ function setAuthMsg(text, isOk = false) {
 }
 
 function unlockGameUI(studentName, code) {
+  ACTIVE_STUDENT_CODE = code;
   const badge = document.getElementById("userBadge");
   document.getElementById("studentNameBadge").textContent = `${studentName} (${code})`;
   badge.style.display = "inline-flex";
@@ -864,7 +906,6 @@ async function verifyAndOpen() {
       return;
     }
 
-    // 1 Code = 1 Device Lock
     if (student.deviceId && student.deviceId !== DEVICE_ID) {
       setAuthMsg("This code is already locked to another phone.");
       return;
@@ -885,6 +926,7 @@ async function verifyAndOpen() {
     localStorage.setItem("jd_ap_last_code", code);
     setAuthMsg("Verified! Opening...", true);
     unlockGameUI(student.name || "Student", code);
+    syncProgressToFirebase();
   } catch (err) {
     setAuthMsg("Internet ya Firebase connection check karein.");
   } finally {
@@ -894,8 +936,39 @@ async function verifyAndOpen() {
 }
 
 /* =====================================================================
-   ADMIN PANEL (Password: 989798)
+   LIVE PROGRESS SYNC TO FIREBASE (Score, Attempts, Accuracy, Mistakes)
    ===================================================================== */
+async function syncProgressToFirebase() {
+  if (!ACTIVE_STUDENT_CODE) return;
+  try {
+    const nowStr = new Date().toLocaleString("en-IN", {
+      day: "2-digit", month: "short", year: "numeric",
+      hour: "2-digit", minute: "2-digit", hour12: true
+    });
+    const payload = {
+      score: score,
+      streak: streak,
+      correctCount: correctCount,
+      attemptCount: attemptCount,
+      lastActive: nowStr,
+      lastMode: document.getElementById("modeSelect").value,
+      recentMistakes: mistakes.slice(0, 5)
+    };
+    await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(ACTIVE_STUDENT_CODE)}/progress.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) {
+    // Silent fail on offline so student can keep practicing
+  }
+}
+
+/* =====================================================================
+   ADMIN PANEL (Password: 989798) WITH "VIEW" PROGRESS BUTTON
+   ===================================================================== */
+let cachedStudents = {};
+
 function openAdminModal() {
   document.getElementById("adminModal").classList.add("open");
   document.getElementById("adminAuthMsg").textContent = "";
@@ -910,11 +983,18 @@ function checkAdminLogin() {
   const pass = document.getElementById("adminPassInput").value.trim();
   if (pass === ADMIN_PASS) {
     document.getElementById("adminLoginView").style.display = "none";
+    document.getElementById("adminStudentView").style.display = "none";
     document.getElementById("adminDashView").style.display = "block";
     loadAdminStudents();
   } else {
     document.getElementById("adminAuthMsg").textContent = "Galat password!";
   }
+}
+
+function backToAdminDash() {
+  document.getElementById("adminStudentView").style.display = "none";
+  document.getElementById("adminDashView").style.display = "block";
+  loadAdminStudents();
 }
 
 function setAdminMsg(msg, isErr = false) {
@@ -934,15 +1014,16 @@ async function adminAddStudent() {
 
   setAdminMsg("Saving...");
   try {
+    // Use PATCH so existing deviceId / progress aren't wiped if updating
     const res = await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}.json`, {
-      method: "PUT",
+      method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: name, active: true })
     });
     if (!res.ok) throw new Error("Save failed");
     document.getElementById("newStudentName").value = "";
     document.getElementById("newStudentCode").value = "";
-    setAdminMsg(`Added: ${name} (${code})`);
+    setAdminMsg(`Saved: ${name} (${code})`);
     loadAdminStudents();
   } catch (e) {
     setAdminMsg("Save nahi ho paya. Internet check karein.", true);
@@ -955,6 +1036,7 @@ async function loadAdminStudents() {
   try {
     const res = await fetch(`${getBaseUrl()}/allowed_students.json`, { cache: "no-store" });
     const data = await res.json();
+    cachedStudents = data || {};
     if (!data) {
       document.getElementById("adminStudentCount").textContent = "0";
       listEl.innerHTML = "<div style='font-size:0.85rem;color:#94a3b8;'>Abhi koi student nahi hai.</div>";
@@ -964,15 +1046,19 @@ async function loadAdminStudents() {
     document.getElementById("adminStudentCount").textContent = keys.length;
     listEl.innerHTML = keys.map(code => {
       const s = data[code] || {};
+      const p = s.progress || {};
       const isActive = s.active === true;
-      const lockedText = s.deviceId ? "🔒 Locked to phone" : "🟢 Unlocked (New)";
+      const lockedText = s.deviceId ? "🔒 Locked" : "🟢 New";
+      const attempts = p.attemptCount || 0;
+      const scoreVal = p.score || 0;
       return `
         <div class="student-item">
           <div>
             <strong>${escapeHtml(s.name || "Student")}</strong> <span style="color:#93c5fd;">(${escapeHtml(code)})</span>
-            <div class="st-meta">${isActive ? "✅ Allowed" : "⛔ Blocked"} &bull; ${lockedText}</div>
+            <div class="st-meta">${isActive ? "✅ Allowed" : "⛔ Blocked"} &bull; ${lockedText} &bull; 🏆 ${scoreVal} pts (${attempts} Qs)</div>
           </div>
           <div class="st-actions">
+            <button class="admin-btn sm purple" onclick="viewStudentProgress('${escapeJs(code)}')">👁 View</button>
             <button class="admin-btn sm ${isActive ? "amber" : "green"}" onclick="toggleStudentActive('${escapeJs(code)}', ${!isActive})">
               ${isActive ? "Block" : "Allow"}
             </button>
@@ -985,6 +1071,60 @@ async function loadAdminStudents() {
   } catch (e) {
     listEl.innerHTML = "<div style='font-size:0.85rem;color:#fca5a5;'>Error loading list.</div>";
   }
+}
+
+function viewStudentProgress(code) {
+  const s = cachedStudents[code] || {};
+  const p = s.progress || {};
+  const attempts = p.attemptCount || 0;
+  const correct = p.correctCount || 0;
+  const acc = attempts > 0 ? Math.round((correct / attempts) * 100) : 0;
+  const mistakesArr = Array.isArray(p.recentMistakes) ? p.recentMistakes : [];
+
+  document.getElementById("adminDashView").style.display = "none";
+  document.getElementById("adminStudentView").style.display = "block";
+
+  const mistakesHtml = mistakesArr.length > 0
+    ? mistakesArr.map(m => `
+        <div class="report-mistake">
+          <strong>${escapeHtml(m.tag || "Rule")}:</strong> ${escapeHtml(m.q || "")}<br/>
+          <span style="color:#fca5a5;">Bacche ne likha:</span> ${escapeHtml(m.yours || "(blank)")}<br/>
+          <span style="color:#86efac;">Sahi jawab:</span> ${escapeHtml(m.right || "")}
+        </div>
+      `).join("")
+    : `<div style="font-size:0.84rem;color:#94a3b8;">Abhi tak koi galti record nahi hui hai.</div>`;
+
+  document.getElementById("studentReportBody").innerHTML = `
+    <div style="border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:10px;">
+      <h4 style="margin:0;font-size:1.15rem;">👤 ${escapeHtml(s.name || "Student")} <span style="color:#93c5fd;">(${escapeHtml(code)})</span></h4>
+      <div class="st-meta" style="margin-top:4px;">
+        Last Active: <strong>${escapeHtml(p.lastActive || "Abhi login nahi kiya")}</strong><br/>
+        Device: <strong>${s.deviceId ? "🔒 Phone Locked (" + escapeHtml(s.deviceId.slice(0, 12)) + "...)" : "🟢 Unlocked"}</strong>
+      </div>
+    </div>
+
+    <div class="report-grid">
+      <div class="report-stat">
+        <div class="val" style="color:#fbbf24;">${p.score || 0}</div>
+        <div class="lbl">🏆 Total Score</div>
+      </div>
+      <div class="report-stat">
+        <div class="val" style="color:#34d399;">${acc}%</div>
+        <div class="lbl">🎯 Accuracy (${correct}/${attempts})</div>
+      </div>
+      <div class="report-stat">
+        <div class="val" style="color:#fb923c;">${p.streak || 0}</div>
+        <div class="lbl">🔥 Current Streak</div>
+      </div>
+      <div class="report-stat">
+        <div class="val" style="font-size:1rem;color:#93c5fd;">${escapeHtml(p.lastMode || "ALL")}</div>
+        <div class="lbl">🎛️ Last Mode</div>
+      </div>
+    </div>
+
+    <div style="font-weight:800;font-size:0.9rem;margin:12px 0 8px;">❌ Recent Mistakes (${mistakesArr.length})</div>
+    ${mistakesHtml}
+  `;
 }
 
 async function toggleStudentActive(code, newStatus) {
@@ -1315,6 +1455,7 @@ function recordResult(isOk, userText) {
     showFeedback(`Not quite. Expected: ${current.a}   |   Formula: ${current.hint}`, "err");
   }
   saveState();
+  syncProgressToFirebase();
 }
 
 function checkTyped() {
@@ -1356,11 +1497,13 @@ function resetMode() {
 function resetScore() {
   score = 0; streak = 0; correctCount = 0; attemptCount = 0;
   saveState();
+  syncProgressToFirebase();
 }
 
 function clearMistakes() {
   mistakes = [];
   saveState();
+  syncProgressToFirebase();
 }
 
 function renderMistakes() {
