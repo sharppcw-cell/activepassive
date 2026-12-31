@@ -6,292 +6,414 @@
   <title>JD Coaching — English Learning Hub (Class 1–12)</title>
   <style>
     :root {
-      --bg: linear-gradient(135deg, #eef2ff 0%, #f8fafc 55%, #e0e7ff 100%);
-      --card: #ffffff;
+      --bg-cream: #fffdf5;
+      --navy: #1e3a5f;
+      --navy-dark: #152a45;
+      --gold: #f59e0b;
+      --gold-light: #fef3c7;
+      --gold-border: #fbbf24;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --blue-border: #60a5fa;
+      --green: #16a34a;
+      --green-light: #f0fdf4;
+      --green-border: #4ade80;
+      --purple: #7c3aed;
+      --rose: #e11d48;
       --text: #0f172a;
       --muted: #475569;
-      --border: #cbd5e1;
-      --accent: #2563eb;
-      --accent-2: #4f46e5;
-      --accent-green: #059669;
+      --card: #ffffff;
+      --border: #e2e8f0;
       --ok-bg: #ecfdf5;
       --ok-border: #059669;
       --err-bg: #fef2f2;
       --err-border: #dc2626;
       --hint-bg: #fef9c3;
       --hint-border: #eab308;
-      --shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
     }
     body.bw {
-      --bg: #ffffff; --card: #ffffff; --text: #000000; --muted: #222222;
-      --border: #000000; --accent: #000000; --accent-2: #000000; --accent-green: #000000;
-      --ok-bg: #f5f5f5; --ok-border: #000000; --err-bg: #f5f5f5; --err-border: #000000;
-      --hint-bg: #f5f5f5; --hint-border: #000000; --shadow: none;
+      --bg-cream: #ffffff; --navy: #000000; --navy-dark: #000000;
+      --gold: #000000; --gold-light: #f5f5f5; --gold-border: #000000;
+      --blue: #000000; --blue-light: #f5f5f5; --blue-border: #000000;
+      --green: #000000; --green-light: #f5f5f5; --green-border: #000000;
+      --text: #000000; --muted: #222222; --card: #ffffff; --border: #000000;
     }
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-      background: var(--bg); color: var(--text); margin: 0; padding: 0;
-      min-height: 100vh; line-height: 1.45;
+      background: var(--bg-cream);
+      background-image:
+        radial-gradient(#fde68a 1.2px, transparent 1.2px),
+        radial-gradient(#bfdbfe 1.2px, transparent 1.2px);
+      background-size: 48px 48px;
+      background-position: 0 0, 24px 24px;
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      line-height: 1.45;
     }
+    body.bw { background-image: none; background: #ffffff; }
 
-    /* ================= SPLASH LOGIN ================= */
+    /* ================= SPLASH LOGIN (3D Claymorphism) ================= */
     .splash {
       position: fixed; inset: 0; z-index: 9999;
       display: flex; align-items: center; justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at 20% 20%, #1e293b 0%, #0f172a 55%, #020617 100%);
-      color: #ffffff;
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      background: linear-gradient(180deg, #fef9e7 0%, #e0f2fe 100%);
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .splash.hide { opacity: 0; transform: scale(1.03); pointer-events: none; }
     .splash-card {
-      width: 100%; max-width: 440px; text-align: center;
-      padding: 30px 22px; border-radius: 20px;
-      border: 1.5px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.07); backdrop-filter: blur(10px);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      width: 100%; max-width: 420px; text-align: center;
+      padding: 32px 24px; border-radius: 28px;
+      background: #ffffff;
+      border: 3px solid #fde68a;
+      box-shadow: 0 10px 0 #fcd34d, 0 22px 40px rgba(30, 58, 95, 0.14);
+    }
+    .splash-owl {
+      font-size: 3.4rem; line-height: 1; margin-bottom: 6px;
+      filter: drop-shadow(0 6px 6px rgba(0,0,0,0.12));
     }
     .splash-badge {
       display: inline-block; padding: 5px 14px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase;
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); margin-bottom: 12px;
+      font-size: 0.76rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+      background: #eff6ff; color: #1d4ed8; border: 2px solid #93c5fd; margin-bottom: 10px;
     }
     .splash-title {
-      margin: 0; font-size: 2rem; font-weight: 900;
-      background: linear-gradient(90deg, #ffffff, #93c5fd, #ffffff);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin: 0; font-size: 2rem; font-weight: 900; color: var(--navy);
     }
-    .splash-sub { margin: 8px 0 18px; color: #cbd5e1; font-size: 0.94rem; }
-    .code-box { margin: 0 auto 12px; max-width: 290px; text-align: left; }
-    .code-box label { display: block; font-size: 0.82rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    .splash-sub { margin: 6px 0 18px; color: #475569; font-size: 0.9rem; font-weight: 600; }
+    .code-box { margin: 0 auto 12px; max-width: 280px; text-align: left; }
+    .code-box label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
     .code-input {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1.5px solid rgba(255,255,255,0.32); background: rgba(15,23,42,0.75);
-      color: #ffffff; font-size: 1.05rem; font-weight: 800; text-align: center;
-      letter-spacing: 1.6px; text-transform: uppercase; outline: none;
+      width: 100%; padding: 12px 14px; border-radius: 16px;
+      border: 2.5px solid #cbd5e1; background: #f8fafc;
+      color: var(--navy); font-size: 1.08rem; font-weight: 800; text-align: center;
+      letter-spacing: 1.8px; text-transform: uppercase; outline: none;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
     }
-    .auth-msg { min-height: 20px; margin: 0 0 10px; font-size: 0.86rem; font-weight: 700; color: #fca5a5; }
-    .auth-msg.ok { color: #86efac; }
+    .code-input:focus { border-color: #2563eb; background: #ffffff; }
+    .auth-msg { min-height: 20px; margin: 0 0 10px; font-size: 0.85rem; font-weight: 700; color: #dc2626; }
+    .auth-msg.ok { color: #16a34a; }
     .open-btn {
-      width: 100%; max-width: 290px; padding: 13px 28px; font-size: 1.04rem;
-      font-weight: 800; color: #0f172a; background: #ffffff; border: none; border-radius: 12px; cursor: pointer;
+      width: 100%; max-width: 280px; padding: 13px 28px; font-size: 1.05rem;
+      font-weight: 900; color: #ffffff;
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      border: none; border-radius: 18px; cursor: pointer;
+      box-shadow: 0 6px 0 #1d4ed8, 0 12px 20px rgba(37, 99, 235, 0.28);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
+    .open-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #1d4ed8; }
     .open-btn:disabled { opacity: 0.65; cursor: wait; }
-    .splash-note { margin-top: 12px; font-size: 0.78rem; color: #94a3b8; }
+    .splash-note { margin-top: 14px; font-size: 0.76rem; color: #64748b; font-weight: 600; }
 
-    /* ================= FLOATING ADMIN BUTTON ================= */
-    .admin-fab {
-      position: fixed; top: 14px; right: 14px; z-index: 10000;
-      padding: 7px 14px; border-radius: 999px;
-      border: 1.5px solid rgba(255,255,255,0.45);
-      background: rgba(15, 23, 42, 0.84); color: #f8fafc;
-      font-size: 0.8rem; font-weight: 800; cursor: pointer; backdrop-filter: blur(8px);
-    }
-
-    /* ================= HOME DASHBOARD HUB ================= */
+    /* ================= HOME HUB (3D Claymorphism + Owl Mascot) ================= */
     #homeHub {
       display: none; min-height: 100vh;
-      background: linear-gradient(180deg, #2298f2 0%, #7dd3fc 58%, #4ade80 58%, #16a34a 100%);
-      padding: 14px 14px 32px; position: relative; overflow-x: hidden;
+      padding: 14px 14px 36px;
+      position: relative;
     }
-    .hub-wrap { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
-    .hub-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .hub-icon-btn {
-      width: 44px; height: 44px; border-radius: 50%;
-      border: 2.5px solid #ffffff; background: #2563eb; color: #ffffff;
-      font-size: 1.25rem; display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,0.18);
+    .hub-wrap { max-width: 600px; margin: 0 auto; position: relative; z-index: 2; }
+
+    .hub-topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; gap: 8px;
     }
-    .hub-icon-btn.amber { background: #f59e0b; }
+    .clay-icon-btn {
+      width: 46px; height: 46px; border-radius: 16px;
+      border: 2.5px solid #e2e8f0; background: #ffffff;
+      font-size: 1.3rem; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #cbd5e1, 0 8px 14px rgba(0,0,0,0.08);
+      transition: transform 0.1s ease;
+    }
+    .clay-icon-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #cbd5e1; }
+    .top-right-btns { display: flex; align-items: center; gap: 8px; }
+    .clay-admin-btn {
+      padding: 9px 16px; border-radius: 999px;
+      border: 2.5px solid #fcd34d;
+      background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+      color: #451a03; font-size: 0.85rem; font-weight: 900;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 5px 0 #b45309, 0 8px 14px rgba(245,158,11,0.22);
+      transition: transform 0.1s ease;
+    }
+    .clay-admin-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b45309; }
+
+    /* Hero Navy Banner with Owl Mascot */
     .hub-banner {
-      background: #0f3057; border: 3px solid #ffffff; border-radius: 999px;
-      padding: 10px 20px; text-align: center; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25); margin-bottom: 12px;
+      position: relative;
+      background: linear-gradient(180deg, #274c77 0%, #16324f 100%);
+      border-radius: 28px;
+      padding: 20px 20px 18px;
+      text-align: center;
+      box-shadow: 0 8px 0 #0f2238, 0 16px 26px rgba(15, 34, 56, 0.25);
+      margin-bottom: 16px;
+      color: #ffffff;
     }
-    .hub-banner h1 { margin: 0; font-size: 1.45rem; font-weight: 900; color: #ffffff; }
-    .hub-banner h1 span { color: #facc15; }
-    .hub-banner small { display: block; color: #e2e8f0; font-weight: 700; font-size: 0.8rem; margin-top: 2px; }
-    .student-strip {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-      background: rgba(255,255,255,0.92); border: 2px solid #ffffff; border-radius: 14px;
-      padding: 8px 12px; margin-bottom: 14px; font-size: 0.85rem; font-weight: 800; color: #0f172a;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    .owl-mascot {
+      position: absolute;
+      top: 10px; right: 14px;
+      font-size: 2.6rem;
+      line-height: 1;
+      filter: drop-shadow(0 5px 6px rgba(0,0,0,0.28));
+      animation: owlBob 2.8s ease-in-out infinite;
     }
+    @keyframes owlBob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-5px) rotate(3deg); }
+    }
+    .hub-banner h1 {
+      margin: 0; font-size: 1.55rem; font-weight: 900; letter-spacing: -0.02em;
+      padding-right: 40px;
+    }
+    .hub-banner h1 span { color: #fde047; display: block; font-size: 1.38rem; }
+    .hub-banner small {
+      display: block; color: #dbeafe; font-weight: 700; font-size: 0.8rem; margin-top: 6px;
+    }
+
+    /* Clay Stats Strip */
+    .stats-strip {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      background: #ffffff; border: 2px solid #f1f5f9; border-radius: 18px;
+      padding: 8px 10px; margin-bottom: 14px;
+      box-shadow: 0 5px 0 #e2e8f0, 0 8px 16px rgba(0,0,0,0.06);
+    }
+    .s-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 800;
+    }
+    .s-chip.user { background: #e0f2fe; color: #0369a1; }
+    .s-chip.score { background: #fef3c7; color: #92400e; }
+    .s-chip.streak { background: #ffedd5; color: #9a3412; }
+    .s-chip.ok { background: #dcfce7; color: #166534; }
+
+    /* Class / Level Selector */
     .level-bar {
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-      background: rgba(255,255,255,0.95); border: 2px solid #facc15; border-radius: 16px;
-      padding: 9px 12px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: #fffbeb; border: 2.5px solid #fcd34d; border-radius: 20px;
+      padding: 10px 14px; margin-bottom: 16px;
+      box-shadow: 0 5px 0 #f59e0b, 0 8px 16px rgba(245, 158, 11, 0.14);
     }
-    .level-bar label { font-size: 0.86rem; font-weight: 800; color: #1e293b; }
+    .level-bar label { font-size: 0.88rem; font-weight: 900; color: #451a03; }
     .level-bar select {
-      flex: 1; min-width: 170px; padding: 7px 10px;
-      border-radius: 10px; border: 2px solid #cbd5e1; font-weight: 700; background: #f8fafc; color: #0f172a;
+      flex: 1; min-width: 170px; padding: 8px 12px;
+      border-radius: 12px; border: 2px solid #fbbf24;
+      font-weight: 800; background: #ffffff; color: var(--navy); font-size: 0.9rem;
     }
-    .hub-cards { display: flex; flex-direction: column; gap: 13px; margin-bottom: 18px; }
+
+    /* 3D Clay Category Cards */
+    .hub-cards { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; }
     .hub-card {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: #fffbeb; border: 3.5px solid #f59e0b; border-radius: 22px; padding: 14px 16px; cursor: pointer;
-      box-shadow: 0 8px 0 rgba(217, 119, 6, 0.25), 0 12px 22px rgba(0,0,0,0.14);
-      transition: transform 0.14s ease;
+      background: linear-gradient(180deg, #fffdf0 0%, #fef3c7 100%);
+      border: 3px solid #fbbf24;
+      border-radius: 24px;
+      padding: 15px 16px;
+      cursor: pointer;
+      box-shadow: 0 7px 0 #d97706, 0 12px 20px rgba(217, 119, 6, 0.18);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .hub-card:active { transform: translateY(3px); }
-    .hub-card.blue { background: #eff6ff; border-color: #2563eb; box-shadow: 0 8px 0 rgba(37, 99, 235, 0.22), 0 12px 22px rgba(0,0,0,0.14); }
-    .hub-card.green { background: #f0fdf4; border-color: #16a34a; box-shadow: 0 8px 0 rgba(22, 163, 74, 0.22), 0 12px 22px rgba(0,0,0,0.14); }
+    .hub-card:active { transform: translateY(4px); box-shadow: 0 3px 0 #d97706; }
+
+    .hub-card.blue {
+      background: linear-gradient(180deg, #f8fbff 0%, #dbeafe 100%);
+      border-color: #60a5fa;
+      box-shadow: 0 7px 0 #2563eb, 0 12px 20px rgba(37, 99, 235, 0.18);
+    }
+    .hub-card.blue:active { box-shadow: 0 3px 0 #2563eb; }
+
+    .hub-card.green {
+      background: linear-gradient(180deg, #f4fdf7 0%, #dcfce7 100%);
+      border-color: #4ade80;
+      box-shadow: 0 7px 0 #16a34a, 0 12px 20px rgba(22, 163, 74, 0.18);
+    }
+    .hub-card.green:active { box-shadow: 0 3px 0 #16a34a; }
+
     .hc-left {
-      display: flex; align-items: center; gap: 8px; padding-right: 12px;
-      border-right: 2px solid rgba(15, 23, 42, 0.12); min-width: 105px; justify-content: center; flex-wrap: wrap;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      padding-right: 12px; border-right: 2px dashed rgba(15, 23, 42, 0.15);
+      min-width: 88px;
     }
-    .bubble { padding: 4px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 900; color: #ffffff; }
+    .bubble {
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 900; color: #ffffff;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.18);
+    }
     .bubble.orange { background: #ea580c; }
     .bubble.blue { background: #1d4ed8; }
     .bubble.sky { background: #0284c7; }
+    .bubble.amber { background: #f59e0b; }
     .bubble.lime { background: #16a34a; }
+
     .hc-mid { flex: 1; text-align: center; }
-    .hc-title { margin: 0; font-size: 1.18rem; font-weight: 900; color: #0f3057; }
-    .hc-sub { margin: 1px 0 0; font-size: 1.05rem; font-weight: 900; color: #dc2626; }
-    .hc-count { font-size: 0.74rem; font-weight: 700; color: #475569; margin-top: 2px; }
+    .hc-title { margin: 0; font-size: 1.2rem; font-weight: 900; color: var(--navy); }
+    .hc-sub { margin: 2px 0 0; font-size: 0.94rem; font-weight: 800; color: #b45309; }
+    .hub-card.blue .hc-sub { color: #1d4ed8; }
+    .hub-card.green .hc-sub { color: #15803d; }
+    .hc-count { font-size: 0.76rem; font-weight: 700; color: #475569; margin-top: 3px; }
+
     .hc-arrow {
-      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      color: #ffffff; font-size: 1.25rem; font-weight: 900; background: #f59e0b;
+      color: #ffffff; font-size: 1.25rem; font-weight: 900;
+      background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+      box-shadow: 0 4px 0 #c2410c;
     }
-    .hub-card.blue .hc-arrow { background: #2563eb; }
-    .hub-card.green .hc-arrow { background: #16a34a; }
-    .hub-bottom { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .hub-card.blue .hc-arrow {
+      background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+      box-shadow: 0 4px 0 #1d4ed8;
+    }
+    .hub-card.green .hc-arrow {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    /* Bottom 4 Tactile 3D Pill Buttons */
+    .hub-bottom { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
     @media (min-width: 520px) { .hub-bottom { grid-template-columns: repeat(4, 1fr); } }
     .nav-pill {
-      border: 2.5px solid #ffffff; border-radius: 999px; padding: 10px 8px;
-      color: #ffffff; font-weight: 800; font-size: 0.88rem;
+      border: none; border-radius: 999px; padding: 12px 10px;
+      color: #ffffff; font-weight: 900; font-size: 0.86rem;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,0.16);
+      cursor: pointer; transition: transform 0.1s ease;
     }
-    .nav-pill.p1 { background: #2563eb; }
-    .nav-pill.p2 { background: #7c3aed; }
-    .nav-pill.p3 { background: #16a34a; }
-    .nav-pill.p4 { background: #e11d48; }
+    .nav-pill:active { transform: translateY(3px); }
+    .nav-pill.p1 { background: linear-gradient(180deg, #60a5fa, #2563eb); box-shadow: 0 5px 0 #1d4ed8; }
+    .nav-pill.p2 { background: linear-gradient(180deg, #a78bfa, #7c3aed); box-shadow: 0 5px 0 #5b21b6; }
+    .nav-pill.p3 { background: linear-gradient(180deg, #4ade80, #16a34a); box-shadow: 0 5px 0 #15803d; }
+    .nav-pill.p4 { background: linear-gradient(180deg, #fb7185, #e11d48); box-shadow: 0 5px 0 #be123c; }
 
     /* ================= PRACTICE GAME SCREEN ================= */
-    #gameScreen { display: none; padding: 14px 12px 40px; }
+    #gameScreen { display: none; padding: 14px 12px 44px; }
     .app {
-      max-width: 860px; margin: 0 auto; background: var(--card);
-      border: 1.5px solid var(--border); border-radius: 20px; padding: 18px 16px 24px;
-      box-shadow: var(--shadow);
+      max-width: 820px; margin: 0 auto; background: #ffffff;
+      border: 3px solid #e2e8f0; border-radius: 26px; padding: 18px 16px 24px;
+      box-shadow: 0 8px 0 #cbd5e1, 0 18px 34px rgba(15, 23, 42, 0.10);
     }
     .game-header {
       display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;
-      border-bottom: 1.5px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px;
+      border-bottom: 2px dashed #e2e8f0; padding-bottom: 12px; margin-bottom: 14px;
     }
-    .game-header h1 { margin: 0 0 3px; font-size: 1.3rem; line-height: 1.2; }
-    .game-header small { color: var(--muted); font-weight: 700; font-size: 0.84rem; }
-    .stats { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.82rem; font-weight: 700; }
+    .game-header h1 { margin: 0 0 3px; font-size: 1.25rem; color: var(--navy); }
+    .game-header small { color: var(--muted); font-weight: 700; font-size: 0.82rem; }
+    .stats { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.8rem; font-weight: 800; }
     .pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; }
     .pill.score-pill { background: #fef3c7; color: #92400e; }
     .pill.streak-pill { background: #ffedd5; color: #9a3412; }
     .pill.correct-pill { background: #dcfce7; color: #166534; }
-    .pill.user-pill { background: #e0e7ff; color: #3730a3; }
+    .pill.user-pill { background: #e0f2fe; color: #0369a1; }
 
     .controls {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-      margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--border);
+      margin-bottom: 14px; padding-bottom: 12px; border-bottom: 2px dashed #e2e8f0;
     }
-    .controls label { display: inline-flex; align-items: center; gap: 5px; font-size: 0.86rem; }
-    select, button, input[type="text"], input[type="password"] { font-family: inherit; font-size: 0.92rem; }
-    select { padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font-weight: 600; }
+    .controls label { display: inline-flex; align-items: center; gap: 5px; font-size: 0.84rem; font-weight: 700; }
+    select, button, input[type="text"], input[type="password"] { font-family: inherit; font-size: 0.9rem; }
+    select { padding: 7px 10px; border: 2px solid #cbd5e1; border-radius: 12px; background: #f8fafc; color: var(--text); font-weight: 700; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      padding: 8px 13px; border: 1.5px solid var(--accent); border-radius: 10px;
-      background: var(--accent); color: #ffffff; font-weight: 700; cursor: pointer;
+      padding: 9px 14px; border: none; border-radius: 14px;
+      background: linear-gradient(180deg, #3b82f6, #2563eb); color: #ffffff;
+      font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #1d4ed8;
     }
-    .btn.sec { background: var(--card); border-color: var(--border); color: var(--text); }
-    .btn.hint-btn { background: var(--hint-bg); border-color: var(--hint-border); color: #713f12; }
-    .btn.next-btn { background: linear-gradient(90deg, var(--accent-2), var(--accent-green)); border-color: transparent; color: #fff; }
-    .btn.home-btn { background: #0f3057; border-color: #0f3057; color: #ffffff; }
+    .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #1d4ed8; }
+    .btn.sec { background: #f1f5f9; color: var(--navy); box-shadow: 0 4px 0 #cbd5e1; }
+    .btn.hint-btn { background: linear-gradient(180deg, #fde68a, #f59e0b); color: #451a03; box-shadow: 0 4px 0 #b45309; }
+    .btn.next-btn { background: linear-gradient(180deg, #4ade80, #16a34a); color: #fff; box-shadow: 0 4px 0 #15803d; }
+    .btn.home-btn { background: linear-gradient(180deg, #274c77, #16324f); color: #fff; box-shadow: 0 4px 0 #0f2238; }
 
     .q-box {
-      border: 1px solid #dbeafe; border-left: 5px solid var(--accent-2);
-      border-radius: 16px; padding: 16px; background: #f8faff; margin-bottom: 12px;
+      border: 2.5px solid #bfdbfe; border-left: 6px solid #2563eb;
+      border-radius: 20px; padding: 16px; background: #f8fbff; margin-bottom: 12px;
     }
     .tag-row {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
-      font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-bottom: 8px;
+      font-size: 0.8rem; color: var(--muted); font-weight: 800; margin-bottom: 8px;
     }
     .badge-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .rule-badge { background: #e0e7ff; color: #3730a3; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .rule-badge { background: #e0e7ff; color: #3730a3; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
     .stype-badge { background: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
     .pyq-badge { background: #fee2e2; color: #991b1b; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
     .cls-badge { background: #dcfce7; color: #166534; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
-    .prompt-label { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
-    .sentence { font-size: 1.35rem; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
-    .sentence-hi { font-size: 1rem; font-weight: 600; color: #334155; margin: 2px 0 0; padding-left: 10px; border-left: 3px solid #93c5fd; }
-    .answer-area input[type="text"] { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 1rem; font-weight: 600; }
-    .mcq-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+    .prompt-label { font-size: 0.86rem; color: var(--muted); font-weight: 700; }
+    .sentence { font-size: 1.32rem; font-weight: 900; margin: 6px 0 4px; color: var(--navy); }
+    .sentence-hi { font-size: 1rem; font-weight: 700; color: #334155; margin: 2px 0 0; padding-left: 10px; border-left: 3.5px solid #60a5fa; }
+    .answer-area input[type="text"] {
+      width: 100%; padding: 12px 14px; border: 2.5px solid #cbd5e1; border-radius: 16px; font-size: 1rem; font-weight: 700;
+    }
+    .answer-area input[type="text"]:focus { outline: none; border-color: #2563eb; }
+    .mcq-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 8px; }
     @media (min-width: 640px) { .mcq-grid { grid-template-columns: 1fr 1fr; } }
     .mcq-btn {
-      text-align: left; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: 12px;
-      background: var(--card); color: var(--text); font-size: 0.96rem; font-weight: 600; cursor: pointer;
+      text-align: left; padding: 12px 14px; border: 2px solid #cbd5e1; border-radius: 16px;
+      background: #ffffff; color: var(--navy); font-size: 0.96rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 4px 0 #e2e8f0;
     }
-    .mcq-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); }
-    .mcq-btn.wrong { background: var(--err-bg); border-color: var(--err-border); }
-    .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .feedback { margin-top: 12px; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: 12px; display: none; font-weight: 600; font-size: 0.94rem; }
+    .mcq-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); box-shadow: 0 4px 0 #059669; }
+    .mcq-btn.wrong { background: var(--err-bg); border-color: var(--err-border); box-shadow: 0 4px 0 #dc2626; }
+    .action-row { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
+    .feedback { margin-top: 12px; padding: 12px 14px; border: 2px solid var(--border); border-radius: 16px; display: none; font-weight: 700; font-size: 0.94rem; }
     .feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); color: #065f46; }
     .feedback.err { background: var(--err-bg); border-color: var(--err-border); color: #991b1b; }
     .feedback.hint { background: var(--hint-bg); border-color: var(--hint-border); color: #713f12; }
-    .mistakes-panel { margin-top: 18px; border-top: 1.5px solid var(--border); padding-top: 12px; }
-    .mistake-item { font-size: 0.86rem; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 7px; background: #f8fafc; }
+    .mistakes-panel { margin-top: 18px; border-top: 2px dashed #e2e8f0; padding-top: 12px; }
+    .mistake-item { font-size: 0.86rem; padding: 10px 12px; border: 1.5px solid #e2e8f0; border-radius: 14px; margin-bottom: 8px; background: #f8fafc; }
 
     /* ================= MODALS ================= */
     .modal-ov {
       position: fixed; inset: 0; z-index: 10050; display: none;
       align-items: center; justify-content: center; padding: 16px;
-      background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(6px);
     }
     .modal-ov.open { display: flex; }
     .modal-card {
-      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
-      background: #0f172a; color: #f8fafc; border: 1.5px solid rgba(255,255,255,0.2); border-radius: 18px; padding: 20px;
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: #0f172a; color: #f8fafc; border: 2px solid rgba(255,255,255,0.2); border-radius: 22px; padding: 20px;
     }
     .modal-head {
       display: flex; justify-content: space-between; align-items: center;
       border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 10px; margin-bottom: 14px;
     }
     .modal-head h3 { margin: 0; font-size: 1.12rem; }
-    .close-x { background: rgba(255,255,255,0.12); color: #fff; border: none; border-radius: 8px; padding: 5px 10px; font-weight: 800; cursor: pointer; }
+    .close-x { background: rgba(255,255,255,0.14); color: #fff; border: none; border-radius: 10px; padding: 5px 10px; font-weight: 800; cursor: pointer; }
     .admin-input {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.25); background: rgba(30,41,59,0.9);
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,0.25); background: rgba(30,41,59,0.9);
       color: #ffffff; font-weight: 600; margin-bottom: 10px;
     }
     .admin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .admin-btn { width: 100%; padding: 10px 14px; border: none; border-radius: 10px; background: #2563eb; color: #ffffff; font-weight: 700; cursor: pointer; }
-    .admin-btn.green { background: #059669; }
+    .admin-btn { width: 100%; padding: 10px 14px; border: none; border-radius: 12px; background: #2563eb; color: #ffffff; font-weight: 800; cursor: pointer; }
+    .admin-btn.green { background: #16a34a; }
     .admin-btn.red { background: #dc2626; }
     .admin-btn.amber { background: #d97706; }
-    .admin-btn.purple { background: #6d28d9; }
+    .admin-btn.purple { background: #7c3aed; }
     .admin-btn.sm { width: auto; padding: 5px 9px; font-size: 0.78rem; border-radius: 8px; }
     .student-item {
       border: 1px solid rgba(255,255,255,0.14); background: rgba(30,41,59,0.65);
-      border-radius: 12px; padding: 10px 12px; margin-top: 8px;
+      border-radius: 14px; padding: 10px 12px; margin-top: 8px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
     .st-meta { font-size: 0.79rem; color: #94a3b8; margin-top: 2px; }
     .st-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
-    .report-stat { background: rgba(30,41,59,0.85); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px; text-align: center; }
+    .report-stat { background: rgba(30,41,59,0.85); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 12px; text-align: center; }
     .report-stat .val { font-size: 1.3rem; font-weight: 900; }
     .report-stat .lbl { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; }
-    .report-mistake { background: rgba(127,29,29,0.28); border: 1px solid rgba(248,113,113,0.35); border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; font-size: 0.82rem; color: #fee2e2; }
+    .report-mistake { background: rgba(127,29,29,0.28); border: 1px solid rgba(248,113,113,0.35); border-radius: 12px; padding: 9px 11px; margin-bottom: 8px; font-size: 0.82rem; color: #fee2e2; }
   </style>
 </head>
 <body>
-  <button class="admin-fab" onclick="openAdminModal()">🔑 Admin</button>
 
   <!-- ================= LOGIN SPLASH ================= -->
   <div class="splash" id="splashScreen">
     <div class="splash-card">
+      <div class="splash-owl">🦉</div>
       <div class="splash-badge">JD Coaching &bull; Interactive Lab</div>
       <h2 class="splash-title">Welcome to JD</h2>
-      <p class="splash-sub">English Learning Hub &bull; <span id="splashTotalQ">20000+</span> Questions<br/>12 Tenses &times; 4 Types (Aff / Neg / Int / Int-Neg)</p>
+      <p class="splash-sub">English Learning Hub &bull; <span id="splashTotalQ">33000+</span> Questions<br/>12 Tenses &times; 4 Types + Active-Passive</p>
       <div class="code-box">
         <label for="studentCodeInput">🔐 Student Access Code</label>
         <input type="text" id="studentCodeInput" class="code-input" placeholder="Enter Code" autocomplete="off" onkeydown="if(event.key==='Enter') verifyAndOpen()" />
@@ -302,28 +424,32 @@
     </div>
   </div>
 
-  <!-- ================= HOME DASHBOARD HUB ================= -->
+  <!-- ================= HOME DASHBOARD HUB (3D Claymorphism + Owl) ================= -->
   <div id="homeHub">
     <div class="hub-wrap">
       <div class="hub-topbar">
-        <button class="hub-icon-btn" title="Logout / Login Screen" onclick="replayIntro()">🏠</button>
-        <button class="hub-icon-btn amber" style="margin-right:76px;" title="My Progress" onclick="openMyProgressModal()">⚙️</button>
+        <button class="clay-icon-btn" title="Login Screen" onclick="replayIntro()">🏠</button>
+        <div class="top-right-btns">
+          <button class="clay-admin-btn" onclick="openAdminModal()">🔑 Admin</button>
+          <button class="clay-icon-btn" title="My Progress" onclick="openMyProgressModal()">⚙️</button>
+        </div>
       </div>
 
       <div class="hub-banner">
-        <h1>JD Coaching — <span>English Learning</span></h1>
+        <div class="owl-mascot" title="JD Owl Mascot">🦉</div>
+        <h1>JD Coaching <span>— English Learning</span></h1>
         <small>Learn &bull; Practice &bull; Grow &bull; <span id="hubTotalCount">0</span> Questions Library</small>
       </div>
 
-      <div class="student-strip">
-        <span>👤 <span id="hubStudentName">Student</span></span>
-        <span>🏆 Score: <span id="hubScore">0</span></span>
-        <span>🔥 Streak: <span id="hubStreak">0</span></span>
-        <span>✅ <span id="hubCorrect">0</span>/<span id="hubAttempt">0</span></span>
+      <div class="stats-strip">
+        <span class="s-chip user">👤 <span id="hubStudentName">Student</span></span>
+        <span class="s-chip score">🏆 Score: <span id="hubScore">0</span></span>
+        <span class="s-chip streak">🔥 Streak: <span id="hubStreak">0</span></span>
+        <span class="s-chip ok">✅ <span id="hubCorrect">0</span>/<span id="hubAttempt">0</span></span>
       </div>
 
       <div class="level-bar">
-        <label for="classLevelSelect">🎓 <strong>Class / Level:</strong></label>
+        <label for="classLevelSelect">🎓 Class / Level:</label>
         <select id="classLevelSelect" onchange="saveLevel()">
           <option value="ALL">All Classes (1 to 12 Mix)</option>
           <option value="1-5">Class 1–5 (Basic / Easy)</option>
@@ -362,12 +488,12 @@
 
         <div class="hub-card green" onclick="openCategory('AP', 'TYPE')">
           <div class="hc-left">
-            <span class="bubble" style="background:#f59e0b;">Active</span>
+            <span class="bubble amber">Active</span>
             <span class="bubble lime">Passive</span>
           </div>
           <div class="hc-mid">
             <div class="hc-title">Active Passive</div>
-            <div class="hc-sub" style="color:#15803d;">Voice Game</div>
+            <div class="hc-sub">Voice Game</div>
             <div class="hc-count" id="cntAP">0 Questions</div>
           </div>
           <div class="hc-arrow">➜</div>
@@ -403,7 +529,7 @@
       <div class="controls">
         <button class="btn home-btn" onclick="goHomeHub()">&larr; Home Menu</button>
         <label>
-          <strong>Level:</strong>
+          Level:
           <select id="gameLevelSelect" onchange="syncLevelFromGame()">
             <option value="ALL">Class 1–12 All</option>
             <option value="1-5">Class 1–5</option>
@@ -413,7 +539,7 @@
           </select>
         </label>
         <label>
-          <strong>Topic:</strong>
+          Topic:
           <select id="categorySelect" onchange="onCategoryChange()">
             <option value="ALL">All Mixed</option>
             <option value="H2E">Hindi → English Tense</option>
@@ -423,7 +549,7 @@
           </select>
         </label>
         <label>
-          <strong>Type:</strong>
+          Type:
           <select id="stypeSelect" onchange="qCounter=0;nextQuestion();">
             <option value="ALL">All (Aff/Neg/Int/Int-Neg)</option>
             <option value="AFF">Affirmative</option>
@@ -433,7 +559,7 @@
           </select>
         </label>
         <label>
-          <strong>Style:</strong>
+          Style:
           <select id="styleSelect" onchange="renderCurrent()">
             <option value="TYPE">Type Answer</option>
             <option value="MCQ">MCQ (4 Options)</option>
@@ -514,7 +640,7 @@
         <button class="admin-btn" onclick="checkAdminLogin()">Login as Admin</button>
       </div>
       <div id="adminDashView" style="display:none;">
-        <div style="background:rgba(255,255,255,0.05);padding:12px;border-radius:12px;margin-bottom:14px;">
+        <div style="background:rgba(255,255,255,0.05);padding:12px;border-radius:14px;margin-bottom:14px;">
           <div style="font-weight:800;margin-bottom:8px;font-size:0.9rem;">➕ Add New Student</div>
           <div class="admin-row">
             <input type="text" id="newStudentName" class="admin-input" placeholder="Name (e.g. Priya)" />
@@ -566,7 +692,7 @@ function showHub(name, code) {
   document.getElementById("studentNameBadge").textContent = `${name} (${code})`;
   const splash = document.getElementById("splashScreen");
   splash.classList.add("hide");
-  setTimeout(() => { splash.style.display = "none"; }, 420);
+  setTimeout(() => { splash.style.display = "none"; }, 380);
   document.getElementById("homeHub").style.display = "block";
   document.getElementById("gameScreen").style.display = "none";
   updateUIStats();
@@ -733,54 +859,18 @@ function getTha(o) {
 const STYPE_LABELS = { AFF:"Affirmative", NEG:"Negative", INT:"Interrogative", INTNEG:"Int. Negative" };
 const BANK = [];
 
-function addTenseSet(s, v, o, lvl, tag, timeHi, timeEn, enForms, hiForms, hints, hasPassive, pForms, pHints) {
-  const types = ["AFF", "NEG", "INT", "INTNEG"];
-  for (const st of types) {
-    // Hindi -> English Tense
-    BANK.push({
-      cat:"H2E", lvl, stype:st, tag,
-      prompt:`Translate into English (${STYPE_LABELS[st]}):`,
-      q: hiForms[st], hi:"", a: enForms[st], hint: hints[st]
-    });
+function addTenseSet(s, v, o, lvl, tag, enForms, hiForms, hints, hasPassive, pForms, pHints) {
+  for (const st of ["AFF", "NEG", "INT", "INTNEG"]) {
+    BANK.push({ cat:"H2E", lvl, stype:st, tag, prompt:`Translate into English (${STYPE_LABELS[st]}):`, q:hiForms[st], hi:"", a:enForms[st], hint:hints[st] });
   }
-  // English -> English Tense Conversions (Affirmative / Negative / Interrogative / Int-Neg)
-  BANK.push({
-    cat:"E2E", lvl, stype:"NEG", tag:`${tag} (→ Negative)`,
-    prompt:`Change into Negative (${tag}):`,
-    q: enForms.AFF, hi: hiForms.NEG, a: enForms.NEG, hint: hints.NEG
-  });
-  BANK.push({
-    cat:"E2E", lvl, stype:"INT", tag:`${tag} (→ Interrogative)`,
-    prompt:`Change into Interrogative (${tag}):`,
-    q: enForms.AFF, hi: hiForms.INT, a: enForms.INT, hint: hints.INT
-  });
-  BANK.push({
-    cat:"E2E", lvl, stype:"INTNEG", tag:`${tag} (→ Int. Negative)`,
-    prompt:`Change into Interrogative Negative (${tag}):`,
-    q: enForms.AFF, hi: hiForms.INTNEG, a: enForms.INTNEG, hint: hints.INTNEG
-  });
-  // Active -> Passive (only for the 8 passive tenses)
+  BANK.push({ cat:"E2E", lvl, stype:"NEG", tag:`${tag} (→ Negative)`, prompt:`Change into Negative (${tag}):`, q:enForms.AFF, hi:hiForms.NEG, a:enForms.NEG, hint:hints.NEG });
+  BANK.push({ cat:"E2E", lvl, stype:"INT", tag:`${tag} (→ Interrogative)`, prompt:`Change into Interrogative (${tag}):`, q:enForms.AFF, hi:hiForms.INT, a:enForms.INT, hint:hints.INT });
+  BANK.push({ cat:"E2E", lvl, stype:"INTNEG", tag:`${tag} (→ Int. Negative)`, prompt:`Change into Interrogative Negative (${tag}):`, q:enForms.AFF, hi:hiForms.INTNEG, a:enForms.INTNEG, hint:hints.INTNEG });
   if (hasPassive && pForms) {
-    BANK.push({
-      cat:"AP", lvl, stype:"AFF", tag,
-      prompt:"Convert into Passive Voice:",
-      q: enForms.AFF, hi: hiForms.AFF, a: pForms.AFF, hint: pHints.AFF
-    });
-    BANK.push({
-      cat:"AP", lvl, stype:"NEG", tag,
-      prompt:"Convert into Passive Voice (Negative):",
-      q: enForms.NEG, hi: hiForms.NEG, a: pForms.NEG, hint: pHints.NEG
-    });
-    BANK.push({
-      cat:"AP", lvl, stype:"INT", tag,
-      prompt:"Convert into Passive Voice (Interrogative):",
-      q: enForms.INT, hi: hiForms.INT, a: pForms.INT, hint: pHints.INT
-    });
-    BANK.push({
-      cat:"AP", lvl, stype:"INTNEG", tag,
-      prompt:"Convert into Passive Voice (Int. Negative):",
-      q: enForms.INTNEG, hi: hiForms.INTNEG, a: pForms.INTNEG, hint: pHints.INTNEG
-    });
+    BANK.push({ cat:"AP", lvl, stype:"AFF", tag, prompt:"Convert into Passive Voice:", q:enForms.AFF, hi:hiForms.AFF, a:pForms.AFF, hint:pHints.AFF });
+    BANK.push({ cat:"AP", lvl, stype:"NEG", tag, prompt:"Convert into Passive Voice (Negative):", q:enForms.NEG, hi:hiForms.NEG, a:pForms.NEG, hint:pHints.NEG });
+    BANK.push({ cat:"AP", lvl, stype:"INT", tag, prompt:"Convert into Passive Voice (Interrogative):", q:enForms.INT, hi:hiForms.INT, a:pForms.INT, hint:pHints.INT });
+    BANK.push({ cat:"AP", lvl, stype:"INTNEG", tag, prompt:"Convert into Passive Voice (Int. Negative):", q:enForms.INTNEG, hi:hiForms.INTNEG, a:pForms.INTNEG, hint:pHints.INTNEG });
   }
 }
 
@@ -803,8 +893,7 @@ for (const s of SUBS) {
       const hiTha = v.noObjKi ? "थी" : getTha(o);
       const objB = v.noObjKi ? `${o.hi} की` : o.hi;
 
-      // 1. Present Indefinite
-      addTenseSet(s, v, o, lvl, "Present Indefinite", "", "",
+      addTenseSet(s, v, o, lvl, "Present Indefinite",
         { AFF:`${s.a} ${sV1} ${o.o}.`, NEG:`${s.a} ${doW} not ${v.base} ${o.o}.`, INT:`${cap(doW)} ${ls} ${v.base} ${o.o}?`, INTNEG:`${cap(doW)} ${ls} not ${v.base} ${o.o}?` },
         { AFF:`${s.hi} ${objB} ${v.hiR}${hiTa(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR}${hiTa(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR}${hiTa(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR}${hiTa(s.g)}?` },
         { AFF:"Sub + V1(s/es) + Obj", NEG:"Sub + do/does not + V1 + Obj", INT:"Do/Does + Sub + V1 + Obj?", INTNEG:"Do/Does + Sub + not + V1 + Obj?" },
@@ -812,9 +901,7 @@ for (const s of SUBS) {
         { AFF:`${o.cap} ${oPre} ${v.v3} by ${s.p}.`, NEG:`${o.cap} ${oPre} not ${v.v3} by ${s.p}.`, INT:`${cap(oPre)} ${o.o} ${v.v3} by ${s.p}?`, INTNEG:`${cap(oPre)} ${o.o} not ${v.v3} by ${s.p}?` },
         { AFF:"Obj + is/am/are + V3 + by + Sub", NEG:"Obj + is/am/are + not + V3 + by + Sub", INT:"Is/Am/Are + Obj + V3 + by + Sub?", INTNEG:"Is/Am/Are + Obj + not + V3 + by + Sub?" }
       );
-
-      // 2. Present Continuous
-      addTenseSet(s, v, o, lvl, "Present Continuous", "", "",
+      addTenseSet(s, v, o, lvl, "Present Continuous",
         { AFF:`${s.a} ${preHv} ${v.ing} ${o.o}.`, NEG:`${s.a} ${preHv} not ${v.ing} ${o.o}.`, INT:`${cap(preHv)} ${ls} ${v.ing} ${o.o}?`, INTNEG:`${cap(preHv)} ${ls} not ${v.ing} ${o.o}?` },
         { AFF:`${s.hi} ${objB} ${v.hiR} ${hiRaha(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR} ${hiRaha(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR} ${hiRaha(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR} ${hiRaha(s.g)}?` },
         { AFF:"Sub + is/am/are + V4 + Obj", NEG:"Sub + is/am/are + not + V4 + Obj", INT:"Is/Am/Are + Sub + V4 + Obj?", INTNEG:"Is/Am/Are + Sub + not + V4 + Obj?" },
@@ -822,9 +909,7 @@ for (const s of SUBS) {
         { AFF:`${o.cap} ${oPre} being ${v.v3} by ${s.p}.`, NEG:`${o.cap} ${oPre} not being ${v.v3} by ${s.p}.`, INT:`${cap(oPre)} ${o.o} being ${v.v3} by ${s.p}?`, INTNEG:`${cap(oPre)} ${o.o} not being ${v.v3} by ${s.p}?` },
         { AFF:"Obj + is/am/are + being + V3 + by + Sub", NEG:"Obj + is/am/are + not being + V3 + by + Sub", INT:"Is/Am/Are + Obj + being + V3 + by + Sub?", INTNEG:"Is/Am/Are + Obj + not being + V3 + by + Sub?" }
       );
-
-      // 3. Present Perfect
-      addTenseSet(s, v, o, lvl, "Present Perfect", "", "",
+      addTenseSet(s, v, o, lvl, "Present Perfect",
         { AFF:`${s.a} ${hasHv} ${v.v3} ${o.o}.`, NEG:`${s.a} ${hasHv} not ${v.v3} ${o.o}.`, INT:`${cap(hasHv)} ${ls} ${v.v3} ${o.o}?`, INTNEG:`${cap(hasHv)} ${ls} not ${v.v3} ${o.o}?` },
         { AFF:`${s.hiNe} ${o.hi} ${pv} ${hiHai}।`, NEG:`${s.hiNe} ${o.hi} नहीं ${pv} ${hiHai}।`, INT:`क्या ${s.hiNe} ${o.hi} ${pv} ${hiHai}?`, INTNEG:`क्या ${s.hiNe} ${o.hi} नहीं ${pv} ${hiHai}?` },
         { AFF:"Sub + has/have + V3 + Obj", NEG:"Sub + has/have + not + V3 + Obj", INT:"Has/Have + Sub + V3 + Obj?", INTNEG:"Has/Have + Sub + not + V3 + Obj?" },
@@ -832,17 +917,13 @@ for (const s of SUBS) {
         { AFF:`${o.cap} ${oHas} been ${v.v3} by ${s.p}.`, NEG:`${o.cap} ${oHas} not been ${v.v3} by ${s.p}.`, INT:`${cap(oHas)} ${o.o} been ${v.v3} by ${s.p}?`, INTNEG:`${cap(oHas)} ${o.o} not been ${v.v3} by ${s.p}?` },
         { AFF:"Obj + has/have + been + V3 + by + Sub", NEG:"Obj + has/have + not been + V3 + by + Sub", INT:"Has/Have + Obj + been + V3 + by + Sub?", INTNEG:"Has/Have + Obj + not been + V3 + by + Sub?" }
       );
-
-      // 4. Present Perfect Continuous (Active only, no Passive)
-      addTenseSet(s, v, o, "9-10", "Present Perfect Continuous", "दो घंटे से", "for two hours",
+      addTenseSet(s, v, o, "9-10", "Present Perfect Continuous",
         { AFF:`${s.a} ${hasHv} been ${v.ing} ${o.o} for two hours.`, NEG:`${s.a} ${hasHv} not been ${v.ing} ${o.o} for two hours.`, INT:`${cap(hasHv)} ${ls} been ${v.ing} ${o.o} for two hours?`, INTNEG:`${cap(hasHv)} ${ls} not been ${v.ing} ${o.o} for two hours?` },
         { AFF:`${s.hi} दो घंटे से ${objB} ${v.hiR} ${hiRaha(s.g)}।`, NEG:`${s.hi} दो घंटे से ${objB} नहीं ${v.hiR} ${hiRaha(s.g)}।`, INT:`क्या ${s.hi} दो घंटे से ${objB} ${v.hiR} ${hiRaha(s.g)}?`, INTNEG:`क्या ${s.hi} दो घंटे से ${objB} नहीं ${v.hiR} ${hiRaha(s.g)}?` },
         { AFF:"Sub + has/have been + V4 + Obj + since/for + time", NEG:"Sub + has/have not been + V4 + Obj + since/for + time", INT:"Has/Have + Sub + been + V4 + Obj + since/for + time?", INTNEG:"Has/Have + Sub + not been + V4 + Obj + since/for + time?" },
         false
       );
-
-      // 5. Past Indefinite
-      addTenseSet(s, v, o, lvl, "Past Indefinite", "", "",
+      addTenseSet(s, v, o, lvl, "Past Indefinite",
         { AFF:`${s.a} ${v.past} ${o.o}.`, NEG:`${s.a} did not ${v.base} ${o.o}.`, INT:`Did ${ls} ${v.base} ${o.o}?`, INTNEG:`Did ${ls} not ${v.base} ${o.o}?` },
         { AFF:`${s.hiNe} ${o.hi} ${pv}।`, NEG:`${s.hiNe} ${o.hi} नहीं ${pv}।`, INT:`क्या ${s.hiNe} ${o.hi} ${pv}?`, INTNEG:`क्या ${s.hiNe} ${o.hi} नहीं ${pv}?` },
         { AFF:"Sub + V2 + Obj", NEG:"Sub + did not + V1 + Obj", INT:"Did + Sub + V1 + Obj?", INTNEG:"Did + Sub + not + V1 + Obj?" },
@@ -850,9 +931,7 @@ for (const s of SUBS) {
         { AFF:`${o.cap} ${oPast} ${v.v3} by ${s.p}.`, NEG:`${o.cap} ${oPast} not ${v.v3} by ${s.p}.`, INT:`${cap(oPast)} ${o.o} ${v.v3} by ${s.p}?`, INTNEG:`${cap(oPast)} ${o.o} not ${v.v3} by ${s.p}?` },
         { AFF:"Obj + was/were + V3 + by + Sub", NEG:"Obj + was/were + not + V3 + by + Sub", INT:"Was/Were + Obj + V3 + by + Sub?", INTNEG:"Was/Were + Obj + not + V3 + by + Sub?" }
       );
-
-      // 6. Past Continuous
-      addTenseSet(s, v, o, lvl, "Past Continuous", "", "",
+      addTenseSet(s, v, o, lvl, "Past Continuous",
         { AFF:`${s.a} ${pastHv} ${v.ing} ${o.o}.`, NEG:`${s.a} ${pastHv} not ${v.ing} ${o.o}.`, INT:`${cap(pastHv)} ${ls} ${v.ing} ${o.o}?`, INTNEG:`${cap(pastHv)} ${ls} not ${v.ing} ${o.o}?` },
         { AFF:`${s.hi} ${objB} ${v.hiR} ${hiRahaPast(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR} ${hiRahaPast(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR} ${hiRahaPast(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR} ${hiRahaPast(s.g)}?` },
         { AFF:"Sub + was/were + V4 + Obj", NEG:"Sub + was/were + not + V4 + Obj", INT:"Was/Were + Sub + V4 + Obj?", INTNEG:"Was/Were + Sub + not + V4 + Obj?" },
@@ -860,9 +939,7 @@ for (const s of SUBS) {
         { AFF:`${o.cap} ${oPast} being ${v.v3} by ${s.p}.`, NEG:`${o.cap} ${oPast} not being ${v.v3} by ${s.p}.`, INT:`${cap(oPast)} ${o.o} being ${v.v3} by ${s.p}?`, INTNEG:`${cap(oPast)} ${o.o} not being ${v.v3} by ${s.p}?` },
         { AFF:"Obj + was/were + being + V3 + by + Sub", NEG:"Obj + was/were + not being + V3 + by + Sub", INT:"Was/Were + Obj + being + V3 + by + Sub?", INTNEG:"Was/Were + Obj + not being + V3 + by + Sub?" }
       );
-
-      // 7. Past Perfect
-      addTenseSet(s, v, o, "9-10", "Past Perfect", "", "",
+      addTenseSet(s, v, o, "9-10", "Past Perfect",
         { AFF:`${s.a} had ${v.v3} ${o.o}.`, NEG:`${s.a} had not ${v.v3} ${o.o}.`, INT:`Had ${ls} ${v.v3} ${o.o}?`, INTNEG:`Had ${ls} not ${v.v3} ${o.o}?` },
         { AFF:`${s.hiNe} ${o.hi} ${pv} ${hiTha}।`, NEG:`${s.hiNe} ${o.hi} नहीं ${pv} ${hiTha}।`, INT:`क्या ${s.hiNe} ${o.hi} ${pv} ${hiTha}?`, INTNEG:`क्या ${s.hiNe} ${o.hi} नहीं ${pv} ${hiTha}?` },
         { AFF:"Sub + had + V3 + Obj", NEG:"Sub + had not + V3 + Obj", INT:"Had + Sub + V3 + Obj?", INTNEG:"Had + Sub + not + V3 + Obj?" },
@@ -870,17 +947,13 @@ for (const s of SUBS) {
         { AFF:`${o.cap} had been ${v.v3} by ${s.p}.`, NEG:`${o.cap} had not been ${v.v3} by ${s.p}.`, INT:`Had ${o.o} been ${v.v3} by ${s.p}?`, INTNEG:`Had ${o.o} not been ${v.v3} by ${s.p}?` },
         { AFF:"Obj + had been + V3 + by + Sub", NEG:"Obj + had not been + V3 + by + Sub", INT:"Had + Obj + been + V3 + by + Sub?", INTNEG:"Had + Obj + not been + V3 + by + Sub?" }
       );
-
-      // 8. Past Perfect Continuous (Active only, no Passive)
-      addTenseSet(s, v, o, "11-12", "Past Perfect Continuous", "सुबह से", "since morning",
+      addTenseSet(s, v, o, "11-12", "Past Perfect Continuous",
         { AFF:`${s.a} had been ${v.ing} ${o.o} since morning.`, NEG:`${s.a} had not been ${v.ing} ${o.o} since morning.`, INT:`Had ${ls} been ${v.ing} ${o.o} since morning?`, INTNEG:`Had ${ls} not been ${v.ing} ${o.o} since morning?` },
         { AFF:`${s.hi} सुबह से ${objB} ${v.hiR} ${hiRahaPast(s.g)}।`, NEG:`${s.hi} सुबह से ${objB} नहीं ${v.hiR} ${hiRahaPast(s.g)}।`, INT:`क्या ${s.hi} सुबह से ${objB} ${v.hiR} ${hiRahaPast(s.g)}?`, INTNEG:`क्या ${s.hi} सुबह से ${objB} नहीं ${v.hiR} ${hiRahaPast(s.g)}?` },
         { AFF:"Sub + had been + V4 + Obj + since/for + time", NEG:"Sub + had not been + V4 + Obj + since/for + time", INT:"Had + Sub + been + V4 + Obj + since/for + time?", INTNEG:"Had + Sub + not been + V4 + Obj + since/for + time?" },
         false
       );
-
-      // 9. Future Indefinite
-      addTenseSet(s, v, o, lvl, "Future Indefinite", "", "",
+      addTenseSet(s, v, o, lvl, "Future Indefinite",
         { AFF:`${s.a} will ${v.base} ${o.o}.`, NEG:`${s.a} will not ${v.base} ${o.o}.`, INT:`Will ${ls} ${v.base} ${o.o}?`, INTNEG:`Will ${ls} not ${v.base} ${o.o}?` },
         { AFF:`${s.hi} ${objB} ${v.hiR}${hiGa(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR}${hiGa(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR}${hiGa(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR}${hiGa(s.g)}?` },
         { AFF:"Sub + will + V1 + Obj", NEG:"Sub + will not + V1 + Obj", INT:"Will + Sub + V1 + Obj?", INTNEG:"Will + Sub + not + V1 + Obj?" },
@@ -888,17 +961,13 @@ for (const s of SUBS) {
         { AFF:`${o.cap} will be ${v.v3} by ${s.p}.`, NEG:`${o.cap} will not be ${v.v3} by ${s.p}.`, INT:`Will ${o.o} be ${v.v3} by ${s.p}?`, INTNEG:`Will ${o.o} not be ${v.v3} by ${s.p}?` },
         { AFF:"Obj + will be + V3 + by + Sub", NEG:"Obj + will not be + V3 + by + Sub", INT:"Will + Obj + be + V3 + by + Sub?", INTNEG:"Will + Obj + not be + V3 + by + Sub?" }
       );
-
-      // 10. Future Continuous (Active only, no Passive)
-      addTenseSet(s, v, o, "9-10", "Future Continuous", "", "",
+      addTenseSet(s, v, o, "9-10", "Future Continuous",
         { AFF:`${s.a} will be ${v.ing} ${o.o}.`, NEG:`${s.a} will not be ${v.ing} ${o.o}.`, INT:`Will ${ls} be ${v.ing} ${o.o}?`, INTNEG:`Will ${ls} not be ${v.ing} ${o.o}?` },
         { AFF:`${s.hi} ${objB} ${v.hiR} ${hiRahaHoga(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR} ${hiRahaHoga(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR} ${hiRahaHoga(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR} ${hiRahaHoga(s.g)}?` },
         { AFF:"Sub + will be + V4 + Obj", NEG:"Sub + will not be + V4 + Obj", INT:"Will + Sub + be + V4 + Obj?", INTNEG:"Will + Sub + not be + V4 + Obj?" },
         false
       );
-
-      // 11. Future Perfect
-      addTenseSet(s, v, o, "11-12", "Future Perfect", "", "",
+      addTenseSet(s, v, o, "11-12", "Future Perfect",
         { AFF:`${s.a} will have ${v.v3} ${o.o}.`, NEG:`${s.a} will not have ${v.v3} ${o.o}.`, INT:`Will ${ls} have ${v.v3} ${o.o}?`, INTNEG:`Will ${ls} not have ${v.v3} ${o.o}?` },
         { AFF:`${s.hi} ${objB} ${v.hiR} ${hiChukaHoga(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR} ${hiChukaHoga(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR} ${hiChukaHoga(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR} ${hiChukaHoga(s.g)}?` },
         { AFF:"Sub + will have + V3 + Obj", NEG:"Sub + will not have + V3 + Obj", INT:"Will + Sub + have + V3 + Obj?", INTNEG:"Will + Sub + not have + V3 + Obj?" },
@@ -906,9 +975,7 @@ for (const s of SUBS) {
         { AFF:`${o.cap} will have been ${v.v3} by ${s.p}.`, NEG:`${o.cap} will not have been ${v.v3} by ${s.p}.`, INT:`Will ${o.o} have been ${v.v3} by ${s.p}?`, INTNEG:`Will ${o.o} not have been ${v.v3} by ${s.p}?` },
         { AFF:"Obj + will have been + V3 + by + Sub", NEG:"Obj + will not have been + V3 + by + Sub", INT:"Will + Obj + have been + V3 + by + Sub?", INTNEG:"Will + Obj + not have been + V3 + by + Sub?" }
       );
-
-      // 12. Future Perfect Continuous (Active only, no Passive)
-      addTenseSet(s, v, o, "11-12", "Future Perfect Continuous", "दो घंटे से", "for two hours",
+      addTenseSet(s, v, o, "11-12", "Future Perfect Continuous",
         { AFF:`${s.a} will have been ${v.ing} ${o.o} for two hours.`, NEG:`${s.a} will not have been ${v.ing} ${o.o} for two hours.`, INT:`Will ${ls} have been ${v.ing} ${o.o} for two hours?`, INTNEG:`Will ${ls} not have been ${v.ing} ${o.o} for two hours?` },
         { AFF:`${s.hi} दो घंटे से ${objB} ${v.hiR} ${hiRahaHoga(s.g)}।`, NEG:`${s.hi} दो घंटे से ${objB} नहीं ${v.hiR} ${hiRahaHoga(s.g)}।`, INT:`क्या ${s.hi} दो घंटे से ${objB} ${v.hiR} ${hiRahaHoga(s.g)}?`, INTNEG:`क्या ${s.hi} दो घंटे से ${objB} नहीं ${v.hiR} ${hiRahaHoga(s.g)}?` },
         { AFF:"Sub + will have been + V4 + Obj + since/for + time", NEG:"Sub + will not have been + V4 + Obj + since/for + time", INT:"Will + Sub + have been + V4 + Obj + since/for + time?", INTNEG:"Will + Sub + not have been + V4 + Obj + since/for + time?" },
@@ -941,11 +1008,11 @@ const BOARD_PYQ = [
 ];
 BANK.push(...BOARD_PYQ);
 
-document.getElementById("splashTotalQ").textContent = BANK.length + "+";
-document.getElementById("hubTotalCount").textContent = BANK.length;
-document.getElementById("cntH2E").textContent = BANK.filter(x=>x.cat==="H2E").length + " Questions";
-document.getElementById("cntE2E").textContent = BANK.filter(x=>x.cat==="E2E").length + " Questions";
-document.getElementById("cntAP").textContent = BANK.filter(x=>x.cat==="AP").length + " Questions";
+document.getElementById("splashTotalQ").textContent = BANK.length.toLocaleString("en-IN") + "+";
+document.getElementById("hubTotalCount").textContent = BANK.length.toLocaleString("en-IN");
+document.getElementById("cntH2E").textContent = BANK.filter(x=>x.cat==="H2E").length.toLocaleString("en-IN") + " Questions";
+document.getElementById("cntE2E").textContent = BANK.filter(x=>x.cat==="E2E").length.toLocaleString("en-IN") + " Questions";
+document.getElementById("cntAP").textContent = BANK.filter(x=>x.cat==="AP").length.toLocaleString("en-IN") + " Questions";
 
 /* ================= GAME STATE & NAVIGATION ================= */
 let state = JSON.parse(localStorage.getItem("jd_ap_state") || "{}");
@@ -1021,7 +1088,7 @@ function getPool() {
     const filteredSt = pool.filter(x => x.stype === st);
     if (filteredSt.length > 0) pool = filteredSt;
   }
-  document.getElementById("poolCountBadge").textContent = pool.length;
+  document.getElementById("poolCountBadge").textContent = pool.length.toLocaleString("en-IN");
   return pool;
 }
 
