@@ -6,19 +6,23 @@
   <title>JD Coaching — Active to Passive Voice 1000+ Game</title>
   <style>
     :root {
-      --bg: #f4f5f7;
+      --bg: linear-gradient(135deg, #eef2ff 0%, #f8fafc 55%, #e0e7ff 100%);
       --card: #ffffff;
-      --text: #111827;
-      --muted: #4b5563;
-      --border: #111827;
-      --accent: #111827;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #2563eb;
+      --accent-2: #4f46e5;
+      --accent-green: #059669;
       --accent-text: #ffffff;
       --ok-bg: #ecfdf5;
       --ok-border: #059669;
       --err-bg: #fef2f2;
       --err-border: #dc2626;
-      --hint-bg: #fffbeb;
-      --hint-border: #d97706;
+      --hint-bg: #fef9c3;
+      --hint-border: #eab308;
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.10);
+      --pattern-opacity: 0.25;
     }
     body.bw {
       --bg: #ffffff;
@@ -27,6 +31,8 @@
       --muted: #222222;
       --border: #000000;
       --accent: #000000;
+      --accent-2: #000000;
+      --accent-green: #000000;
       --accent-text: #ffffff;
       --ok-bg: #f5f5f5;
       --ok-border: #000000;
@@ -34,99 +40,184 @@
       --err-border: #000000;
       --hint-bg: #f5f5f5;
       --hint-border: #000000;
+      --shadow: none;
+      --pattern-opacity: 0;
     }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       margin: 0;
-      padding: 16px;
+      padding: 18px 14px 40px;
+      min-height: 100vh;
       line-height: 1.45;
+      position: relative;
     }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--pattern-opacity);
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%236366f1' stroke-width='1'%3E%3Cpath d='M0 35h140M0 70h140M0 105h140' opacity='0.22'/%3E%3Cpath d='M18 22h22v18H18zM29 22v18'/%3E%3Ccircle cx='106' cy='32' r='9'/%3E%3Cpath d='M102 32l3 3 6-7'/%3E%3Cpath d='M22 96l18 10-18 10z'/%3E%3Cpath d='M94 98h26M107 88v20'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    body.bw::before { display: none; }
+
     .app {
+      position: relative;
+      z-index: 1;
       max-width: 860px;
       margin: 0 auto;
       background: var(--card);
-      border: 2.5px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px 26px;
+      box-shadow: var(--shadow);
     }
     header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      gap: 12px;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
     }
+    body.bw header { border-bottom: 2px solid #000000; }
     .brand h1 {
-      margin: 0;
-      font-size: 1.35rem;
-      letter-spacing: 0.3px;
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
     .brand small {
       color: var(--muted);
       font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+    body.bw .online-dot { background: #000000; }
+
     .stats {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
     }
     .pill {
-      border: 1.5px solid var(--border);
-      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid transparent;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--bg);
+      background: #f1f5f9;
+      color: var(--text);
     }
+    .pill.score-pill { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .pill.streak-pill { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
+    .pill.correct-pill { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    body.bw .pill { background: #ffffff !important; color: #000000 !important; border: 1.5px solid #000000 !important; }
+
     .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px dashed #9ca3af;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
     }
     select, button, input[type="text"] {
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
     }
     select {
-      padding: 7px 10px;
+      padding: 8px 11px;
       border: 1.5px solid var(--border);
-      border-radius: 6px;
+      border-radius: 10px;
       background: var(--card);
       color: var(--text);
       font-weight: 600;
     }
     .btn {
-      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
       border: 1.5px solid var(--border);
-      border-radius: 6px;
+      border-radius: 10px;
       background: var(--accent);
+      border-color: var(--accent);
       color: var(--accent-text);
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .btn.sec {
       background: var(--card);
+      border-color: var(--border);
       color: var(--text);
     }
-    .btn:hover { opacity: 0.9; }
+    .btn.hint-btn {
+      background: var(--hint-bg);
+      border-color: var(--hint-border);
+      color: #713f12;
+    }
+    .btn.next-btn {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-green));
+      border-color: transparent;
+      color: #ffffff;
+    }
+    body.bw .btn.hint-btn,
+    body.bw .btn.next-btn,
+    body.bw .btn.sec {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border-color: #000000 !important;
+    }
+    body.bw .btn.primary-check {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border-color: #000000 !important;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
     .q-box {
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      padding: 18px;
-      background: var(--bg);
+      border: 1px solid #dbeafe;
+      border-left: 5px solid var(--accent-2);
+      border-radius: 16px;
+      padding: 18px 18px 20px;
+      background: #f8faff;
       margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.05);
+    }
+    body.bw .q-box {
+      background: #ffffff !important;
+      border: 2px solid #000000 !important;
+      box-shadow: none !important;
     }
     .tag-row {
       display: flex;
@@ -139,71 +230,95 @@
       font-weight: 700;
       margin-bottom: 8px;
     }
+    .rule-badge {
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    body.bw .rule-badge {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border: 1px solid #000000;
+    }
     .sentence {
-      font-size: 1.4rem;
+      font-size: 1.42rem;
       font-weight: 800;
       margin: 6px 0 4px;
+      color: var(--text);
     }
     .prompt-label {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--muted);
+      font-weight: 500;
     }
     .answer-area input[type="text"] {
       width: 100%;
-      padding: 12px;
-      border: 2px solid var(--border);
-      border-radius: 6px;
-      font-size: 1.05rem;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 1.02rem;
       font-weight: 600;
       background: var(--card);
       color: var(--text);
     }
+    .answer-area input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+    body.bw .answer-area input[type="text"] { border: 2px solid #000000; box-shadow: none; }
+
     .mcq-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 8px;
+      gap: 9px;
       margin-top: 8px;
     }
     .mcq-btn {
       text-align: left;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border: 1.5px solid var(--border);
-      border-radius: 6px;
+      border-radius: 12px;
       background: var(--card);
       color: var(--text);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 600;
       cursor: pointer;
     }
-    .mcq-btn:hover { background: var(--bg); }
+    .mcq-btn:hover { background: #f1f5f9; border-color: var(--accent-2); }
     .mcq-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); }
     .mcq-btn.wrong { background: var(--err-bg); border-color: var(--err-border); }
     .action-row {
       display: flex;
-      gap: 8px;
+      gap: 9px;
       flex-wrap: wrap;
       margin-top: 12px;
     }
     .feedback {
       margin-top: 14px;
       padding: 12px 14px;
-      border: 2px solid var(--border);
-      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
       display: none;
       font-weight: 600;
     }
-    .feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); }
-    .feedback.err { background: var(--err-bg); border-color: var(--err-border); }
-    .feedback.hint { background: var(--hint-bg); border-color: var(--hint-border); }
+    .feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); color: #065f46; }
+    .feedback.err { background: var(--err-bg); border-color: var(--err-border); color: #991b1b; }
+    .feedback.hint { background: var(--hint-bg); border-color: var(--hint-border); color: #713f12; }
+    body.bw .feedback { color: #000000 !important; }
+
     .timer-bar {
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.96rem;
       color: #b91c1c;
     }
     .mistakes-panel {
-      margin-top: 18px;
-      border-top: 2px solid var(--border);
-      padding-top: 12px;
+      margin-top: 20px;
+      border-top: 1.5px solid var(--border);
+      padding-top: 14px;
     }
     .mistakes-panel h3 {
       margin: 0 0 8px;
@@ -211,14 +326,15 @@
     }
     .mistake-item {
       font-size: 0.9rem;
-      padding: 8px;
-      border: 1px solid #9ca3af;
-      border-radius: 6px;
-      margin-bottom: 6px;
-      background: var(--card);
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #f8fafc;
     }
+    body.bw .mistake-item { background: #ffffff; border-color: #000000; }
 
-    /* Welcome Splash / Intro Overlay */
+    /* Original Welcome Splash / Intro Overlay */
     .splash {
       position: fixed;
       inset: 0;
@@ -320,16 +436,18 @@
       60%, 100% { left: 160%; }
     }
     .replay-intro-btn {
-      padding: 7px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
       border: 1.5px solid var(--border);
-      border-radius: 6px;
+      border-radius: 10px;
       background: var(--card);
       color: var(--text);
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* App entrance & micro-animations */
     .app.anim-ready {
       animation: appReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -372,7 +490,6 @@
   </style>
 </head>
 <body>
-  <!-- Welcome Splash Screen -->
   <div class="splash" id="splashScreen" role="dialog" aria-modal="true" aria-label="Welcome to JD Coaching">
     <div class="splash-card">
       <div class="splash-badge">JD Coaching &bull; Interactive Lab</div>
@@ -386,19 +503,19 @@
     <header>
       <div class="brand">
         <h1>JD Coaching — Active &rarr; Passive Game</h1>
-        <small>Classroom Edition &bull; <span id="bankCount">0</span>+ Curated Questions (Offline Ready)</small>
+        <small>Classroom Edition &bull; <span id="bankCount">0</span>+ Curated Questions <span class="online-dot"></span> Offline Ready</small>
       </div>
       <div class="stats">
-        <span class="pill">Score: <span id="score">0</span></span>
-        <span class="pill">Streak: <span id="streak">0</span></span>
-        <span class="pill">Correct: <span id="correctCount">0</span>/<span id="attemptCount">0</span></span>
-        <span class="pill" id="timerWrap" style="display:none;">Time: <span class="timer-bar" id="timer">60</span>s</span>
+        <span class="pill score-pill">🏆 Score: <span id="score">0</span></span>
+        <span class="pill streak-pill">🔥 Streak: <span id="streak">0</span></span>
+        <span class="pill correct-pill">✅ Correct: <span id="correctCount">0</span>/<span id="attemptCount">0</span></span>
+        <span class="pill" id="timerWrap" style="display:none;">⏱️ Time: <span class="timer-bar" id="timer">60</span>s</span>
       </div>
     </header>
 
     <div class="controls">
       <label>
-        <strong>Mode:</strong>
+        <strong>🎛️ Mode:</strong>
         <select id="modeSelect" onchange="resetMode()">
           <option value="ALL">All Mixed (1000+)</option>
           <option value="TENSE">8 Tenses Drill</option>
@@ -411,23 +528,23 @@
       </label>
 
       <label>
-        <strong>Style:</strong>
+        <strong>🎨 Style:</strong>
         <select id="styleSelect" onchange="renderCurrent()">
           <option value="TYPE">Type Answer</option>
           <option value="MCQ">MCQ (4 Options)</option>
         </select>
       </label>
 
-      <button class="btn sec" onclick="toggleSpeed()" id="speedBtn">60s Speed Mode</button>
-      <button class="btn sec" onclick="document.body.classList.toggle('bw')">B&amp;W Mode</button>
-      <button class="btn sec" onclick="resetScore()">Reset Score</button>
-      <button class="replay-intro-btn" onclick="replayIntro()">Welcome Screen</button>
+      <button class="btn sec" onclick="toggleSpeed()" id="speedBtn">⏱️ 60s Speed Mode</button>
+      <button class="btn sec" onclick="document.body.classList.toggle('bw')">◑ B&amp;W Mode</button>
+      <button class="btn sec" onclick="resetScore()">↺ Reset Score</button>
+      <button class="replay-intro-btn" onclick="replayIntro()">🏠 Welcome Screen</button>
     </div>
 
     <div class="q-box">
       <div class="tag-row">
         <span id="qCounter">Question #1</span>
-        <span id="qTag">Rule: Present Indefinite</span>
+        <span class="rule-badge" id="qTag">Rule: Present Indefinite</span>
       </div>
       <div class="prompt-label">Convert into Passive Voice:</div>
       <div class="sentence" id="qText">Loading...</div>
@@ -436,18 +553,18 @@
     <div class="answer-area" id="typeArea">
       <input type="text" id="userInput" placeholder="Type passive sentence here and press Enter..." onkeydown="if(event.key==='Enter') checkTyped()" />
       <div class="action-row">
-        <button class="btn" onclick="checkTyped()">Check Answer</button>
-        <button class="btn sec" onclick="showHint()">Hint (Formula)</button>
-        <button class="btn sec" onclick="revealAnswer()">Show Answer</button>
-        <button class="btn sec" onclick="nextQuestion()">Next Question &rarr;</button>
+        <button class="btn primary-check" onclick="checkTyped()">✓ Check Answer</button>
+        <button class="btn hint-btn" onclick="showHint()">💡 Hint (Formula)</button>
+        <button class="btn sec" onclick="revealAnswer()">👁 Show Answer</button>
+        <button class="btn next-btn" onclick="nextQuestion()">Next Question &rarr;</button>
       </div>
     </div>
 
     <div id="mcqArea" style="display:none;">
       <div class="mcq-grid" id="mcqGrid"></div>
       <div class="action-row">
-        <button class="btn sec" onclick="showHint()">Hint (Formula)</button>
-        <button class="btn sec" onclick="nextQuestion()">Next Question &rarr;</button>
+        <button class="btn hint-btn" onclick="showHint()">💡 Hint (Formula)</button>
+        <button class="btn next-btn" onclick="nextQuestion()">Next Question &rarr;</button>
       </div>
     </div>
 
@@ -465,7 +582,6 @@
 <script>
 const norm = s => s.toLowerCase().replace(/[.?!,'’"]/g, "").replace(/\s+/g, " ").trim();
 
-// Subjects
 const SUBS = [
   { a: "He", p: "him", n: "s" },
   { a: "She", p: "her", n: "s" },
@@ -478,7 +594,6 @@ const SUBS = [
   { a: "The teacher", p: "the teacher", n: "s" }
 ];
 
-// Curated Verb + Realistic Object Pairs (no awkward sentences!)
 const PAIRS = [
   { v: { base:"write", s:"writes", past:"wrote", v3:"written", ing:"writing" }, objs: [
     { o:"a letter", cap:"A letter", n:"s" },
@@ -530,7 +645,6 @@ function doDoes(n) { return n === "s" ? "Does" : "Do"; }
 
 const BANK = [];
 
-// 1) 8 Passive-Eligible Tenses
 for (const s of SUBS) {
   for (const p of PAIRS) {
     const v = p.v;
@@ -553,7 +667,6 @@ for (const s of SUBS) {
   }
 }
 
-// 2) Modal Verbs
 const MODALS = ["can", "could", "should", "must", "may", "would"];
 for (const s of SUBS.slice(0, 6)) {
   for (const m of MODALS) {
@@ -570,7 +683,6 @@ for (const s of SUBS.slice(0, 6)) {
   }
 }
 
-// 3) Interrogative Sentences
 for (const s of SUBS.slice(0, 6)) {
   for (const p of PAIRS.slice(0, 5)) {
     const o = p.objs[0];
@@ -604,7 +716,6 @@ for (const p of PAIRS) {
   });
 }
 
-// 4) Imperative Sentences (Order, Request, Advice)
 const IMPERATIVES = [
   { tag:"Imperative (Order)", q:"Open the door.", a:"Let the door be opened.", hint:"Let + Obj + be + V3" },
   { tag:"Imperative (Order)", q:"Shut the windows.", a:"Let the windows be shut.", hint:"Let + Obj + be + V3" },
@@ -625,7 +736,6 @@ const IMPERATIVES = [
 ];
 BANK.push(...IMPERATIVES.map(x => ({ cat:"IMPERATIVE", ...x })));
 
-// 5) Preposition Verbs (no 'by')
 const PREPS = [
   { q:"I know him.", a:"He is known to me.", hint:"know -> known to" },
   { q:"Everybody knows Mahatma Gandhi.", a:"Mahatma Gandhi is known to everybody.", hint:"know -> known to" },
@@ -641,7 +751,6 @@ const PREPS = [
 ];
 BANK.push(...PREPS.map(x => ({ cat:"PREPOSITION", tag:"Preposition Verb", ...x })));
 
-// 6) No 'by', Double Object & Infinitive
 const SPECIAL = [
   { tag:"No 'by' (General Agent)", q:"Someone stole my bicycle.", a:"My bicycle was stolen.", hint:"Drop 'by someone'" },
   { tag:"No 'by' (General Agent)", q:"Someone has opened the door.", a:"The door has been opened.", hint:"Drop 'by someone'" },
@@ -659,7 +768,6 @@ BANK.push(...SPECIAL.map(x => ({ cat:"BYDROP", ...x })));
 
 document.getElementById("bankCount").textContent = BANK.length;
 
-// State
 let state = JSON.parse(localStorage.getItem("jd_ap_state") || "{}");
 let score = state.score || 0;
 let streak = state.streak || 0;
@@ -826,13 +934,13 @@ function toggleSpeed() {
     clearInterval(speedTimer);
     speedTimer = null;
     wrap.style.display = "none";
-    btn.textContent = "60s Speed Mode";
+    btn.textContent = "⏱️ 60s Speed Mode";
     return;
   }
   timeLeft = 60;
   document.getElementById("timer").textContent = timeLeft;
-  wrap.style.display = "inline-block";
-  btn.textContent = "Stop Timer";
+  wrap.style.display = "inline-flex";
+  btn.textContent = "⏹ Stop Timer";
   nextQuestion();
   speedTimer = setInterval(() => {
     timeLeft--;
@@ -840,12 +948,11 @@ function toggleSpeed() {
     if (timeLeft <= 0) {
       clearInterval(speedTimer);
       speedTimer = null;
-      btn.textContent = "60s Speed Mode";
+      btn.textContent = "⏱️ 60s Speed Mode";
       showFeedback(`Time's up! Final Score: ${score} | Correct: ${correctCount}/${attemptCount}`, "hint");
     }
   }, 1000);
 }
-
 
 function openGame() {
   const splash = document.getElementById("splashScreen");
@@ -854,6 +961,7 @@ function openGame() {
   app.classList.add("anim-ready");
   setTimeout(() => { splash.style.display = "none"; }, 480);
 }
+
 function replayIntro() {
   const splash = document.getElementById("splashScreen");
   splash.style.display = "flex";
