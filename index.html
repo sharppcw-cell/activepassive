@@ -493,6 +493,33 @@
       .ebook-viewer-ov { display: none !important; }
     }
 
+
+    /* ================= GAMES HUB (OWL VS MONSTER & MATCH) ================= */
+    #gamesScreen { display: none; padding: 14px 12px 44px; }
+    .game-pick-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (min-width: 600px) { .game-pick-grid { grid-template-columns: 1fr 1fr; } }
+    .game-pick-card {
+      text-align: left; border: 2.5px solid #cbd5e1; border-radius: 20px; padding: 14px;
+      background: #f8fafc; cursor: pointer; box-shadow: 0 5px 0 #cbd5e1;
+    }
+    .game-pick-card.active { border-color: #2563eb; background: #eff6ff; box-shadow: 0 5px 0 #2563eb; }
+    .hp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .hp-box { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px; }
+    .hp-track { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .hp-fill { height: 100%; width: 100%; transition: width 0.25s ease; }
+    .hp-fill.owl { background: #16a34a; }
+    .hp-fill.monster { background: #dc2626; }
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-btn {
+      padding: 11px 12px; border: 2px solid #cbd5e1; border-radius: 14px;
+      background: #ffffff; color: #0f172a; font-weight: 800; font-size: 0.88rem;
+      cursor: pointer; text-align: left; box-shadow: 0 3px 0 #e2e8f0;
+    }
+    .match-btn.sel { border-color: #2563eb; background: #dbeafe; }
+    .match-btn.done { border-color: #16a34a; background: #dcfce7; color: #14532d; opacity: 0.85; }
+    .match-btn.bad { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
     /* ================= MODALS ================= */
     .modal-ov {
       position: fixed; inset: 0; z-index: 10050; display: none;
@@ -673,7 +700,7 @@
       <div class="hub-bottom">
         <button class="nav-pill p1" onclick="openMyProgressModal()">⭐ My Progress</button>
         <button class="nav-pill p2" onclick="openEbooksModal()">📚 E-Books</button>
-        <button class="nav-pill p3" onclick="openCategory('ALL', 'TYPE')">📖 Practice</button>
+        <button class="nav-pill p3" onclick="openGamesHub()">🎮 Games</button>
         <button class="nav-pill p4" onclick="openCategory('PYQ', 'TYPE')">📊 Board PYQ</button>
       </div>
     </div>
@@ -780,6 +807,76 @@
           <button class="btn sec" style="padding:4px 10px;font-size:0.8rem;" onclick="clearMistakes()">Clear</button>
         </div>
         <div id="mistakesList"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= GAMES HUB SCREEN ================= -->
+  <div id="gamesScreen">
+    <div class="app">
+      <div class="game-header">
+        <div>
+          <h1>🎮 JD Coaching — Grammar Games</h1>
+          <small>Owl vs. Monster &bull; Helping Verb Match</small>
+        </div>
+        <div class="stats">
+          <span class="pill score-pill">🏆 <span id="gScore">0</span></span>
+          <button class="btn home-btn" onclick="goHomeHub()">&larr; Home Menu</button>
+        </div>
+      </div>
+
+      <div class="game-pick-grid">
+        <button type="button" class="game-pick-card active" id="pickBossBtn" onclick="switchGameTab('BOSS')">
+          <div style="font-weight:900;font-size:1rem;color:#1e3a5f;">🦉⚔️👾 Owl vs. Monster</div>
+          <div style="font-size:0.8rem;color:#475569;font-weight:700;">Boss Battle • 100 HP each</div>
+        </button>
+        <button type="button" class="game-pick-card" id="pickMatchBtn" onclick="switchGameTab('MATCH')">
+          <div style="font-weight:900;font-size:1rem;color:#1e3a5f;">🧩 Helping Verb Match</div>
+          <div style="font-size:0.8rem;color:#475569;font-weight:700;">Jodi Milao • Tense + Formula</div>
+        </button>
+      </div>
+
+      <div id="bossGamePanel">
+        <div class="hp-row">
+          <div class="hp-box">
+            <div style="font-weight:800;font-size:0.86rem;">🦉 JD Owl: <span id="owlHpTxt">100</span> HP</div>
+            <div class="hp-track"><div class="hp-fill owl" id="owlHpBar"></div></div>
+          </div>
+          <div class="hp-box">
+            <div style="font-weight:800;font-size:0.86rem;">👾 Monster: <span id="monsterHpTxt">100</span> HP</div>
+            <div class="hp-track"><div class="hp-fill monster" id="monsterHpBar"></div></div>
+          </div>
+        </div>
+        <div class="q-box">
+          <div class="tag-row"><span id="bossRule">Rule</span><span class="rule-badge">Boss Attack</span></div>
+          <div class="sentence" id="bossQ">Loading...</div>
+          <div class="sentence-hi" id="bossHi"></div>
+        </div>
+        <div class="mcq-grid" id="bossOptions"></div>
+        <div class="feedback" id="bossFeedback"></div>
+        <div class="action-row">
+          <button class="btn next-btn" onclick="nextBossRound()">Next Attack &rarr;</button>
+          <button class="btn sec" onclick="resetBossBattle()">↺ Restart Battle</button>
+        </div>
+      </div>
+
+      <div id="matchGamePanel" style="display:none;">
+        <div class="q-box">
+          <div class="tag-row">
+            <span>Jodi Milao (Tap Tense then Formula)</span>
+            <span class="rule-badge">Matched: <span id="matchDoneCnt">0</span>/4</span>
+          </div>
+          <div class="prompt-label">Har Tense ko uske sahi Formula se match karein.</div>
+        </div>
+        <div class="match-grid">
+          <div class="match-col" id="matchLeftCol"></div>
+          <div class="match-col" id="matchRightCol"></div>
+        </div>
+        <div class="feedback" id="matchFeedback"></div>
+        <div class="action-row">
+          <button class="btn next-btn" onclick="initMatchRound()">New Round &rarr;</button>
+        </div>
       </div>
     </div>
   </div>
@@ -981,12 +1078,14 @@ function showHub(name, code) {
   setTimeout(() => { splash.style.display = "none"; }, 380);
   document.getElementById("homeHub").style.display = "block";
   document.getElementById("gameScreen").style.display = "none";
+  document.getElementById("gamesScreen").style.display = "none";
   updateUIStats();
 }
 
 function goHomeHub() {
   if (speedTimer) { clearInterval(speedTimer); speedTimer = null; document.getElementById("timerWrap").style.display = "none"; document.getElementById("speedBtn").textContent = "⏱️ 60s"; }
   document.getElementById("gameScreen").style.display = "none";
+  document.getElementById("gamesScreen").style.display = "none";
   document.getElementById("homeHub").style.display = "block";
   updateUIStats();
 }
@@ -1575,7 +1674,190 @@ function recordResult(isOk, userText, isMcq = false) {
       "err"
     );
   }
-  saveState(); syncProgressToFirebase();
+  
+/* ================= GRAMMAR GAMES ENGINE ================= */
+const MATCH_PAIRS = [
+  { tense: "Present Indefinite", formula: "V1 (s/es) / do-does" },
+  { tense: "Present Continuous", formula: "is/am/are + V4 (ing)" },
+  { tense: "Present Perfect", formula: "has/have + V3" },
+  { tense: "Past Indefinite", formula: "V2 / did + V1" },
+  { tense: "Past Continuous", formula: "was/were + V4 (ing)" },
+  { tense: "Past Perfect", formula: "had + V3" },
+  { tense: "Future Indefinite", formula: "will/shall + V1" },
+  { tense: "Future Perfect", formula: "will/shall have + V3" }
+];
+let owlHp = 100, monsterHp = 100, bossCurrent = null, bossLocked = false;
+let matchLeftSel = null, matchRightSel = null, matchPairsRound = [], matchDoneSet = new Set();
+
+function openGamesHub() {
+  document.getElementById("homeHub").style.display = "none";
+  document.getElementById("gameScreen").style.display = "none";
+  document.getElementById("gamesScreen").style.display = "block";
+  document.getElementById("gScore").textContent = score;
+  switchGameTab("BOSS");
+}
+
+function switchGameTab(tab) {
+  const isBoss = tab === "BOSS";
+  document.getElementById("pickBossBtn").classList.toggle("active", isBoss);
+  document.getElementById("pickMatchBtn").classList.toggle("active", !isBoss);
+  document.getElementById("bossGamePanel").style.display = isBoss ? "block" : "none";
+  document.getElementById("matchGamePanel").style.display = isBoss ? "none" : "block";
+  if (isBoss) { if (!bossCurrent) resetBossBattle(); }
+  else { initMatchRound(); }
+}
+
+function syncBossHpUi() {
+  document.getElementById("owlHpTxt").textContent = owlHp;
+  document.getElementById("monsterHpTxt").textContent = monsterHp;
+  document.getElementById("owlHpBar").style.width = Math.max(0, owlHp) + "%";
+  document.getElementById("monsterHpBar").style.width = Math.max(0, monsterHp) + "%";
+  document.getElementById("gScore").textContent = score;
+}
+
+function resetBossBattle() {
+  owlHp = 100; monsterHp = 100;
+  syncBossHpUi();
+  nextBossRound();
+}
+
+function nextBossRound() {
+  if (owlHp <= 0 || monsterHp <= 0) {
+    owlHp = 100; monsterHp = 100;
+    syncBossHpUi();
+  }
+  bossLocked = false;
+  bossCurrent = BANK[Math.floor(Math.random() * BANK.length)];
+  document.getElementById("bossRule").textContent = `${bossCurrent.tag} (${STYPE_LABELS[bossCurrent.stype] || "AFF"})`;
+  document.getElementById("bossQ").textContent = bossCurrent.q;
+  document.getElementById("bossHi").textContent = bossCurrent.hi || "";
+  const fb = document.getElementById("bossFeedback");
+  fb.style.display = "none"; fb.className = "feedback";
+
+  const opts = [bossCurrent.a];
+  const pool = BANK.filter(x => x.cat === bossCurrent.cat && x.a !== bossCurrent.a);
+  while (opts.length < 4 && pool.length > 0) {
+    const p = pool[Math.floor(Math.random() * pool.length)].a;
+    if (!opts.includes(p)) opts.push(p);
+  }
+  opts.sort(() => Math.random() - 0.5);
+  const grid = document.getElementById("bossOptions");
+  grid.innerHTML = "";
+  opts.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "mcq-btn"; btn.textContent = opt;
+    btn.onclick = () => checkBossAnswer(btn, opt);
+    grid.appendChild(btn);
+  });
+}
+
+function checkBossAnswer(btn, opt) {
+  if (bossLocked || !bossCurrent) return;
+  bossLocked = true;
+  const ok = opt === bossCurrent.a;
+  const fb = document.getElementById("bossFeedback");
+  document.querySelectorAll("#bossOptions .mcq-btn").forEach(b => {
+    if (b.textContent === bossCurrent.a) b.classList.add("correct");
+    else if (b === btn && !ok) b.classList.add("wrong");
+    b.disabled = true;
+  });
+  if (ok) {
+    monsterHp = Math.max(0, monsterHp - 20);
+    score += 15;
+    if (monsterHp === 0) {
+      score += 25;
+      fb.className = "feedback ok";
+      fb.innerHTML = "🎉 Victory! Owl ne Monster ko hara diya! (+25 Bonus)";
+    } else {
+      fb.className = "feedback ok";
+      fb.innerHTML = `⚔️ Hit! Monster -20 HP (${escapeHtml(bossCurrent.a)})`;
+    }
+  } else {
+    owlHp = Math.max(0, owlHp - 20);
+    streak = 0;
+    fb.className = "feedback err";
+    fb.innerHTML = `💥 Monster Attack! Owl -20 HP. Sahi jawab: <strong>${escapeHtml(bossCurrent.a)}</strong>`;
+  }
+  fb.style.display = "block";
+  syncBossHpUi();
+  saveState();
+  syncProgressToFirebase();
+}
+
+function initMatchRound() {
+  matchLeftSel = null; matchRightSel = null; matchDoneSet = new Set();
+  const copy = [...MATCH_PAIRS].sort(() => Math.random() - 0.5);
+  matchPairsRound = copy.slice(0, 4);
+  document.getElementById("matchDoneCnt").textContent = "0";
+  const fb = document.getElementById("matchFeedback");
+  fb.style.display = "none"; fb.className = "feedback";
+
+  const leftCol = document.getElementById("matchLeftCol");
+  const rightCol = document.getElementById("matchRightCol");
+  leftCol.innerHTML = ""; rightCol.innerHTML = "";
+
+  const rightShuffled = [...matchPairsRound].sort(() => Math.random() - 0.5);
+  matchPairsRound.forEach((item, idx) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "match-btn"; b.dataset.key = String(idx);
+    b.textContent = item.tense;
+    b.onclick = () => pickMatchSide("L", b, idx);
+    leftCol.appendChild(b);
+  });
+  rightShuffled.forEach(item => {
+    const realIdx = matchPairsRound.indexOf(item);
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "match-btn"; b.dataset.key = String(realIdx);
+    b.textContent = item.formula;
+    b.onclick = () => pickMatchSide("R", b, realIdx);
+    rightCol.appendChild(b);
+  });
+}
+
+function pickMatchSide(side, btn, idx) {
+  if (matchDoneSet.has(idx)) return;
+  if (side === "L") {
+    document.querySelectorAll("#matchLeftCol .match-btn").forEach(b => b.classList.remove("sel"));
+    btn.classList.add("sel");
+    matchLeftSel = { btn, idx };
+  } else {
+    document.querySelectorAll("#matchRightCol .match-btn").forEach(b => b.classList.remove("sel"));
+    btn.classList.add("sel");
+    matchRightSel = { btn, idx };
+  }
+  if (matchLeftSel && matchRightSel) {
+    const fb = document.getElementById("matchFeedback");
+    if (matchLeftSel.idx === matchRightSel.idx) {
+      matchDoneSet.add(matchLeftSel.idx);
+      matchLeftSel.btn.classList.remove("sel"); matchLeftSel.btn.classList.add("done");
+      matchRightSel.btn.classList.remove("sel"); matchRightSel.btn.classList.add("done");
+      document.getElementById("matchDoneCnt").textContent = String(matchDoneSet.size);
+      score += 10;
+      if (matchDoneSet.size === 4) {
+        score += 20;
+        fb.className = "feedback ok";
+        fb.innerHTML = "🏆 Round Complete! +20 Bonus Points!";
+        fb.style.display = "block";
+      }
+      document.getElementById("gScore").textContent = score;
+      saveState();
+      syncProgressToFirebase();
+    } else {
+      const lBtn = matchLeftSel.btn, rBtn = matchRightSel.btn;
+      lBtn.classList.add("bad"); rBtn.classList.add("bad");
+      fb.className = "feedback err";
+      fb.innerHTML = "❌ Jodi galat hai. Sahi Tense + Formula milayein.";
+      fb.style.display = "block";
+      setTimeout(() => {
+        lBtn.classList.remove("bad", "sel");
+        rBtn.classList.remove("bad", "sel");
+      }, 450);
+    }
+    matchLeftSel = null; matchRightSel = null;
+  }
+}
+
+saveState(); syncProgressToFirebase();
 }
 
 function checkTyped() {
@@ -1599,8 +1881,374 @@ function checkMCQ(btn, opt) {
 
 function showHint() { if (current) showFeedbackHtml(`💡 Hint (${escapeHtml(current.tag)} - ${escapeHtml(STYPE_LABELS[current.stype] || "")}): ${escapeHtml(current.hint)}`, "hint"); }
 function revealAnswer() { if (current) { answeredCurrent = true; showFeedbackHtml(`👁 Answer: <strong>${escapeHtml(current.a)}</strong><br/>Formula: ${escapeHtml(current.hint)}`, "hint"); } }
-function resetScore() { score=0; streak=0; correctCount=0; attemptCount=0; saveState(); syncProgressToFirebase(); document.getElementById("progressModal").classList.remove("open"); }
-function clearMistakes() { mistakes=[]; saveState(); syncProgressToFirebase(); }
+function resetScore() { score=0; streak=0; correctCount=0; attemptCount=0; 
+/* ================= GRAMMAR GAMES ENGINE ================= */
+const MATCH_PAIRS = [
+  { tense: "Present Indefinite", formula: "V1 (s/es) / do-does" },
+  { tense: "Present Continuous", formula: "is/am/are + V4 (ing)" },
+  { tense: "Present Perfect", formula: "has/have + V3" },
+  { tense: "Past Indefinite", formula: "V2 / did + V1" },
+  { tense: "Past Continuous", formula: "was/were + V4 (ing)" },
+  { tense: "Past Perfect", formula: "had + V3" },
+  { tense: "Future Indefinite", formula: "will/shall + V1" },
+  { tense: "Future Perfect", formula: "will/shall have + V3" }
+];
+let owlHp = 100, monsterHp = 100, bossCurrent = null, bossLocked = false;
+let matchLeftSel = null, matchRightSel = null, matchPairsRound = [], matchDoneSet = new Set();
+
+function openGamesHub() {
+  document.getElementById("homeHub").style.display = "none";
+  document.getElementById("gameScreen").style.display = "none";
+  document.getElementById("gamesScreen").style.display = "block";
+  document.getElementById("gScore").textContent = score;
+  switchGameTab("BOSS");
+}
+
+function switchGameTab(tab) {
+  const isBoss = tab === "BOSS";
+  document.getElementById("pickBossBtn").classList.toggle("active", isBoss);
+  document.getElementById("pickMatchBtn").classList.toggle("active", !isBoss);
+  document.getElementById("bossGamePanel").style.display = isBoss ? "block" : "none";
+  document.getElementById("matchGamePanel").style.display = isBoss ? "none" : "block";
+  if (isBoss) { if (!bossCurrent) resetBossBattle(); }
+  else { initMatchRound(); }
+}
+
+function syncBossHpUi() {
+  document.getElementById("owlHpTxt").textContent = owlHp;
+  document.getElementById("monsterHpTxt").textContent = monsterHp;
+  document.getElementById("owlHpBar").style.width = Math.max(0, owlHp) + "%";
+  document.getElementById("monsterHpBar").style.width = Math.max(0, monsterHp) + "%";
+  document.getElementById("gScore").textContent = score;
+}
+
+function resetBossBattle() {
+  owlHp = 100; monsterHp = 100;
+  syncBossHpUi();
+  nextBossRound();
+}
+
+function nextBossRound() {
+  if (owlHp <= 0 || monsterHp <= 0) {
+    owlHp = 100; monsterHp = 100;
+    syncBossHpUi();
+  }
+  bossLocked = false;
+  bossCurrent = BANK[Math.floor(Math.random() * BANK.length)];
+  document.getElementById("bossRule").textContent = `${bossCurrent.tag} (${STYPE_LABELS[bossCurrent.stype] || "AFF"})`;
+  document.getElementById("bossQ").textContent = bossCurrent.q;
+  document.getElementById("bossHi").textContent = bossCurrent.hi || "";
+  const fb = document.getElementById("bossFeedback");
+  fb.style.display = "none"; fb.className = "feedback";
+
+  const opts = [bossCurrent.a];
+  const pool = BANK.filter(x => x.cat === bossCurrent.cat && x.a !== bossCurrent.a);
+  while (opts.length < 4 && pool.length > 0) {
+    const p = pool[Math.floor(Math.random() * pool.length)].a;
+    if (!opts.includes(p)) opts.push(p);
+  }
+  opts.sort(() => Math.random() - 0.5);
+  const grid = document.getElementById("bossOptions");
+  grid.innerHTML = "";
+  opts.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "mcq-btn"; btn.textContent = opt;
+    btn.onclick = () => checkBossAnswer(btn, opt);
+    grid.appendChild(btn);
+  });
+}
+
+function checkBossAnswer(btn, opt) {
+  if (bossLocked || !bossCurrent) return;
+  bossLocked = true;
+  const ok = opt === bossCurrent.a;
+  const fb = document.getElementById("bossFeedback");
+  document.querySelectorAll("#bossOptions .mcq-btn").forEach(b => {
+    if (b.textContent === bossCurrent.a) b.classList.add("correct");
+    else if (b === btn && !ok) b.classList.add("wrong");
+    b.disabled = true;
+  });
+  if (ok) {
+    monsterHp = Math.max(0, monsterHp - 20);
+    score += 15;
+    if (monsterHp === 0) {
+      score += 25;
+      fb.className = "feedback ok";
+      fb.innerHTML = "🎉 Victory! Owl ne Monster ko hara diya! (+25 Bonus)";
+    } else {
+      fb.className = "feedback ok";
+      fb.innerHTML = `⚔️ Hit! Monster -20 HP (${escapeHtml(bossCurrent.a)})`;
+    }
+  } else {
+    owlHp = Math.max(0, owlHp - 20);
+    streak = 0;
+    fb.className = "feedback err";
+    fb.innerHTML = `💥 Monster Attack! Owl -20 HP. Sahi jawab: <strong>${escapeHtml(bossCurrent.a)}</strong>`;
+  }
+  fb.style.display = "block";
+  syncBossHpUi();
+  saveState();
+  syncProgressToFirebase();
+}
+
+function initMatchRound() {
+  matchLeftSel = null; matchRightSel = null; matchDoneSet = new Set();
+  const copy = [...MATCH_PAIRS].sort(() => Math.random() - 0.5);
+  matchPairsRound = copy.slice(0, 4);
+  document.getElementById("matchDoneCnt").textContent = "0";
+  const fb = document.getElementById("matchFeedback");
+  fb.style.display = "none"; fb.className = "feedback";
+
+  const leftCol = document.getElementById("matchLeftCol");
+  const rightCol = document.getElementById("matchRightCol");
+  leftCol.innerHTML = ""; rightCol.innerHTML = "";
+
+  const rightShuffled = [...matchPairsRound].sort(() => Math.random() - 0.5);
+  matchPairsRound.forEach((item, idx) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "match-btn"; b.dataset.key = String(idx);
+    b.textContent = item.tense;
+    b.onclick = () => pickMatchSide("L", b, idx);
+    leftCol.appendChild(b);
+  });
+  rightShuffled.forEach(item => {
+    const realIdx = matchPairsRound.indexOf(item);
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "match-btn"; b.dataset.key = String(realIdx);
+    b.textContent = item.formula;
+    b.onclick = () => pickMatchSide("R", b, realIdx);
+    rightCol.appendChild(b);
+  });
+}
+
+function pickMatchSide(side, btn, idx) {
+  if (matchDoneSet.has(idx)) return;
+  if (side === "L") {
+    document.querySelectorAll("#matchLeftCol .match-btn").forEach(b => b.classList.remove("sel"));
+    btn.classList.add("sel");
+    matchLeftSel = { btn, idx };
+  } else {
+    document.querySelectorAll("#matchRightCol .match-btn").forEach(b => b.classList.remove("sel"));
+    btn.classList.add("sel");
+    matchRightSel = { btn, idx };
+  }
+  if (matchLeftSel && matchRightSel) {
+    const fb = document.getElementById("matchFeedback");
+    if (matchLeftSel.idx === matchRightSel.idx) {
+      matchDoneSet.add(matchLeftSel.idx);
+      matchLeftSel.btn.classList.remove("sel"); matchLeftSel.btn.classList.add("done");
+      matchRightSel.btn.classList.remove("sel"); matchRightSel.btn.classList.add("done");
+      document.getElementById("matchDoneCnt").textContent = String(matchDoneSet.size);
+      score += 10;
+      if (matchDoneSet.size === 4) {
+        score += 20;
+        fb.className = "feedback ok";
+        fb.innerHTML = "🏆 Round Complete! +20 Bonus Points!";
+        fb.style.display = "block";
+      }
+      document.getElementById("gScore").textContent = score;
+      saveState();
+      syncProgressToFirebase();
+    } else {
+      const lBtn = matchLeftSel.btn, rBtn = matchRightSel.btn;
+      lBtn.classList.add("bad"); rBtn.classList.add("bad");
+      fb.className = "feedback err";
+      fb.innerHTML = "❌ Jodi galat hai. Sahi Tense + Formula milayein.";
+      fb.style.display = "block";
+      setTimeout(() => {
+        lBtn.classList.remove("bad", "sel");
+        rBtn.classList.remove("bad", "sel");
+      }, 450);
+    }
+    matchLeftSel = null; matchRightSel = null;
+  }
+}
+
+saveState(); syncProgressToFirebase(); document.getElementById("progressModal").classList.remove("open"); }
+function clearMistakes() { mistakes=[]; 
+/* ================= GRAMMAR GAMES ENGINE ================= */
+const MATCH_PAIRS = [
+  { tense: "Present Indefinite", formula: "V1 (s/es) / do-does" },
+  { tense: "Present Continuous", formula: "is/am/are + V4 (ing)" },
+  { tense: "Present Perfect", formula: "has/have + V3" },
+  { tense: "Past Indefinite", formula: "V2 / did + V1" },
+  { tense: "Past Continuous", formula: "was/were + V4 (ing)" },
+  { tense: "Past Perfect", formula: "had + V3" },
+  { tense: "Future Indefinite", formula: "will/shall + V1" },
+  { tense: "Future Perfect", formula: "will/shall have + V3" }
+];
+let owlHp = 100, monsterHp = 100, bossCurrent = null, bossLocked = false;
+let matchLeftSel = null, matchRightSel = null, matchPairsRound = [], matchDoneSet = new Set();
+
+function openGamesHub() {
+  document.getElementById("homeHub").style.display = "none";
+  document.getElementById("gameScreen").style.display = "none";
+  document.getElementById("gamesScreen").style.display = "block";
+  document.getElementById("gScore").textContent = score;
+  switchGameTab("BOSS");
+}
+
+function switchGameTab(tab) {
+  const isBoss = tab === "BOSS";
+  document.getElementById("pickBossBtn").classList.toggle("active", isBoss);
+  document.getElementById("pickMatchBtn").classList.toggle("active", !isBoss);
+  document.getElementById("bossGamePanel").style.display = isBoss ? "block" : "none";
+  document.getElementById("matchGamePanel").style.display = isBoss ? "none" : "block";
+  if (isBoss) { if (!bossCurrent) resetBossBattle(); }
+  else { initMatchRound(); }
+}
+
+function syncBossHpUi() {
+  document.getElementById("owlHpTxt").textContent = owlHp;
+  document.getElementById("monsterHpTxt").textContent = monsterHp;
+  document.getElementById("owlHpBar").style.width = Math.max(0, owlHp) + "%";
+  document.getElementById("monsterHpBar").style.width = Math.max(0, monsterHp) + "%";
+  document.getElementById("gScore").textContent = score;
+}
+
+function resetBossBattle() {
+  owlHp = 100; monsterHp = 100;
+  syncBossHpUi();
+  nextBossRound();
+}
+
+function nextBossRound() {
+  if (owlHp <= 0 || monsterHp <= 0) {
+    owlHp = 100; monsterHp = 100;
+    syncBossHpUi();
+  }
+  bossLocked = false;
+  bossCurrent = BANK[Math.floor(Math.random() * BANK.length)];
+  document.getElementById("bossRule").textContent = `${bossCurrent.tag} (${STYPE_LABELS[bossCurrent.stype] || "AFF"})`;
+  document.getElementById("bossQ").textContent = bossCurrent.q;
+  document.getElementById("bossHi").textContent = bossCurrent.hi || "";
+  const fb = document.getElementById("bossFeedback");
+  fb.style.display = "none"; fb.className = "feedback";
+
+  const opts = [bossCurrent.a];
+  const pool = BANK.filter(x => x.cat === bossCurrent.cat && x.a !== bossCurrent.a);
+  while (opts.length < 4 && pool.length > 0) {
+    const p = pool[Math.floor(Math.random() * pool.length)].a;
+    if (!opts.includes(p)) opts.push(p);
+  }
+  opts.sort(() => Math.random() - 0.5);
+  const grid = document.getElementById("bossOptions");
+  grid.innerHTML = "";
+  opts.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "mcq-btn"; btn.textContent = opt;
+    btn.onclick = () => checkBossAnswer(btn, opt);
+    grid.appendChild(btn);
+  });
+}
+
+function checkBossAnswer(btn, opt) {
+  if (bossLocked || !bossCurrent) return;
+  bossLocked = true;
+  const ok = opt === bossCurrent.a;
+  const fb = document.getElementById("bossFeedback");
+  document.querySelectorAll("#bossOptions .mcq-btn").forEach(b => {
+    if (b.textContent === bossCurrent.a) b.classList.add("correct");
+    else if (b === btn && !ok) b.classList.add("wrong");
+    b.disabled = true;
+  });
+  if (ok) {
+    monsterHp = Math.max(0, monsterHp - 20);
+    score += 15;
+    if (monsterHp === 0) {
+      score += 25;
+      fb.className = "feedback ok";
+      fb.innerHTML = "🎉 Victory! Owl ne Monster ko hara diya! (+25 Bonus)";
+    } else {
+      fb.className = "feedback ok";
+      fb.innerHTML = `⚔️ Hit! Monster -20 HP (${escapeHtml(bossCurrent.a)})`;
+    }
+  } else {
+    owlHp = Math.max(0, owlHp - 20);
+    streak = 0;
+    fb.className = "feedback err";
+    fb.innerHTML = `💥 Monster Attack! Owl -20 HP. Sahi jawab: <strong>${escapeHtml(bossCurrent.a)}</strong>`;
+  }
+  fb.style.display = "block";
+  syncBossHpUi();
+  saveState();
+  syncProgressToFirebase();
+}
+
+function initMatchRound() {
+  matchLeftSel = null; matchRightSel = null; matchDoneSet = new Set();
+  const copy = [...MATCH_PAIRS].sort(() => Math.random() - 0.5);
+  matchPairsRound = copy.slice(0, 4);
+  document.getElementById("matchDoneCnt").textContent = "0";
+  const fb = document.getElementById("matchFeedback");
+  fb.style.display = "none"; fb.className = "feedback";
+
+  const leftCol = document.getElementById("matchLeftCol");
+  const rightCol = document.getElementById("matchRightCol");
+  leftCol.innerHTML = ""; rightCol.innerHTML = "";
+
+  const rightShuffled = [...matchPairsRound].sort(() => Math.random() - 0.5);
+  matchPairsRound.forEach((item, idx) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "match-btn"; b.dataset.key = String(idx);
+    b.textContent = item.tense;
+    b.onclick = () => pickMatchSide("L", b, idx);
+    leftCol.appendChild(b);
+  });
+  rightShuffled.forEach(item => {
+    const realIdx = matchPairsRound.indexOf(item);
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "match-btn"; b.dataset.key = String(realIdx);
+    b.textContent = item.formula;
+    b.onclick = () => pickMatchSide("R", b, realIdx);
+    rightCol.appendChild(b);
+  });
+}
+
+function pickMatchSide(side, btn, idx) {
+  if (matchDoneSet.has(idx)) return;
+  if (side === "L") {
+    document.querySelectorAll("#matchLeftCol .match-btn").forEach(b => b.classList.remove("sel"));
+    btn.classList.add("sel");
+    matchLeftSel = { btn, idx };
+  } else {
+    document.querySelectorAll("#matchRightCol .match-btn").forEach(b => b.classList.remove("sel"));
+    btn.classList.add("sel");
+    matchRightSel = { btn, idx };
+  }
+  if (matchLeftSel && matchRightSel) {
+    const fb = document.getElementById("matchFeedback");
+    if (matchLeftSel.idx === matchRightSel.idx) {
+      matchDoneSet.add(matchLeftSel.idx);
+      matchLeftSel.btn.classList.remove("sel"); matchLeftSel.btn.classList.add("done");
+      matchRightSel.btn.classList.remove("sel"); matchRightSel.btn.classList.add("done");
+      document.getElementById("matchDoneCnt").textContent = String(matchDoneSet.size);
+      score += 10;
+      if (matchDoneSet.size === 4) {
+        score += 20;
+        fb.className = "feedback ok";
+        fb.innerHTML = "🏆 Round Complete! +20 Bonus Points!";
+        fb.style.display = "block";
+      }
+      document.getElementById("gScore").textContent = score;
+      saveState();
+      syncProgressToFirebase();
+    } else {
+      const lBtn = matchLeftSel.btn, rBtn = matchRightSel.btn;
+      lBtn.classList.add("bad"); rBtn.classList.add("bad");
+      fb.className = "feedback err";
+      fb.innerHTML = "❌ Jodi galat hai. Sahi Tense + Formula milayein.";
+      fb.style.display = "block";
+      setTimeout(() => {
+        lBtn.classList.remove("bad", "sel");
+        rBtn.classList.remove("bad", "sel");
+      }, 450);
+    }
+    matchLeftSel = null; matchRightSel = null;
+  }
+}
+
+saveState(); syncProgressToFirebase(); }
 
 function renderMistakes() {
   const panel = document.getElementById("mistakesPanel");
@@ -2066,6 +2714,189 @@ function viewStudentProgress(code) {
 async function toggleStudentActive(code, st){ await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}/active.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(st)}); loadAdminStudents(); }
 async function resetStudentDevice(code){ await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}/deviceId.json`,{method:"DELETE"}); loadAdminStudents(); }
 async function deleteStudent(code){ if(!confirm(`Delete ${code}?`))return; await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}.json`,{method:"DELETE"}); loadAdminStudents(); }
+
+
+/* ================= GRAMMAR GAMES ENGINE ================= */
+const MATCH_PAIRS = [
+  { tense: "Present Indefinite", formula: "V1 (s/es) / do-does" },
+  { tense: "Present Continuous", formula: "is/am/are + V4 (ing)" },
+  { tense: "Present Perfect", formula: "has/have + V3" },
+  { tense: "Past Indefinite", formula: "V2 / did + V1" },
+  { tense: "Past Continuous", formula: "was/were + V4 (ing)" },
+  { tense: "Past Perfect", formula: "had + V3" },
+  { tense: "Future Indefinite", formula: "will/shall + V1" },
+  { tense: "Future Perfect", formula: "will/shall have + V3" }
+];
+let owlHp = 100, monsterHp = 100, bossCurrent = null, bossLocked = false;
+let matchLeftSel = null, matchRightSel = null, matchPairsRound = [], matchDoneSet = new Set();
+
+function openGamesHub() {
+  document.getElementById("homeHub").style.display = "none";
+  document.getElementById("gameScreen").style.display = "none";
+  document.getElementById("gamesScreen").style.display = "block";
+  document.getElementById("gScore").textContent = score;
+  switchGameTab("BOSS");
+}
+
+function switchGameTab(tab) {
+  const isBoss = tab === "BOSS";
+  document.getElementById("pickBossBtn").classList.toggle("active", isBoss);
+  document.getElementById("pickMatchBtn").classList.toggle("active", !isBoss);
+  document.getElementById("bossGamePanel").style.display = isBoss ? "block" : "none";
+  document.getElementById("matchGamePanel").style.display = isBoss ? "none" : "block";
+  if (isBoss) { if (!bossCurrent) resetBossBattle(); }
+  else { initMatchRound(); }
+}
+
+function syncBossHpUi() {
+  document.getElementById("owlHpTxt").textContent = owlHp;
+  document.getElementById("monsterHpTxt").textContent = monsterHp;
+  document.getElementById("owlHpBar").style.width = Math.max(0, owlHp) + "%";
+  document.getElementById("monsterHpBar").style.width = Math.max(0, monsterHp) + "%";
+  document.getElementById("gScore").textContent = score;
+}
+
+function resetBossBattle() {
+  owlHp = 100; monsterHp = 100;
+  syncBossHpUi();
+  nextBossRound();
+}
+
+function nextBossRound() {
+  if (owlHp <= 0 || monsterHp <= 0) {
+    owlHp = 100; monsterHp = 100;
+    syncBossHpUi();
+  }
+  bossLocked = false;
+  bossCurrent = BANK[Math.floor(Math.random() * BANK.length)];
+  document.getElementById("bossRule").textContent = `${bossCurrent.tag} (${STYPE_LABELS[bossCurrent.stype] || "AFF"})`;
+  document.getElementById("bossQ").textContent = bossCurrent.q;
+  document.getElementById("bossHi").textContent = bossCurrent.hi || "";
+  const fb = document.getElementById("bossFeedback");
+  fb.style.display = "none"; fb.className = "feedback";
+
+  const opts = [bossCurrent.a];
+  const pool = BANK.filter(x => x.cat === bossCurrent.cat && x.a !== bossCurrent.a);
+  while (opts.length < 4 && pool.length > 0) {
+    const p = pool[Math.floor(Math.random() * pool.length)].a;
+    if (!opts.includes(p)) opts.push(p);
+  }
+  opts.sort(() => Math.random() - 0.5);
+  const grid = document.getElementById("bossOptions");
+  grid.innerHTML = "";
+  opts.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "mcq-btn"; btn.textContent = opt;
+    btn.onclick = () => checkBossAnswer(btn, opt);
+    grid.appendChild(btn);
+  });
+}
+
+function checkBossAnswer(btn, opt) {
+  if (bossLocked || !bossCurrent) return;
+  bossLocked = true;
+  const ok = opt === bossCurrent.a;
+  const fb = document.getElementById("bossFeedback");
+  document.querySelectorAll("#bossOptions .mcq-btn").forEach(b => {
+    if (b.textContent === bossCurrent.a) b.classList.add("correct");
+    else if (b === btn && !ok) b.classList.add("wrong");
+    b.disabled = true;
+  });
+  if (ok) {
+    monsterHp = Math.max(0, monsterHp - 20);
+    score += 15;
+    if (monsterHp === 0) {
+      score += 25;
+      fb.className = "feedback ok";
+      fb.innerHTML = "🎉 Victory! Owl ne Monster ko hara diya! (+25 Bonus)";
+    } else {
+      fb.className = "feedback ok";
+      fb.innerHTML = `⚔️ Hit! Monster -20 HP (${escapeHtml(bossCurrent.a)})`;
+    }
+  } else {
+    owlHp = Math.max(0, owlHp - 20);
+    streak = 0;
+    fb.className = "feedback err";
+    fb.innerHTML = `💥 Monster Attack! Owl -20 HP. Sahi jawab: <strong>${escapeHtml(bossCurrent.a)}</strong>`;
+  }
+  fb.style.display = "block";
+  syncBossHpUi();
+  saveState();
+  syncProgressToFirebase();
+}
+
+function initMatchRound() {
+  matchLeftSel = null; matchRightSel = null; matchDoneSet = new Set();
+  const copy = [...MATCH_PAIRS].sort(() => Math.random() - 0.5);
+  matchPairsRound = copy.slice(0, 4);
+  document.getElementById("matchDoneCnt").textContent = "0";
+  const fb = document.getElementById("matchFeedback");
+  fb.style.display = "none"; fb.className = "feedback";
+
+  const leftCol = document.getElementById("matchLeftCol");
+  const rightCol = document.getElementById("matchRightCol");
+  leftCol.innerHTML = ""; rightCol.innerHTML = "";
+
+  const rightShuffled = [...matchPairsRound].sort(() => Math.random() - 0.5);
+  matchPairsRound.forEach((item, idx) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "match-btn"; b.dataset.key = String(idx);
+    b.textContent = item.tense;
+    b.onclick = () => pickMatchSide("L", b, idx);
+    leftCol.appendChild(b);
+  });
+  rightShuffled.forEach(item => {
+    const realIdx = matchPairsRound.indexOf(item);
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "match-btn"; b.dataset.key = String(realIdx);
+    b.textContent = item.formula;
+    b.onclick = () => pickMatchSide("R", b, realIdx);
+    rightCol.appendChild(b);
+  });
+}
+
+function pickMatchSide(side, btn, idx) {
+  if (matchDoneSet.has(idx)) return;
+  if (side === "L") {
+    document.querySelectorAll("#matchLeftCol .match-btn").forEach(b => b.classList.remove("sel"));
+    btn.classList.add("sel");
+    matchLeftSel = { btn, idx };
+  } else {
+    document.querySelectorAll("#matchRightCol .match-btn").forEach(b => b.classList.remove("sel"));
+    btn.classList.add("sel");
+    matchRightSel = { btn, idx };
+  }
+  if (matchLeftSel && matchRightSel) {
+    const fb = document.getElementById("matchFeedback");
+    if (matchLeftSel.idx === matchRightSel.idx) {
+      matchDoneSet.add(matchLeftSel.idx);
+      matchLeftSel.btn.classList.remove("sel"); matchLeftSel.btn.classList.add("done");
+      matchRightSel.btn.classList.remove("sel"); matchRightSel.btn.classList.add("done");
+      document.getElementById("matchDoneCnt").textContent = String(matchDoneSet.size);
+      score += 10;
+      if (matchDoneSet.size === 4) {
+        score += 20;
+        fb.className = "feedback ok";
+        fb.innerHTML = "🏆 Round Complete! +20 Bonus Points!";
+        fb.style.display = "block";
+      }
+      document.getElementById("gScore").textContent = score;
+      saveState();
+      syncProgressToFirebase();
+    } else {
+      const lBtn = matchLeftSel.btn, rBtn = matchRightSel.btn;
+      lBtn.classList.add("bad"); rBtn.classList.add("bad");
+      fb.className = "feedback err";
+      fb.innerHTML = "❌ Jodi galat hai. Sahi Tense + Formula milayein.";
+      fb.style.display = "block";
+      setTimeout(() => {
+        lBtn.classList.remove("bad", "sel");
+        rBtn.classList.remove("bad", "sel");
+      }, 450);
+    }
+    matchLeftSel = null; matchRightSel = null;
+  }
+}
 
 saveState();
 </script>
