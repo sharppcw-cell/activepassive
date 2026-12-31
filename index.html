@@ -6,7 +6,6 @@
   <title>JD Coaching — English Learning Hub (Class 1–12)</title>
   <style>
     :root {
-      --sky: linear-gradient(180deg, #38bdf8 0%, #bae6fd 52%, #86efac 52%, #22c55e 100%);
       --bg: linear-gradient(135deg, #eef2ff 0%, #f8fafc 55%, #e0e7ff 100%);
       --card: #ffffff;
       --text: #0f172a;
@@ -24,31 +23,16 @@
       --shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
     }
     body.bw {
-      --bg: #ffffff;
-      --card: #ffffff;
-      --text: #000000;
-      --muted: #222222;
-      --border: #000000;
-      --accent: #000000;
-      --accent-2: #000000;
-      --accent-green: #000000;
-      --ok-bg: #f5f5f5;
-      --ok-border: #000000;
-      --err-bg: #f5f5f5;
-      --err-border: #000000;
-      --hint-bg: #f5f5f5;
-      --hint-border: #000000;
-      --shadow: none;
+      --bg: #ffffff; --card: #ffffff; --text: #000000; --muted: #222222;
+      --border: #000000; --accent: #000000; --accent-2: #000000; --accent-green: #000000;
+      --ok-bg: #f5f5f5; --ok-border: #000000; --err-bg: #f5f5f5; --err-border: #000000;
+      --hint-bg: #f5f5f5; --hint-border: #000000; --shadow: none;
     }
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      line-height: 1.45;
+      background: var(--bg); color: var(--text); margin: 0; padding: 0;
+      min-height: 100vh; line-height: 1.45;
     }
 
     /* ================= SPLASH LOGIN ================= */
@@ -65,17 +49,13 @@
       width: 100%; max-width: 440px; text-align: center;
       padding: 30px 22px; border-radius: 20px;
       border: 1.5px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.07);
-      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.07); backdrop-filter: blur(10px);
       box-shadow: 0 24px 60px rgba(0,0,0,0.45);
     }
     .splash-badge {
       display: inline-block; padding: 5px 14px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 800; letter-spacing: 1.3px;
-      text-transform: uppercase;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28);
-      margin-bottom: 12px;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); margin-bottom: 12px;
     }
     .splash-title {
       margin: 0; font-size: 2rem; font-weight: 900;
@@ -87,17 +67,15 @@
     .code-box label { display: block; font-size: 0.82rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
     .code-input {
       width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1.5px solid rgba(255,255,255,0.32);
-      background: rgba(15,23,42,0.75); color: #ffffff;
-      font-size: 1.05rem; font-weight: 800; text-align: center;
+      border: 1.5px solid rgba(255,255,255,0.32); background: rgba(15,23,42,0.75);
+      color: #ffffff; font-size: 1.05rem; font-weight: 800; text-align: center;
       letter-spacing: 1.6px; text-transform: uppercase; outline: none;
     }
     .auth-msg { min-height: 20px; margin: 0 0 10px; font-size: 0.86rem; font-weight: 700; color: #fca5a5; }
     .auth-msg.ok { color: #86efac; }
     .open-btn {
-      width: 100%; max-width: 290px; padding: 13px 28px;
-      font-size: 1.04rem; font-weight: 800; color: #0f172a;
-      background: #ffffff; border: none; border-radius: 12px; cursor: pointer;
+      width: 100%; max-width: 290px; padding: 13px 28px; font-size: 1.04rem;
+      font-weight: 800; color: #0f172a; background: #ffffff; border: none; border-radius: 12px; cursor: pointer;
     }
     .open-btn:disabled { opacity: 0.65; cursor: wait; }
     .splash-note { margin-top: 12px; font-size: 0.78rem; color: #94a3b8; }
@@ -108,24 +86,17 @@
       padding: 7px 14px; border-radius: 999px;
       border: 1.5px solid rgba(255,255,255,0.45);
       background: rgba(15, 23, 42, 0.84); color: #f8fafc;
-      font-size: 0.8rem; font-weight: 800; cursor: pointer;
-      backdrop-filter: blur(8px);
+      font-size: 0.8rem; font-weight: 800; cursor: pointer; backdrop-filter: blur(8px);
     }
 
-    /* ================= HOME DASHBOARD (2nd Image Style) ================= */
+    /* ================= HOME DASHBOARD HUB ================= */
     #homeHub {
-      display: none;
-      min-height: 100vh;
+      display: none; min-height: 100vh;
       background: linear-gradient(180deg, #2298f2 0%, #7dd3fc 58%, #4ade80 58%, #16a34a 100%);
-      padding: 14px 14px 32px;
-      position: relative;
-      overflow-x: hidden;
+      padding: 14px 14px 32px; position: relative; overflow-x: hidden;
     }
     .hub-wrap { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
-    .hub-topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 10px;
-    }
+    .hub-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .hub-icon-btn {
       width: 44px; height: 44px; border-radius: 50%;
       border: 2.5px solid #ffffff; background: #2563eb; color: #ffffff;
@@ -134,54 +105,32 @@
     }
     .hub-icon-btn.amber { background: #f59e0b; }
     .hub-banner {
-      background: #0f3057;
-      border: 3px solid #ffffff;
-      border-radius: 999px;
-      padding: 10px 20px;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
-      margin-bottom: 12px;
+      background: #0f3057; border: 3px solid #ffffff; border-radius: 999px;
+      padding: 10px 20px; text-align: center; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25); margin-bottom: 12px;
     }
-    .hub-banner h1 {
-      margin: 0; font-size: 1.45rem; font-weight: 900; color: #ffffff;
-      letter-spacing: -0.01em;
-    }
+    .hub-banner h1 { margin: 0; font-size: 1.45rem; font-weight: 900; color: #ffffff; }
     .hub-banner h1 span { color: #facc15; }
-    .hub-banner small {
-      display: block; color: #e2e8f0; font-weight: 700; font-size: 0.8rem; margin-top: 2px;
-    }
-
+    .hub-banner small { display: block; color: #e2e8f0; font-weight: 700; font-size: 0.8rem; margin-top: 2px; }
     .student-strip {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-      background: rgba(255,255,255,0.92);
-      border: 2px solid #ffffff; border-radius: 14px;
-      padding: 8px 12px; margin-bottom: 14px;
-      font-size: 0.85rem; font-weight: 800; color: #0f172a;
+      background: rgba(255,255,255,0.92); border: 2px solid #ffffff; border-radius: 14px;
+      padding: 8px 12px; margin-bottom: 14px; font-size: 0.85rem; font-weight: 800; color: #0f172a;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
     .level-bar {
       display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-      background: rgba(255,255,255,0.95);
-      border: 2px solid #facc15; border-radius: 16px;
-      padding: 9px 12px; margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      background: rgba(255,255,255,0.95); border: 2px solid #facc15; border-radius: 16px;
+      padding: 9px 12px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
     .level-bar label { font-size: 0.86rem; font-weight: 800; color: #1e293b; }
     .level-bar select {
       flex: 1; min-width: 170px; padding: 7px 10px;
-      border-radius: 10px; border: 2px solid #cbd5e1;
-      font-weight: 700; background: #f8fafc; color: #0f172a;
+      border-radius: 10px; border: 2px solid #cbd5e1; font-weight: 700; background: #f8fafc; color: #0f172a;
     }
-
-    /* 3 Main Category Cards */
     .hub-cards { display: flex; flex-direction: column; gap: 13px; margin-bottom: 18px; }
     .hub-card {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: #fffbeb;
-      border: 3.5px solid #f59e0b;
-      border-radius: 22px;
-      padding: 14px 16px;
-      cursor: pointer;
+      background: #fffbeb; border: 3.5px solid #f59e0b; border-radius: 22px; padding: 14px 16px; cursor: pointer;
       box-shadow: 0 8px 0 rgba(217, 119, 6, 0.25), 0 12px 22px rgba(0,0,0,0.14);
       transition: transform 0.14s ease;
     }
@@ -189,14 +138,10 @@
     .hub-card.blue { background: #eff6ff; border-color: #2563eb; box-shadow: 0 8px 0 rgba(37, 99, 235, 0.22), 0 12px 22px rgba(0,0,0,0.14); }
     .hub-card.green { background: #f0fdf4; border-color: #16a34a; box-shadow: 0 8px 0 rgba(22, 163, 74, 0.22), 0 12px 22px rgba(0,0,0,0.14); }
     .hc-left {
-      display: flex; align-items: center; gap: 8px;
-      padding-right: 12px; border-right: 2px solid rgba(15, 23, 42, 0.12);
-      min-width: 105px; justify-content: center; flex-wrap: wrap;
+      display: flex; align-items: center; gap: 8px; padding-right: 12px;
+      border-right: 2px solid rgba(15, 23, 42, 0.12); min-width: 105px; justify-content: center; flex-wrap: wrap;
     }
-    .bubble {
-      padding: 4px 10px; border-radius: 12px;
-      font-size: 0.78rem; font-weight: 900; color: #ffffff;
-    }
+    .bubble { padding: 4px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 900; color: #ffffff; }
     .bubble.orange { background: #ea580c; }
     .bubble.blue { background: #1d4ed8; }
     .bubble.sky { background: #0284c7; }
@@ -208,22 +153,15 @@
     .hc-arrow {
       width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      color: #ffffff; font-size: 1.25rem; font-weight: 900;
-      background: #f59e0b;
+      color: #ffffff; font-size: 1.25rem; font-weight: 900; background: #f59e0b;
     }
     .hub-card.blue .hc-arrow { background: #2563eb; }
     .hub-card.green .hc-arrow { background: #16a34a; }
-
-    /* Bottom 4 Navigation Pills */
-    .hub-bottom {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
-    }
-    @media (min-width: 520px) {
-      .hub-bottom { grid-template-columns: repeat(4, 1fr); }
-    }
+    .hub-bottom { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 520px) { .hub-bottom { grid-template-columns: repeat(4, 1fr); } }
     .nav-pill {
-      border: 2.5px solid #ffffff; border-radius: 999px;
-      padding: 10px 8px; color: #ffffff; font-weight: 800; font-size: 0.88rem;
+      border: 2.5px solid #ffffff; border-radius: 999px; padding: 10px 8px;
+      color: #ffffff; font-weight: 800; font-size: 0.88rem;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,0.16);
     }
@@ -235,23 +173,18 @@
     /* ================= PRACTICE GAME SCREEN ================= */
     #gameScreen { display: none; padding: 14px 12px 40px; }
     .app {
-      max-width: 860px; margin: 0 auto;
-      background: var(--card); border: 1.5px solid var(--border);
-      border-radius: 20px; padding: 18px 16px 24px;
+      max-width: 860px; margin: 0 auto; background: var(--card);
+      border: 1.5px solid var(--border); border-radius: 20px; padding: 18px 16px 24px;
       box-shadow: var(--shadow);
     }
     .game-header {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      flex-wrap: wrap; gap: 10px;
+      display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;
       border-bottom: 1.5px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px;
     }
     .game-header h1 { margin: 0 0 3px; font-size: 1.3rem; line-height: 1.2; }
     .game-header small { color: var(--muted); font-weight: 700; font-size: 0.84rem; }
     .stats { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.82rem; font-weight: 700; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 4px 10px; border-radius: 999px; background: #f1f5f9;
-    }
+    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; }
     .pill.score-pill { background: #fef3c7; color: #92400e; }
     .pill.streak-pill { background: #ffedd5; color: #9a3412; }
     .pill.correct-pill { background: #dcfce7; color: #166534; }
@@ -263,15 +196,11 @@
     }
     .controls label { display: inline-flex; align-items: center; gap: 5px; font-size: 0.86rem; }
     select, button, input[type="text"], input[type="password"] { font-family: inherit; font-size: 0.92rem; }
-    select {
-      padding: 7px 10px; border: 1.5px solid var(--border);
-      border-radius: 10px; background: var(--card); color: var(--text); font-weight: 600;
-    }
+    select { padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font-weight: 600; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      padding: 8px 13px; border: 1.5px solid var(--accent);
-      border-radius: 10px; background: var(--accent); color: #ffffff;
-      font-weight: 700; cursor: pointer;
+      padding: 8px 13px; border: 1.5px solid var(--accent); border-radius: 10px;
+      background: var(--accent); color: #ffffff; font-weight: 700; cursor: pointer;
     }
     .btn.sec { background: var(--card); border-color: var(--border); color: var(--text); }
     .btn.hint-btn { background: var(--hint-bg); border-color: var(--hint-border); color: #713f12; }
@@ -287,52 +216,30 @@
       font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-bottom: 8px;
     }
     .badge-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .rule-badge {
-      background: #e0e7ff; color: #3730a3;
-      padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-    }
-    .pyq-badge {
-      background: #fee2e2; color: #991b1b;
-      padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
-    }
-    .cls-badge {
-      background: #dcfce7; color: #166534;
-      padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
-    }
+    .rule-badge { background: #e0e7ff; color: #3730a3; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .pyq-badge { background: #fee2e2; color: #991b1b; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
+    .cls-badge { background: #dcfce7; color: #166534; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
     .prompt-label { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
     .sentence { font-size: 1.35rem; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
-    .sentence-hi {
-      font-size: 1rem; font-weight: 600; color: #334155;
-      margin: 2px 0 0; padding-left: 10px; border-left: 3px solid #93c5fd;
-    }
-    .answer-area input[type="text"] {
-      width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
-      border-radius: 12px; font-size: 1rem; font-weight: 600;
-    }
+    .sentence-hi { font-size: 1rem; font-weight: 600; color: #334155; margin: 2px 0 0; padding-left: 10px; border-left: 3px solid #93c5fd; }
+    .answer-area input[type="text"] { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 1rem; font-weight: 600; }
     .mcq-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
     @media (min-width: 640px) { .mcq-grid { grid-template-columns: 1fr 1fr; } }
     .mcq-btn {
-      text-align: left; padding: 11px 13px; border: 1.5px solid var(--border);
-      border-radius: 12px; background: var(--card); color: var(--text);
-      font-size: 0.96rem; font-weight: 600; cursor: pointer;
+      text-align: left; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: 12px;
+      background: var(--card); color: var(--text); font-size: 0.96rem; font-weight: 600; cursor: pointer;
     }
     .mcq-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); }
     .mcq-btn.wrong { background: var(--err-bg); border-color: var(--err-border); }
     .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .feedback {
-      margin-top: 12px; padding: 11px 13px; border: 1.5px solid var(--border);
-      border-radius: 12px; display: none; font-weight: 600; font-size: 0.94rem;
-    }
+    .feedback { margin-top: 12px; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: 12px; display: none; font-weight: 600; font-size: 0.94rem; }
     .feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); color: #065f46; }
     .feedback.err { background: var(--err-bg); border-color: var(--err-border); color: #991b1b; }
     .feedback.hint { background: var(--hint-bg); border-color: var(--hint-border); color: #713f12; }
     .mistakes-panel { margin-top: 18px; border-top: 1.5px solid var(--border); padding-top: 12px; }
-    .mistake-item {
-      font-size: 0.86rem; padding: 9px 11px; border: 1px solid var(--border);
-      border-radius: 10px; margin-bottom: 7px; background: #f8fafc;
-    }
+    .mistake-item { font-size: 0.86rem; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 7px; background: #f8fafc; }
 
-    /* ================= MODALS (Admin + Progress) ================= */
+    /* ================= MODALS ================= */
     .modal-ov {
       position: fixed; inset: 0; z-index: 10050; display: none;
       align-items: center; justify-content: center; padding: 16px;
@@ -341,28 +248,21 @@
     .modal-ov.open { display: flex; }
     .modal-card {
       width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
-      background: #0f172a; color: #f8fafc;
-      border: 1.5px solid rgba(255,255,255,0.2); border-radius: 18px; padding: 20px;
+      background: #0f172a; color: #f8fafc; border: 1.5px solid rgba(255,255,255,0.2); border-radius: 18px; padding: 20px;
     }
     .modal-head {
       display: flex; justify-content: space-between; align-items: center;
       border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 10px; margin-bottom: 14px;
     }
     .modal-head h3 { margin: 0; font-size: 1.12rem; }
-    .close-x {
-      background: rgba(255,255,255,0.12); color: #fff; border: none;
-      border-radius: 8px; padding: 5px 10px; font-weight: 800; cursor: pointer;
-    }
+    .close-x { background: rgba(255,255,255,0.12); color: #fff; border: none; border-radius: 8px; padding: 5px 10px; font-weight: 800; cursor: pointer; }
     .admin-input {
       width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1px solid rgba(255,255,255,0.25); background: rgba(30,41,59,0.9);
       color: #ffffff; font-weight: 600; margin-bottom: 10px;
     }
     .admin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .admin-btn {
-      width: 100%; padding: 10px 14px; border: none; border-radius: 10px;
-      background: #2563eb; color: #ffffff; font-weight: 700; cursor: pointer;
-    }
+    .admin-btn { width: 100%; padding: 10px 14px; border: none; border-radius: 10px; background: #2563eb; color: #ffffff; font-weight: 700; cursor: pointer; }
     .admin-btn.green { background: #059669; }
     .admin-btn.red { background: #dc2626; }
     .admin-btn.amber { background: #d97706; }
@@ -376,16 +276,10 @@
     .st-meta { font-size: 0.79rem; color: #94a3b8; margin-top: 2px; }
     .st-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
-    .report-stat {
-      background: rgba(30,41,59,0.85); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px; padding: 12px; text-align: center;
-    }
+    .report-stat { background: rgba(30,41,59,0.85); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px; text-align: center; }
     .report-stat .val { font-size: 1.3rem; font-weight: 900; }
     .report-stat .lbl { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; }
-    .report-mistake {
-      background: rgba(127,29,29,0.28); border: 1px solid rgba(248,113,113,0.35);
-      border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; font-size: 0.82rem; color: #fee2e2;
-    }
+    .report-mistake { background: rgba(127,29,29,0.28); border: 1px solid rgba(248,113,113,0.35); border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; font-size: 0.82rem; color: #fee2e2; }
   </style>
 </head>
 <body>
@@ -407,7 +301,7 @@
     </div>
   </div>
 
-  <!-- ================= HOME DASHBOARD HUB (2nd Image Style) ================= -->
+  <!-- ================= HOME DASHBOARD HUB ================= -->
   <div id="homeHub">
     <div class="hub-wrap">
       <div class="hub-topbar">
@@ -467,7 +361,7 @@
 
         <div class="hub-card green" onclick="openCategory('AP', 'TYPE')">
           <div class="hc-left">
-            <span class="bubble amber" style="background:#f59e0b;">Active</span>
+            <span class="bubble" style="background:#f59e0b;">Active</span>
             <span class="bubble lime">Passive</span>
           </div>
           <div class="hc-mid">
@@ -582,7 +476,7 @@
     </div>
   </div>
 
-  <!-- ================= MY PROGRESS / RESULTS MODAL ================= -->
+  <!-- ================= MY PROGRESS MODAL ================= -->
   <div class="modal-ov" id="progressModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -730,7 +624,7 @@ async function syncProgressToFirebase() {
   } catch (e) {}
 }
 
-/* ================= QUESTION LIBRARY (6,000+ QUESTIONS) ================= */
+/* ================= QUESTION LIBRARY WITH ACCURATE HINDI GRAMMAR ================= */
 const norm = s => s.toLowerCase().replace(/[.?!,'’"]/g, "").replace(/\s+/g, " ").trim();
 
 const SUBS = [
@@ -746,74 +640,85 @@ const SUBS = [
   { a:"The doctor", p:"the doctor", n:"s", hi:"डॉक्टर", hiNe:"डॉक्टर ने", g:"m", lvl:"9-10" }
 ];
 
+// Each verb has proper past participle forms: ms (masculine singular), mp (masculine plural), fs (feminine singular), fp (feminine plural)
+// Each object has proper gender (og: "m" | "f") and number (on: "s" | "p") for exact Hindi "ने" agreement!
 const VERB_SETS = [
-  { base:"write", s:"writes", past:"wrote", v3:"written", ing:"writing", hiR:"लिख", hiV3:"लिखा", lvl:"1-5", objs:[
-    { o:"a letter", cap:"A letter", n:"s", hi:"एक पत्र" },
-    { o:"a story", cap:"A story", n:"s", hi:"एक कहानी" },
-    { o:"the notes", cap:"The notes", n:"p", hi:"नोट्स" }
+  { base:"write", s:"writes", past:"wrote", v3:"written", ing:"writing", hiR:"लिख", v3h:{ ms:"लिखा", mp:"लिखे", fs:"लिखी", fp:"लिखीं" }, lvl:"1-5", objs:[
+    { o:"a letter", cap:"A letter", n:"s", hi:"एक पत्र", og:"m", on:"s" },
+    { o:"a story", cap:"A story", n:"s", hi:"एक कहानी", og:"f", on:"s" },
+    { o:"the notes", cap:"The notes", n:"p", hi:"नोट्स", og:"m", on:"p" }
   ]},
-  { base:"read", s:"reads", past:"read", v3:"read", ing:"reading", hiR:"पढ़", hiV3:"पढ़ा", lvl:"1-5", objs:[
-    { o:"a book", cap:"A book", n:"s", hi:"एक किताब" },
-    { o:"the newspaper", cap:"The newspaper", n:"s", hi:"अखबार" },
-    { o:"this chapter", cap:"This chapter", n:"s", hi:"यह अध्याय" }
+  { base:"read", s:"reads", past:"read", v3:"read", ing:"reading", hiR:"पढ़", v3h:{ ms:"पढ़ा", mp:"पढ़े", fs:"पढ़ी", fp:"पढ़ीं" }, lvl:"1-5", objs:[
+    { o:"a book", cap:"A book", n:"s", hi:"एक किताब", og:"f", on:"s" },
+    { o:"the newspaper", cap:"The newspaper", n:"s", hi:"अखबार", og:"m", on:"s" },
+    { o:"this chapter", cap:"This chapter", n:"s", hi:"यह अध्याय", og:"m", on:"s" }
   ]},
-  { base:"eat", s:"eats", past:"ate", v3:"eaten", ing:"eating", hiR:"खा", hiV3:"खाया", lvl:"1-5", objs:[
-    { o:"an apple", cap:"An apple", n:"s", hi:"एक सेब" },
-    { o:"sweet mangoes", cap:"Sweet mangoes", n:"p", hi:"मीठे आम" },
-    { o:"dinner", cap:"Dinner", n:"s", hi:"रात का खाना" }
+  { base:"eat", s:"eats", past:"ate", v3:"eaten", ing:"eating", hiR:"खा", v3h:{ ms:"खाया", mp:"खाए", fs:"खाई", fp:"खाईं" }, lvl:"1-5", objs:[
+    { o:"an apple", cap:"An apple", n:"s", hi:"एक सेब", og:"m", on:"s" },
+    { o:"sweet mangoes", cap:"Sweet mangoes", n:"p", hi:"मीठे आम", og:"m", on:"p" },
+    { o:"dinner", cap:"Dinner", n:"s", hi:"रात का खाना", og:"m", on:"s" }
   ]},
-  { base:"drink", s:"drinks", past:"drank", v3:"drunk", ing:"drinking", hiR:"पी", hiV3:"पिया", lvl:"1-5", objs:[
-    { o:"hot milk", cap:"Hot milk", n:"s", hi:"गर्म दूध" },
-    { o:"cold water", cap:"Cold water", n:"s", hi:"ठंडा पानी" }
+  { base:"drink", s:"drinks", past:"drank", v3:"drunk", ing:"drinking", hiR:"पी", v3h:{ ms:"पिया", mp:"पिए", fs:"पी", fp:"पीं" }, lvl:"1-5", objs:[
+    { o:"hot milk", cap:"Hot milk", n:"s", hi:"गर्म दूध", og:"m", on:"s" },
+    { o:"cold water", cap:"Cold water", n:"s", hi:"ठंडा पानी", og:"m", on:"s" }
   ]},
-  { base:"clean", s:"cleans", past:"cleaned", v3:"cleaned", ing:"cleaning", hiR:"साफ़ कर", hiV3:"साफ़ किया", lvl:"6-8", objs:[
-    { o:"the room", cap:"The room", n:"s", hi:"कमरा" },
-    { o:"the windows", cap:"The windows", n:"p", hi:"खिड़कियाँ" },
-    { o:"the table", cap:"The table", n:"s", hi:"मेज़" }
+  { base:"clean", s:"cleans", past:"cleaned", v3:"cleaned", ing:"cleaning", hiR:"साफ़ कर", v3h:{ ms:"साफ़ किया", mp:"साफ़ किए", fs:"साफ़ की", fp:"साफ़ कीं" }, lvl:"6-8", objs:[
+    { o:"the room", cap:"The room", n:"s", hi:"कमरा", og:"m", on:"s" },
+    { o:"the windows", cap:"The windows", n:"p", hi:"खिड़कियाँ", og:"f", on:"p" },
+    { o:"the table", cap:"The table", n:"s", hi:"मेज़", og:"f", on:"s" }
   ]},
-  { base:"open", s:"opens", past:"opened", v3:"opened", ing:"opening", hiR:"खोल", hiV3:"खोला", lvl:"1-5", objs:[
-    { o:"the door", cap:"The door", n:"s", hi:"दरवाज़ा" },
-    { o:"the boxes", cap:"The boxes", n:"p", hi:"डिब्बे" }
+  { base:"open", s:"opens", past:"opened", v3:"opened", ing:"opening", hiR:"खोल", v3h:{ ms:"खोला", mp:"खोले", fs:"खोली", fp:"खोलीं" }, lvl:"1-5", objs:[
+    { o:"the door", cap:"The door", n:"s", hi:"दरवाज़ा", og:"m", on:"s" },
+    { o:"the boxes", cap:"The boxes", n:"p", hi:"डिब्बे", og:"m", on:"p" }
   ]},
-  { base:"paint", s:"paints", past:"painted", v3:"painted", ing:"painting", hiR:"रंग", hiV3:"रंगा", lvl:"6-8", objs:[
-    { o:"a picture", cap:"A picture", n:"s", hi:"एक चित्र" },
-    { o:"the walls", cap:"The walls", n:"p", hi:"दीवारें" }
+  { base:"paint", s:"paints", past:"painted", v3:"painted", ing:"painting", hiR:"रंग", v3h:{ ms:"रंगा", mp:"रंगे", fs:"रंगी", fp:"रंगीं" }, lvl:"6-8", objs:[
+    { o:"a picture", cap:"A picture", n:"s", hi:"एक चित्र", og:"m", on:"s" },
+    { o:"the walls", cap:"The walls", n:"p", hi:"दीवारें", og:"f", on:"p" }
   ]},
-  { base:"solve", s:"solves", past:"solved", v3:"solved", ing:"solving", hiR:"हल कर", hiV3:"हल किया", lvl:"9-10", objs:[
-    { o:"this sum", cap:"This sum", n:"s", hi:"यह सवाल" },
-    { o:"the questions", cap:"The questions", n:"p", hi:"प्रश्न" },
-    { o:"the puzzle", cap:"The puzzle", n:"s", hi:"पहेली" }
+  { base:"solve", s:"solves", past:"solved", v3:"solved", ing:"solving", hiR:"हल कर", v3h:{ ms:"हल किया", mp:"हल किए", fs:"हल की", fp:"हल कीं" }, lvl:"9-10", objs:[
+    { o:"this sum", cap:"This sum", n:"s", hi:"यह सवाल", og:"m", on:"s" },
+    { o:"the questions", cap:"The questions", n:"p", hi:"प्रश्न", og:"m", on:"p" },
+    { o:"the puzzle", cap:"The puzzle", n:"s", hi:"पहेली", og:"f", on:"s" }
   ]},
-  { base:"repair", s:"repairs", past:"repaired", v3:"repaired", ing:"repairing", hiR:"मरम्मत कर", hiV3:"मरम्मत की", lvl:"9-10", objs:[
-    { o:"the car", cap:"The car", n:"s", hi:"कार की" },
-    { o:"this laptop", cap:"This laptop", n:"s", hi:"इस लैपटॉप की" }
+  { base:"repair", s:"repairs", past:"repaired", v3:"repaired", ing:"repairing", hiR:"मरम्मत कर", v3h:{ ms:"की मरम्मत की", mp:"की मरम्मत की", fs:"की मरम्मत की", fp:"की मरम्मत की" }, noObjKi:true, lvl:"9-10", objs:[
+    { o:"the car", cap:"The car", n:"s", hi:"कार", og:"f", on:"s" },
+    { o:"this laptop", cap:"This laptop", n:"s", hi:"इस लैपटॉप", og:"f", on:"s" }
   ]},
-  { base:"buy", s:"buys", past:"bought", v3:"bought", ing:"buying", hiR:"खरीद", hiV3:"खरीदा", lvl:"6-8", objs:[
-    { o:"a new car", cap:"A new car", n:"s", hi:"एक नई कार" },
-    { o:"fresh apples", cap:"Fresh apples", n:"p", hi:"ताज़े सेब" }
+  { base:"buy", s:"buys", past:"bought", v3:"bought", ing:"buying", hiR:"खरीद", v3h:{ ms:"खरीदा", mp:"खरीदे", fs:"खरीदी", fp:"खरीदीं" }, lvl:"6-8", objs:[
+    { o:"a new car", cap:"A new car", n:"s", hi:"एक नई कार", og:"f", on:"s" },
+    { o:"fresh apples", cap:"Fresh apples", n:"p", hi:"ताज़े सेब", og:"m", on:"p" }
   ]},
-  { base:"sing", s:"sings", past:"sang", v3:"sung", ing:"singing", hiR:"गा", hiV3:"गाया", lvl:"1-5", objs:[
-    { o:"a song", cap:"A song", n:"s", hi:"एक गीत" },
-    { o:"sweet songs", cap:"Sweet songs", n:"p", hi:"मधुर गीत" }
+  { base:"sing", s:"sings", past:"sang", v3:"sung", ing:"singing", hiR:"गा", v3h:{ ms:"गाया", mp:"गाए", fs:"गाई", fp:"गाईं" }, lvl:"1-5", objs:[
+    { o:"a song", cap:"A song", n:"s", hi:"एक गीत", og:"m", on:"s" },
+    { o:"sweet songs", cap:"Sweet songs", n:"p", hi:"मधुर गीत", og:"m", on:"p" }
   ]},
-  { base:"play", s:"plays", past:"played", v3:"played", ing:"playing", hiR:"खेल", hiV3:"खेला", lvl:"1-5", objs:[
-    { o:"cricket", cap:"Cricket", n:"s", hi:"क्रिकेट" },
-    { o:"football", cap:"Football", n:"s", hi:"फुटबॉल" }
+  { base:"play", s:"plays", past:"played", v3:"played", ing:"playing", hiR:"खेल", v3h:{ ms:"खेला", mp:"खेले", fs:"खेली", fp:"खेलीं" }, lvl:"1-5", objs:[
+    { o:"cricket", cap:"Cricket", n:"s", hi:"क्रिकेट", og:"m", on:"s" },
+    { o:"football", cap:"Football", n:"s", hi:"फुटबॉल", og:"m", on:"s" }
   ]}
 ];
 
 function hvPre(n){ return n==="s"?"is":n==="i"?"am":"are"; }
 function hvPast(n){ return (n==="s"||n==="i")?"was":"were"; }
 function hvHas(n){ return n==="s"?"has":"have"; }
-function doDoes(n){ return n==="s"?"Does":"Do"; }
 function hiTa(g){ return g==="f"?"ती है।":g==="i"?"ता हूँ।":g==="p"?"ते हैं।":"ता है।"; }
 function hiRaha(g){ return g==="f"?"रही है।":g==="i"?"रहा हूँ।":g==="p"?"रहे हैं।":"रहा है।"; }
 function hiRahaPast(g){ return g==="f"?"रही थी।":g==="p"?"रहे थे।":"रहा था।"; }
 function hiGa(g){ return g==="f"?"एगी।":g==="i"?"ऊँगा।":g==="p"?"एँगे।":"एगा।"; }
 
+// Exact Hindi gender/number agreement helper for "ने" sentences
+function getPerfVerb(v, o) {
+  const key = (o.og === "f" ? "f" : "m") + (o.on === "p" ? "p" : "s");
+  return v.v3h[key] || v.v3h.ms;
+}
+function getHai(o) { return o.on === "p" ? "हैं।" : "है।"; }
+function getTha(o) {
+  if (o.og === "f") return o.on === "p" ? "थीं।" : "थी।";
+  return o.on === "p" ? "थे।" : "था।";
+}
+
 const BANK = [];
 
-// 1) ACTIVE -> PASSIVE (8 Tenses)
 for (const s of SUBS) {
   for (const v of VERB_SETS) {
     for (const o of v.objs) {
@@ -832,16 +737,21 @@ for (const s of SUBS) {
       const futInd = `${s.a} will ${v.base} ${o.o}.`;
       const futPer = `${s.a} will have ${v.v3} ${o.o}.`;
 
-      const hiPI = `${s.hi} ${o.hi} ${v.hiR}${hiTa(s.g)}`;
-      const hiPC = `${s.hi} ${o.hi} ${v.hiR} ${hiRaha(s.g)}`;
-      const hiPP = `${s.hiNe} ${o.hi} ${v.hiV3} है।`;
-      const hiPaI = `${s.hiNe} ${o.hi} ${v.hiV3}।`;
-      const hiPaC = `${s.hi} ${o.hi} ${v.hiR} ${hiRahaPast(s.g)}`;
-      const hiPaP = `${s.hiNe} ${o.hi} ${v.hiV3} था।`;
-      const hiFI = `${s.hi} ${o.hi} ${v.hiR}${hiGa(s.g)}`;
-      const hiFP = `${s.hi} ${o.hi} ${v.hiV3} चुका होगा।`;
+      const pv = getPerfVerb(v, o);
+      const hiHai = v.noObjKi ? "है।" : getHai(o);
+      const hiTha = v.noObjKi ? "थी।" : getTha(o);
+      const objBase = v.noObjKi ? `${o.hi} की` : o.hi;
 
-      // Active -> Passive entries
+      const hiPI = `${s.hi} ${objBase} ${v.hiR}${hiTa(s.g)}`;
+      const hiPC = `${s.hi} ${objBase} ${v.hiR} ${hiRaha(s.g)}`;
+      const hiPP = `${s.hiNe} ${o.hi} ${pv} ${hiHai}`;
+      const hiPaI = `${s.hiNe} ${o.hi} ${pv}।`;
+      const hiPaC = `${s.hi} ${objBase} ${v.hiR} ${hiRahaPast(s.g)}`;
+      const hiPaP = `${s.hiNe} ${o.hi} ${pv} ${hiTha}`;
+      const hiFI = `${s.hi} ${objBase} ${v.hiR}${hiGa(s.g)}`;
+      const hiFP = `${s.hi} ${objBase} ${v.hiR} चुका होगा।`;
+
+      // Active -> Passive
       BANK.push({ cat:"AP", lvl, tag:"Present Indefinite", prompt:"Convert into Passive Voice:", q:preInd, hi:hiPI, a:`${o.cap} ${oPre} ${v.v3} by ${s.p}.`, hint:"Obj + is/am/are + V3 + by + Sub" });
       BANK.push({ cat:"AP", lvl, tag:"Present Continuous", prompt:"Convert into Passive Voice:", q:preCon, hi:hiPC, a:`${o.cap} ${oPre} being ${v.v3} by ${s.p}.`, hint:"Obj + is/am/are + being + V3 + by + Sub" });
       BANK.push({ cat:"AP", lvl, tag:"Present Perfect", prompt:"Convert into Passive Voice:", q:prePer, hi:hiPP, a:`${o.cap} ${oHas} been ${v.v3} by ${s.p}.`, hint:"Obj + has/have + been + V3 + by + Sub" });
@@ -851,7 +761,7 @@ for (const s of SUBS) {
       BANK.push({ cat:"AP", lvl, tag:"Future Indefinite", prompt:"Convert into Passive Voice:", q:futInd, hi:hiFI, a:`${o.cap} will be ${v.v3} by ${s.p}.`, hint:"Obj + will be + V3 + by + Sub" });
       BANK.push({ cat:"AP", lvl:"11-12", tag:"Future Perfect", prompt:"Convert into Passive Voice:", q:futPer, hi:hiFP, a:`${o.cap} will have been ${v.v3} by ${s.p}.`, hint:"Obj + will have been + V3 + by + Sub" });
 
-      // 2) HINDI -> ENGLISH TENSE (8 Tenses)
+      // Hindi -> English Tense
       BANK.push({ cat:"H2E", lvl, tag:"Present Indefinite", prompt:"Translate into English:", q:hiPI, hi:"", a:preInd, hint:"Sub + V1(s/es) + Obj" });
       BANK.push({ cat:"H2E", lvl, tag:"Present Continuous", prompt:"Translate into English:", q:hiPC, hi:"", a:preCon, hint:"Sub + is/am/are + V4(ing) + Obj" });
       BANK.push({ cat:"H2E", lvl, tag:"Present Perfect", prompt:"Translate into English:", q:hiPP, hi:"", a:prePer, hint:"Sub + has/have + V3 + Obj" });
@@ -861,7 +771,7 @@ for (const s of SUBS) {
       BANK.push({ cat:"H2E", lvl, tag:"Future Indefinite", prompt:"Translate into English:", q:hiFI, hi:"", a:futInd, hint:"Sub + will + V1 + Obj" });
       BANK.push({ cat:"H2E", lvl:"11-12", tag:"Future Perfect", prompt:"Translate into English:", q:hiFP, hi:"", a:futPer, hint:"Sub + will have + V3 + Obj" });
 
-      // 3) ENGLISH -> ENGLISH TENSE CONVERSION
+      // English -> English Tense
       BANK.push({ cat:"E2E", lvl, tag:"→ Present Continuous", prompt:"Change into Present Continuous Tense:", q:preInd, hi:hiPC, a:preCon, hint:"Sub + is/am/are + V4(ing) + Obj" });
       BANK.push({ cat:"E2E", lvl, tag:"→ Past Indefinite", prompt:"Change into Past Indefinite Tense:", q:preInd, hi:hiPaI, a:pastInd, hint:"Sub + V2 + Obj" });
       BANK.push({ cat:"E2E", lvl, tag:"→ Future Indefinite", prompt:"Change into Future Indefinite Tense:", q:preInd, hi:hiFI, a:futInd, hint:"Sub + will + V1 + Obj" });
@@ -872,7 +782,6 @@ for (const s of SUBS) {
   }
 }
 
-// 4) PREVIOUS YEAR BOARD QUESTIONS (10th & 12th UP/CBSE Board Style)
 const BOARD_PYQ = [
   { cat:"AP", lvl:"9-10", pyq:"Class 10 Board", tag:"Interrogative (Who)", prompt:"Convert into Passive Voice:", q:"Who wrote the Ramayana?", hi:"रामायण किसने लिखी?", a:"By whom was the Ramayana written?", hint:"By whom + was/were + Obj + V3?" },
   { cat:"AP", lvl:"9-10", pyq:"Class 10 Board", tag:"Imperative (Order)", prompt:"Convert into Passive Voice:", q:"Open the door.", hi:"दरवाज़ा खोलो।", a:"Let the door be opened.", hint:"Let + Obj + be + V3" },
@@ -889,14 +798,13 @@ const BOARD_PYQ = [
   { cat:"H2E", lvl:"9-10", pyq:"Class 10 Board", tag:"Present Perfect Cont.", prompt:"Translate into English:", q:"वह दो घंटे से पढ़ रहा है।", hi:"", a:"He has been reading for two hours.", hint:"has/have been + V4 + for/since" },
   { cat:"H2E", lvl:"9-10", pyq:"Class 10 Board", tag:"Past Continuous", prompt:"Translate into English:", q:"जब मैं आया, वह सो रहा था।", hi:"", a:"When I came, he was sleeping.", hint:"When + V2, Sub + was/were + V4" },
   { cat:"H2E", lvl:"11-12", pyq:"Class 12 Board", tag:"Conditional", prompt:"Translate into English:", q:"यदि वह मेहनत करेगा, तो पास हो जाएगा।", hi:"", a:"If he works hard, he will pass.", hint:"If + Present Indef, Future Indef" },
-  { cat:"H2E", lvl:"11-12", pyq:"Class 12 Board", tag:"Passive Translation", prompt:"Translate into English:", q:"ईमानदारी सबसे अच्छी नीति है।", hi:"", a:"Honesty is the best policy.", hint:"Honesty is..." },
+  { cat:"H2E", lvl:"11-12", pyq:"Class 12 Board", tag:"Proverb", prompt:"Translate into English:", q:"ईमानदारी सबसे अच्छी नीति है।", hi:"", a:"Honesty is the best policy.", hint:"Honesty is..." },
   { cat:"E2E", lvl:"9-10", pyq:"Class 10 Board", tag:"→ Interrogative", prompt:"Change into Interrogative sentence:", q:"He reads a book daily.", hi:"क्या वह रोज़ एक किताब पढ़ता है?", a:"Does he read a book daily?", hint:"Does + Sub + V1 + Obj?" },
-  { cat:"E2E", lvl:"9-10", pyq:"Class 10 Board", tag:"→ Negative", q:"She wrote a letter.", prompt:"Change into Negative sentence:", hi:"उसने पत्र नहीं लिखा।", a:"She did not write a letter.", hint:"Sub + did not + V1 + Obj" },
+  { cat:"E2E", lvl:"9-10", pyq:"Class 10 Board", tag:"→ Negative", prompt:"Change into Negative sentence:", q:"She wrote a letter.", prompt:"Change into Negative sentence:", hi:"उसने पत्र नहीं लिखा।", a:"She did not write a letter.", hint:"Sub + did not + V1 + Obj" },
   { cat:"E2E", lvl:"11-12", pyq:"Class 12 Board", tag:"→ Past Perfect", prompt:"Change into Past Perfect Tense:", q:"They played cricket.", hi:"उन्होंने क्रिकेट खेला था।", a:"They had played cricket.", hint:"Sub + had + V3 + Obj" }
 ];
 BANK.push(...BOARD_PYQ);
 
-// Counts on Hub
 document.getElementById("splashTotalQ").textContent = BANK.length + "+";
 document.getElementById("hubTotalCount").textContent = BANK.length;
 document.getElementById("cntH2E").textContent = BANK.filter(x=>x.cat==="H2E").length + " Questions";
@@ -933,15 +841,10 @@ function saveState() {
   renderMistakes();
 }
 
-function saveLevel() {
-  const lvl = document.getElementById("classLevelSelect").value;
-  document.getElementById("gameLevelSelect").value = lvl;
-}
+function saveLevel() { document.getElementById("gameLevelSelect").value = document.getElementById("classLevelSelect").value; }
 function syncLevelFromGame() {
-  const lvl = document.getElementById("gameLevelSelect").value;
-  document.getElementById("classLevelSelect").value = lvl;
-  qCounter = 0;
-  nextQuestion();
+  document.getElementById("classLevelSelect").value = document.getElementById("gameLevelSelect").value;
+  qCounter = 0; nextQuestion();
 }
 
 function openCategory(cat, style) {
@@ -950,17 +853,10 @@ function openCategory(cat, style) {
   document.getElementById("categorySelect").value = cat;
   document.getElementById("styleSelect").value = style || "TYPE";
   document.getElementById("gameLevelSelect").value = document.getElementById("classLevelSelect").value;
-  updateGameTitle();
-  qCounter = 0;
-  nextQuestion();
+  updateGameTitle(); qCounter = 0; nextQuestion();
 }
 
-function onCategoryChange() {
-  updateGameTitle();
-  qCounter = 0;
-  nextQuestion();
-}
-
+function onCategoryChange() { updateGameTitle(); qCounter = 0; nextQuestion(); }
 function updateGameTitle() {
   const c = document.getElementById("categorySelect").value;
   const titles = {
@@ -977,11 +873,8 @@ function getPool() {
   const cat = document.getElementById("categorySelect").value;
   const lvl = document.getElementById("gameLevelSelect").value;
   let pool = BANK;
-  if (cat === "PYQ") {
-    pool = BANK.filter(x => !!x.pyq);
-  } else if (cat !== "ALL") {
-    pool = BANK.filter(x => x.cat === cat);
-  }
+  if (cat === "PYQ") pool = BANK.filter(x => !!x.pyq);
+  else if (cat !== "ALL") pool = BANK.filter(x => x.cat === cat);
   if (lvl !== "ALL") {
     const filtered = pool.filter(x => x.lvl === lvl);
     if (filtered.length > 0) pool = filtered;
@@ -993,8 +886,7 @@ function getPool() {
 function nextQuestion() {
   const pool = getPool();
   current = pool[Math.floor(Math.random() * pool.length)];
-  qCounter++;
-  answeredCurrent = false;
+  qCounter++; answeredCurrent = false;
   document.getElementById("qCounter").textContent = `Question #${qCounter}`;
   document.getElementById("qTag").textContent = `Rule: ${current.tag}`;
   document.getElementById("qClassBadge").textContent = `Class ${current.lvl}`;
@@ -1010,8 +902,7 @@ function nextQuestion() {
 
   document.getElementById("userInput").value = "";
   const fb = document.getElementById("feedback");
-  fb.style.display = "none";
-  fb.className = "feedback";
+  fb.style.display = "none"; fb.className = "feedback";
   renderCurrent();
 }
 
@@ -1034,8 +925,7 @@ function buildMCQ() {
   opts.sort(() => Math.random() - 0.5);
   opts.forEach(opt => {
     const b = document.createElement("button");
-    b.className = "mcq-btn";
-    b.textContent = opt;
+    b.className = "mcq-btn"; b.textContent = opt;
     b.onclick = () => checkMCQ(b, opt);
     grid.appendChild(b);
   });
@@ -1043,33 +933,27 @@ function buildMCQ() {
 
 function showFeedback(text, kind) {
   const fb = document.getElementById("feedback");
-  fb.className = "feedback " + kind;
-  fb.textContent = text;
-  fb.style.display = "block";
+  fb.className = "feedback " + kind; fb.textContent = text; fb.style.display = "block";
 }
 
 function recordResult(isOk, userText) {
   attemptCount++;
   if (isOk) {
-    correctCount++;
-    score += 10 + Math.min(streak * 2, 20);
-    streak++;
+    correctCount++; score += 10 + Math.min(streak * 2, 20); streak++;
     showFeedback(`Correct! ${current.a}`, "ok");
   } else {
     streak = 0;
     mistakes.unshift({ q: current.q, yours: userText || "(blank)", right: current.a, tag: current.tag });
     showFeedback(`Not quite. Expected: ${current.a}  |  Formula: ${current.hint}`, "err");
   }
-  saveState();
-  syncProgressToFirebase();
+  saveState(); syncProgressToFirebase();
 }
 
 function checkTyped() {
   if (!current || answeredCurrent) return;
   const userRaw = document.getElementById("userInput").value.trim();
   const isOk = norm(userRaw) === norm(current.a);
-  answeredCurrent = true;
-  recordResult(isOk, userRaw);
+  answeredCurrent = true; recordResult(isOk, userRaw);
 }
 
 function checkMCQ(btn, opt) {
@@ -1104,14 +988,11 @@ function toggleSpeed() {
   const btn = document.getElementById("speedBtn");
   const wrap = document.getElementById("timerWrap");
   if (speedTimer) { clearInterval(speedTimer); speedTimer = null; wrap.style.display = "none"; btn.textContent = "⏱️ 60s"; return; }
-  timeLeft = 60;
-  document.getElementById("timer").textContent = timeLeft;
-  wrap.style.display = "inline-flex";
-  btn.textContent = "⏹ Stop";
+  timeLeft = 60; document.getElementById("timer").textContent = timeLeft;
+  wrap.style.display = "inline-flex"; btn.textContent = "⏹ Stop";
   nextQuestion();
   speedTimer = setInterval(() => {
-    timeLeft--;
-    document.getElementById("timer").textContent = timeLeft;
+    timeLeft--; document.getElementById("timer").textContent = timeLeft;
     if (timeLeft <= 0) {
       clearInterval(speedTimer); speedTimer = null; btn.textContent = "⏱️ 60s";
       showFeedback(`Time's up! Score: ${score} | Correct: ${correctCount}/${attemptCount}`, "hint");
@@ -1158,8 +1039,7 @@ function backToAdminDash() {
 }
 function setAdminMsg(msg, isErr = false) {
   const el = document.getElementById("adminActionMsg");
-  el.style.color = isErr ? "#fca5a5" : "#86efac";
-  el.textContent = msg;
+  el.style.color = isErr ? "#fca5a5" : "#86efac"; el.textContent = msg;
 }
 async function adminAddStudent() {
   const name = document.getElementById("newStudentName").value.trim();
@@ -1173,8 +1053,7 @@ async function adminAddStudent() {
     if (!res.ok) throw new Error();
     document.getElementById("newStudentName").value = "";
     document.getElementById("newStudentCode").value = "";
-    setAdminMsg(`Saved: ${name} (${code})`);
-    loadAdminStudents();
+    setAdminMsg(`Saved: ${name} (${code})`); loadAdminStudents();
   } catch (e) { setAdminMsg("Save nahi ho paya.", true); }
 }
 async function loadAdminStudents() {
@@ -1182,8 +1061,7 @@ async function loadAdminStudents() {
   listEl.innerHTML = "<div style='font-size:0.85rem;color:#94a3b8;'>Loading...</div>";
   try {
     const res = await fetch(`${getBaseUrl()}/allowed_students.json`, { cache: "no-store" });
-    const data = await res.json();
-    cachedStudents = data || {};
+    const data = await res.json(); cachedStudents = data || {};
     if (!data) { document.getElementById("adminStudentCount").textContent = "0"; listEl.innerHTML = "No students."; return; }
     const keys = Object.keys(data).sort();
     document.getElementById("adminStudentCount").textContent = keys.length;
