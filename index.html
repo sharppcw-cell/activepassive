@@ -355,10 +355,20 @@
     .mcq-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); box-shadow: 0 4px 0 #059669; }
     .mcq-btn.wrong { background: var(--err-bg); border-color: var(--err-border); box-shadow: 0 4px 0 #dc2626; }
     .action-row { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
-    .feedback { margin-top: 12px; padding: 12px 14px; border: 2px solid var(--border); border-radius: 16px; display: none; font-weight: 700; font-size: 0.94rem; }
+    .feedback { margin-top: 12px; padding: 12px 14px; border: 2px solid var(--border); border-radius: 16px; display: none; font-weight: 700; font-size: 0.94rem; line-height: 1.5; }
     .feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); color: #065f46; }
     .feedback.err { background: var(--err-bg); border-color: var(--err-border); color: #991b1b; }
     .feedback.hint { background: var(--hint-bg); border-color: var(--hint-border); color: #713f12; }
+    .reason-box {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: #fff7ed;
+      border: 1.5px solid #fdba74;
+      color: #9a3412;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
     .mistakes-panel { margin-top: 18px; border-top: 2px dashed #e2e8f0; padding-top: 12px; }
     .mistake-item { font-size: 0.86rem; padding: 10px 12px; border: 1.5px solid #e2e8f0; border-radius: 14px; margin-bottom: 8px; background: #f8fafc; }
 
@@ -762,6 +772,81 @@ async function syncProgressToFirebase() {
   } catch (e) {}
 }
 
+/* ================= SMART ERROR EXPLAINER (Hindi Reason) ================= */
+function escapeHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function escapeJs(s){ return String(s).replace(/'/g,"\\'"); }
+
+function explainMistake(userRaw, expectedRaw, item) {
+  const u = norm(userRaw);
+  const e = norm(expectedRaw);
+  if (!u) return "आपने उत्तर बॉक्स खाली छोड़ दिया। सही उत्तर ऊपर दिया गया है।";
+
+  const uWords = u.split(" ").filter(Boolean);
+  const eWords = e.split(" ").filter(Boolean);
+  const extra = uWords.filter(w => !eWords.includes(w));
+  const missing = eWords.filter(w => !uWords.includes(w));
+
+  // 1. Extra 'the' before sports/games
+  const sports = ["cricket", "football", "hockey", "chess", "badminton", "tennis", "kabaddi"];
+  if (extra.includes("the") && eWords.some(w => sports.includes(w))) {
+    const sp = eWords.find(w => sports.includes(w));
+    return `खेलों के नाम (जैसे '${sp}') के साथ 'the' (article) नहीं लगाया जाता।`;
+  }
+  // 2. Extra 'the' / 'a' / 'an'
+  if (extra.includes("the") && !eWords.includes("the")) {
+    return `इस वाक्य में 'the' लगाने की ज़रूरत नहीं है (extra 'the' हटाएँ)।`;
+  }
+  if (missing.includes("the") && !uWords.includes("the")) {
+    return `इस वाक्य में विशेष वस्तु/नाम से पहले 'the' लगना ज़रूरी था।`;
+  }
+  if ((extra.includes("a") || extra.includes("an")) && !eWords.includes("a") && !eWords.includes("an")) {
+    return `यहाँ 'a/an' लगाने की ज़रूरत नहीं है।`;
+  }
+  if ((missing.includes("a") || missing.includes("an")) && !uWords.includes("a") && !uWords.includes("an")) {
+    return `एकवचन (singular) वस्तु से पहले 'a/an' लगाना ज़रूरी है।`;
+  }
+  // 3. Wrong article a vs an
+  if ((extra.includes("a") && missing.includes("an")) || (extra.includes("an") && missing.includes("a"))) {
+    return `स्वर की आवाज़ (vowel sound: a, e, i, o, u) से पहले 'an' और व्यंजन से पहले 'a' लगता है।`;
+  }
+  // 4. Helping verb mismatch (is/am/are vs was/were)
+  const preHv = ["is", "am", "are"];
+  const pastHv = ["was", "were"];
+  if (extra.some(w => preHv.includes(w)) && missing.some(w => pastHv.includes(w))) {
+    return `यह वाक्य Past (भूतकाल) का है, इसलिए is/am/are की जगह was/were लगेगा।`;
+  }
+  if (extra.some(w => pastHv.includes(w)) && missing.some(w => preHv.includes(w))) {
+    return `यह वाक्य Present (वर्तमान काल) का है, इसलिए was/were की जगह is/am/are लगेगा।`;
+  }
+  if (extra.includes("is") && missing.includes("are") || extra.includes("are") && missing.includes("is")) {
+    return `एकवचन (singular) के साथ 'is' और बहुवचन (plural) के साथ 'are' लगता है।`;
+  }
+  if (extra.includes("was") && missing.includes("were") || extra.includes("were") && missing.includes("was")) {
+    return `एकवचन (singular) के साथ 'was' और बहुवचन (plural) के साथ 'were' लगता है।`;
+  }
+  // 5. Passive 'being' / 'been' / 'by'
+  if (missing.includes("being") && item && item.cat === "AP") {
+    return `Continuous tense के Passive Voice में V3 से पहले 'being' लगाना ज़रूरी है।`;
+  }
+  if (missing.includes("been") && item && item.cat === "AP") {
+    return `Perfect tense के Passive Voice में V3 से पहले 'been' लगाना ज़रूरी है।`;
+  }
+  if (extra.includes("by") && item && item.cat === "AP" && !eWords.includes("by")) {
+    return `यहाँ 'by' नहीं लगेगा — कुछ क्रियाएँ (know → to, surprise → at, satisfy → with, contain → in) अपना अलग preposition लेती हैं या सामान्य कर्ता (someone/people) हटा दिया जाता है।`;
+  }
+  if (missing.includes("by") && item && item.cat === "AP") {
+    return `Passive Voice में कर्ता (object बनने के बाद) से पहले 'by' लगाना ज़रूरी है।`;
+  }
+  // 6. Negative 'not' or 'did/do/does'
+  if (missing.includes("not")) {
+    return `यह Negative वाक्य है, इसलिए सहायक क्रिया के बाद 'not' लगाना ज़रूरी है।`;
+  }
+  if (missing.includes("did") && item && item.tag && item.tag.includes("Past Indefinite")) {
+    return `Past Indefinite के Negative/Interrogative में 'did' के साथ हमेशा V1 (पहली फॉर्म) लगती है।`;
+  }
+  return `वाक्य के शब्द या क्रिया (verb form) फॉर्मूले से मैच नहीं हो रहे। ऊपर दिया गया फॉर्मूला देखकर मिलाएँ।`;
+}
+
 /* ================= 12 TENSES x 4 SENTENCE TYPES + ACCURATE HINDI ================= */
 const norm = s => s.toLowerCase().replace(/[.?!,'’"]/g, "").replace(/\s+/g, " ").trim();
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -1141,20 +1226,28 @@ function buildMCQ() {
   });
 }
 
-function showFeedback(text, kind) {
+function showFeedbackHtml(html, kind) {
   const fb = document.getElementById("feedback");
-  fb.className = "feedback " + kind; fb.textContent = text; fb.style.display = "block";
+  fb.className = "feedback " + kind;
+  fb.innerHTML = html;
+  fb.style.display = "block";
 }
 
 function recordResult(isOk, userText) {
   attemptCount++;
   if (isOk) {
     correctCount++; score += 10 + Math.min(streak * 2, 20); streak++;
-    showFeedback(`Correct! ${current.a}`, "ok");
+    showFeedbackHtml(`✅ Correct! <strong>${escapeHtml(current.a)}</strong>`, "ok");
   } else {
     streak = 0;
-    mistakes.unshift({ q: current.q, yours: userText || "(blank)", right: current.a, tag: current.tag });
-    showFeedback(`Not quite. Expected: ${current.a}  |  Formula: ${current.hint}`, "err");
+    const reason = explainMistake(userText, current.a, current);
+    mistakes.unshift({ q: current.q, yours: userText || "(blank)", right: current.a, tag: current.tag, reason });
+    showFeedbackHtml(
+      `❌ Galat! <strong>Sahi jawab:</strong> ${escapeHtml(current.a)}<br/>` +
+      `<strong>Formula:</strong> ${escapeHtml(current.hint)}` +
+      `<div class="reason-box">💡 <strong>Kyon? (Reason):</strong> ${escapeHtml(reason)}</div>`,
+      "err"
+    );
   }
   saveState(); syncProgressToFirebase();
 }
@@ -1178,8 +1271,8 @@ function checkMCQ(btn, opt) {
   recordResult(isOk, opt);
 }
 
-function showHint() { if (current) showFeedback(`Hint (${current.tag} - ${STYPE_LABELS[current.stype] || ""}): ${current.hint}`, "hint"); }
-function revealAnswer() { if (current) { answeredCurrent = true; showFeedback(`Answer: ${current.a}  |  Formula: ${current.hint}`, "hint"); } }
+function showHint() { if (current) showFeedbackHtml(`💡 Hint (${escapeHtml(current.tag)} - ${escapeHtml(STYPE_LABELS[current.stype] || "")}): ${escapeHtml(current.hint)}`, "hint"); }
+function revealAnswer() { if (current) { answeredCurrent = true; showFeedbackHtml(`👁 Answer: <strong>${escapeHtml(current.a)}</strong><br/>Formula: ${escapeHtml(current.hint)}`, "hint"); } }
 function resetScore() { score=0; streak=0; correctCount=0; attemptCount=0; saveState(); syncProgressToFirebase(); document.getElementById("progressModal").classList.remove("open"); }
 function clearMistakes() { mistakes=[]; saveState(); syncProgressToFirebase(); }
 
@@ -1190,7 +1283,7 @@ function renderMistakes() {
   if (mistakes.length === 0) { panel.style.display = "none"; return; }
   panel.style.display = "block";
   list.innerHTML = mistakes.slice(0, 8).map(m =>
-    `<div class="mistake-item"><strong>${m.tag}:</strong> ${m.q}<br/>Your: <em>${m.yours}</em> &rarr; Correct: <strong>${m.right}</strong></div>`
+    `<div class="mistake-item"><strong>${escapeHtml(m.tag)}:</strong> ${escapeHtml(m.q)}<br/>Your: <em>${escapeHtml(m.yours)}</em> &rarr; Correct: <strong>${escapeHtml(m.right)}</strong>${m.reason ? `<br/><span style="color:#b45309;font-size:0.82rem;">💡 ${escapeHtml(m.reason)}</span>` : ""}</div>`
   ).join("");
 }
 
@@ -1205,7 +1298,7 @@ function toggleSpeed() {
     timeLeft--; document.getElementById("timer").textContent = timeLeft;
     if (timeLeft <= 0) {
       clearInterval(speedTimer); speedTimer = null; btn.textContent = "⏱️ 60s";
-      showFeedback(`Time's up! Score: ${score} | Correct: ${correctCount}/${attemptCount}`, "hint");
+      showFeedbackHtml(`Time's up! Score: <strong>${score}</strong> | Correct: <strong>${correctCount}/${attemptCount}</strong>`, "hint");
     }
   }, 1000);
 }
@@ -1313,14 +1406,12 @@ function viewStudentProgress(code) {
       <div class="report-stat"><div class="val" style="font-size:0.9rem;color:#93c5fd;">${escapeHtml(p.lastMode||"-")}</div><div class="lbl">Last Mode</div></div>
     </div>
     <div style="font-weight:800;font-size:0.88rem;margin:10px 0 6px;">Recent Mistakes</div>
-    ${mArr.length ? mArr.map(m=>`<div class="report-mistake"><strong>${escapeHtml(m.tag)}:</strong> ${escapeHtml(m.q)}<br/>Your: ${escapeHtml(m.yours)} → <strong>${escapeHtml(m.right)}</strong></div>`).join("") : "<div class='st-meta'>No mistakes yet.</div>"}
+    ${mArr.length ? mArr.map(m=>`<div class="report-mistake"><strong>${escapeHtml(m.tag)}:</strong> ${escapeHtml(m.q)}<br/>Your: ${escapeHtml(m.yours)} → <strong>${escapeHtml(m.right)}</strong>${m.reason ? `<br/>💡 ${escapeHtml(m.reason)}` : ""}</div>`).join("") : "<div class='st-meta'>No mistakes yet.</div>"}
   `;
 }
 async function toggleStudentActive(code, st){ await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}/active.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(st)}); loadAdminStudents(); }
 async function resetStudentDevice(code){ await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}/deviceId.json`,{method:"DELETE"}); loadAdminStudents(); }
 async function deleteStudent(code){ if(!confirm(`Delete ${code}?`))return; await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}.json`,{method:"DELETE"}); loadAdminStudents(); }
-function escapeHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-function escapeJs(s){ return String(s).replace(/'/g,"\\'"); }
 
 saveState();
 </script>
