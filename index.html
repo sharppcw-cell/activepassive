@@ -251,6 +251,18 @@
       margin: 6px 0 4px;
       color: var(--text);
     }
+    .sentence-hi {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: #334155;
+      margin: 2px 0 0;
+      padding-left: 10px;
+      border-left: 3px solid #93c5fd;
+    }
+    body.bw .sentence-hi {
+      color: #000000 !important;
+      border-left-color: #000000 !important;
+    }
     .prompt-label {
       font-size: 0.9rem;
       color: var(--muted);
@@ -806,6 +818,7 @@
       </div>
       <div class="prompt-label">Convert into Passive Voice:</div>
       <div class="sentence" id="qText">Loading...</div>
+      <div class="sentence-hi" id="qHindi"></div>
     </div>
 
     <div class="answer-area" id="typeArea">
@@ -1014,7 +1027,6 @@ async function adminAddStudent() {
 
   setAdminMsg("Saving...");
   try {
-    // Use PATCH so existing deviceId / progress aren't wiped if updating
     const res = await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}.json`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -1168,65 +1180,113 @@ function replayIntro() {
 }
 
 /* =====================================================================
-   GAME ENGINE (1,943+ Curated Active -> Passive Questions)
+   GAME ENGINE WITH HINDI TRANSLATIONS (1,943+ Active -> Passive Qs)
    ===================================================================== */
 const norm = s => s.toLowerCase().replace(/[.?!,'’"]/g, "").replace(/\s+/g, " ").trim();
 
 const SUBS = [
-  { a: "He", p: "him", n: "s" },
-  { a: "She", p: "her", n: "s" },
-  { a: "Ram", p: "Ram", n: "s" },
-  { a: "Sita", p: "Sita", n: "s" },
-  { a: "I", p: "me", n: "i" },
-  { a: "We", p: "us", n: "p" },
-  { a: "They", p: "them", n: "p" },
-  { a: "The boy", p: "the boy", n: "s" },
-  { a: "The teacher", p: "the teacher", n: "s" }
+  { a: "He", p: "him", n: "s", hi: "वह", hiNe: "उसने", g: "m" },
+  { a: "She", p: "her", n: "s", hi: "वह", hiNe: "उसने", g: "f" },
+  { a: "Ram", p: "Ram", n: "s", hi: "राम", hiNe: "राम ने", g: "m" },
+  { a: "Sita", p: "Sita", n: "s", hi: "सीता", hiNe: "सीता ने", g: "f" },
+  { a: "I", p: "me", n: "i", hi: "मैं", hiNe: "मैंने", g: "i" },
+  { a: "We", p: "us", n: "p", hi: "हम", hiNe: "हमने", g: "p" },
+  { a: "They", p: "them", n: "p", hi: "वे", hiNe: "उन्होंने", g: "p" },
+  { a: "The boy", p: "the boy", n: "s", hi: "लड़का", hiNe: "लड़के ने", g: "m" },
+  { a: "The teacher", p: "the teacher", n: "s", hi: "शिक्षक", hiNe: "शिक्षक ने", g: "m" }
 ];
 
 const PAIRS = [
-  { v: { base:"write", s:"writes", past:"wrote", v3:"written", ing:"writing" }, objs: [
-    { o:"a letter", cap:"A letter", n:"s" },
-    { o:"the notes", cap:"The notes", n:"p" },
-    { o:"a story", cap:"A story", n:"s" }
-  ]},
-  { v: { base:"read", s:"reads", past:"read", v3:"read", ing:"reading" }, objs: [
-    { o:"a book", cap:"A book", n:"s" },
-    { o:"the newspapers", cap:"The newspapers", n:"p" },
-    { o:"this chapter", cap:"This chapter", n:"s" }
-  ]},
-  { v: { base:"clean", s:"cleans", past:"cleaned", v3:"cleaned", ing:"cleaning" }, objs: [
-    { o:"the room", cap:"The room", n:"s" },
-    { o:"the windows", cap:"The windows", n:"p" },
-    { o:"the table", cap:"The table", n:"s" }
-  ]},
-  { v: { base:"repair", s:"repairs", past:"repaired", v3:"repaired", ing:"repairing" }, objs: [
-    { o:"the car", cap:"The car", n:"s" },
-    { o:"the bicycles", cap:"The bicycles", n:"p" },
-    { o:"this laptop", cap:"This laptop", n:"s" }
-  ]},
-  { v: { base:"solve", s:"solves", past:"solved", v3:"solved", ing:"solving" }, objs: [
-    { o:"this sum", cap:"This sum", n:"s" },
-    { o:"the questions", cap:"The questions", n:"p" },
-    { o:"the puzzle", cap:"The puzzle", n:"s" }
-  ]},
-  { v: { base:"drink", s:"drinks", past:"drank", v3:"drunk", ing:"drinking" }, objs: [
-    { o:"hot milk", cap:"Hot milk", n:"s" },
-    { o:"cold water", cap:"Cold water", n:"s" }
-  ]},
-  { v: { base:"paint", s:"paints", past:"painted", v3:"painted", ing:"painting" }, objs: [
-    { o:"a picture", cap:"A picture", n:"s" },
-    { o:"the walls", cap:"The walls", n:"p" }
-  ]},
-  { v: { base:"open", s:"opens", past:"opened", v3:"opened", ing:"opening" }, objs: [
-    { o:"the door", cap:"The door", n:"s" },
-    { o:"the boxes", cap:"The boxes", n:"p" }
-  ]},
-  { v: { base:"buy", s:"buys", past:"bought", v3:"bought", ing:"buying" }, objs: [
-    { o:"a new car", cap:"A new car", n:"s" },
-    { o:"fresh apples", cap:"Fresh apples", n:"p" }
-  ]}
+  {
+    v: { base:"write", s:"writes", past:"wrote", v3:"written", ing:"writing", hiRoot:"लिख", hiV3:"लिखा" },
+    objs: [
+      { o:"a letter", cap:"A letter", n:"s", hi:"एक पत्र" },
+      { o:"the notes", cap:"The notes", n:"p", hi:"नोट्स" },
+      { o:"a story", cap:"A story", n:"s", hi:"एक कहानी" }
+    ]
+  },
+  {
+    v: { base:"read", s:"reads", past:"read", v3:"read", ing:"reading", hiRoot:"पढ़", hiV3:"पढ़ा" },
+    objs: [
+      { o:"a book", cap:"A book", n:"s", hi:"एक किताब" },
+      { o:"the newspapers", cap:"The newspapers", n:"p", hi:"अखबार" },
+      { o:"this chapter", cap:"This chapter", n:"s", hi:"यह अध्याय" }
+    ]
+  },
+  {
+    v: { base:"clean", s:"cleans", past:"cleaned", v3:"cleaned", ing:"cleaning", hiRoot:"साफ़ कर", hiV3:"साफ़ किया" },
+    objs: [
+      { o:"the room", cap:"The room", n:"s", hi:"कमरा" },
+      { o:"the windows", cap:"The windows", n:"p", hi:"खिड़कियाँ" },
+      { o:"the table", cap:"The table", n:"s", hi:"मेज़" }
+    ]
+  },
+  {
+    v: { base:"repair", s:"repairs", past:"repaired", v3:"repaired", ing:"repairing", hiRoot:"मरम्मत कर", hiV3:"मरम्मत की" },
+    objs: [
+      { o:"the car", cap:"The car", n:"s", hi:"कार की" },
+      { o:"the bicycles", cap:"The bicycles", n:"p", hi:"साइकिलों की" },
+      { o:"this laptop", cap:"This laptop", n:"s", hi:"इस लैपटॉप की" }
+    ]
+  },
+  {
+    v: { base:"solve", s:"solves", past:"solved", v3:"solved", ing:"solving", hiRoot:"हल कर", hiV3:"हल किया" },
+    objs: [
+      { o:"this sum", cap:"This sum", n:"s", hi:"यह सवाल" },
+      { o:"the questions", cap:"The questions", n:"p", hi:"प्रश्न" },
+      { o:"the puzzle", cap:"The puzzle", n:"s", hi:"पहेली" }
+    ]
+  },
+  {
+    v: { base:"drink", s:"drinks", past:"drank", v3:"drunk", ing:"drinking", hiRoot:"पी", hiV3:"पिया" },
+    objs: [
+      { o:"hot milk", cap:"Hot milk", n:"s", hi:"गर्म दूध" },
+      { o:"cold water", cap:"Cold water", n:"s", hi:"ठंडा पानी" }
+    ]
+  },
+  {
+    v: { base:"paint", s:"paints", past:"painted", v3:"painted", ing:"painting", hiRoot:"रंग", hiV3:"रंगा" },
+    objs: [
+      { o:"a picture", cap:"A picture", n:"s", hi:"एक चित्र" },
+      { o:"the walls", cap:"The walls", n:"p", hi:"दीवारें" }
+    ]
+  },
+  {
+    v: { base:"open", s:"opens", past:"opened", v3:"opened", ing:"opening", hiRoot:"खोल", hiV3:"खोला" },
+    objs: [
+      { o:"the door", cap:"The door", n:"s", hi:"दरवाज़ा" },
+      { o:"the boxes", cap:"The boxes", n:"p", hi:"डिब्बे" }
+    ]
+  },
+  {
+    v: { base:"buy", s:"buys", past:"bought", v3:"bought", ing:"buying", hiRoot:"खरीद", hiV3:"खरीदा" },
+    objs: [
+      { o:"a new car", cap:"A new car", n:"s", hi:"एक नई कार" },
+      { o:"fresh apples", cap:"Fresh apples", n:"p", hi:"ताज़े सेब" }
+    ]
+  }
 ];
+
+function hiEndTa(g) { return g === "f" ? "ती है।" : g === "i" ? "ता हूँ।" : g === "p" ? "ते हैं।" : "ता है।"; }
+function hiEndRaha(g) { return g === "f" ? "रही है।" : g === "i" ? "रहा हूँ।" : g === "p" ? "रहे हैं।" : "रहा है।"; }
+function hiEndRahaPast(g) { return g === "f" ? "रही थी।" : g === "p" ? "रहे थे।" : "रहा था।"; }
+function hiEndGa(g) { return g === "f" ? "एगी।" : g === "i" ? "ऊँगा।" : g === "p" ? "एँगे।" : "एगा।"; }
+function hiAuxHa() { return "है।"; }
+function hiModalWord(m) {
+  return { can:"सकता", could:"सकता था", should:"चाहिए", must:"ज़रूर चाहिए", may:"सकता", would:"चाहेगा" }[m] || m;
+}
+function hiTenseSentence(s, v, o, type) {
+  const r = v.hiRoot;
+  if (type === "PRE_IND") return `${s.hi} ${o.hi} ${r}${hiEndTa(s.g)}`;
+  if (type === "PRE_CON") return `${s.hi} ${o.hi} ${r} ${hiEndRaha(s.g)}`;
+  if (type === "PRE_PER") return `${s.hiNe} ${o.hi} ${v.hiV3} है।`;
+  if (type === "PAST_IND") return `${s.hiNe} ${o.hi} ${v.hiV3}।`;
+  if (type === "PAST_CON") return `${s.hi} ${o.hi} ${r} ${hiEndRahaPast(s.g)}`;
+  if (type === "PAST_PER") return `${s.hiNe} ${o.hi} ${v.hiV3} था।`;
+  if (type === "FUT_IND") return `${s.hi} ${o.hi} ${r}${hiEndGa(s.g)}`;
+  if (type === "FUT_PER") return `${s.hi} ${o.hi} ${v.hiV3} चुका होगा।`;
+  return "";
+}
 
 function hvPre(n) { return n === "s" ? "is" : n === "i" ? "am" : "are"; }
 function hvPast(n) { return n === "s" || n === "i" ? "was" : "were"; }
@@ -1245,14 +1305,14 @@ for (const s of SUBS) {
       const shallWill = "will";
       const sV1 = s.n === "s" ? v.s : v.base;
 
-      BANK.push({ cat:"TENSE", tag:"Present Indefinite", q:`${s.a} ${sV1} ${o.o}.`, a:`${o.cap} ${oPre} ${v.v3} by ${s.p}.`, hint:"Obj + is/am/are + V3 + by + Sub" });
-      BANK.push({ cat:"TENSE", tag:"Present Continuous", q:`${s.a} ${hvPre(s.n)} ${v.ing} ${o.o}.`, a:`${o.cap} ${oPre} being ${v.v3} by ${s.p}.`, hint:"Obj + is/am/are + being + V3 + by + Sub" });
-      BANK.push({ cat:"TENSE", tag:"Present Perfect", q:`${s.a} ${hvHas(s.n)} ${v.v3} ${o.o}.`, a:`${o.cap} ${oHas} been ${v.v3} by ${s.p}.`, hint:"Obj + has/have + been + V3 + by + Sub" });
-      BANK.push({ cat:"TENSE", tag:"Past Indefinite", q:`${s.a} ${v.past} ${o.o}.`, a:`${o.cap} ${oPast} ${v.v3} by ${s.p}.`, hint:"Obj + was/were + V3 + by + Sub" });
-      BANK.push({ cat:"TENSE", tag:"Past Continuous", q:`${s.a} ${hvPast(s.n)} ${v.ing} ${o.o}.`, a:`${o.cap} ${oPast} being ${v.v3} by ${s.p}.`, hint:"Obj + was/were + being + V3 + by + Sub" });
-      BANK.push({ cat:"TENSE", tag:"Past Perfect", q:`${s.a} had ${v.v3} ${o.o}.`, a:`${o.cap} had been ${v.v3} by ${s.p}.`, hint:"Obj + had been + V3 + by + Sub" });
-      BANK.push({ cat:"TENSE", tag:"Future Indefinite", q:`${s.a} ${shallWill} ${v.base} ${o.o}.`, a:`${o.cap} will be ${v.v3} by ${s.p}.`, hint:"Obj + will/shall be + V3 + by + Sub" });
-      BANK.push({ cat:"TENSE", tag:"Future Perfect", q:`${s.a} ${shallWill} have ${v.v3} ${o.o}.`, a:`${o.cap} will have been ${v.v3} by ${s.p}.`, hint:"Obj + will/shall have been + V3 + by + Sub" });
+      BANK.push({ cat:"TENSE", tag:"Present Indefinite", q:`${s.a} ${sV1} ${o.o}.`, hi: hiTenseSentence(s, v, o, "PRE_IND"), a:`${o.cap} ${oPre} ${v.v3} by ${s.p}.`, hint:"Obj + is/am/are + V3 + by + Sub" });
+      BANK.push({ cat:"TENSE", tag:"Present Continuous", q:`${s.a} ${hvPre(s.n)} ${v.ing} ${o.o}.`, hi: hiTenseSentence(s, v, o, "PRE_CON"), a:`${o.cap} ${oPre} being ${v.v3} by ${s.p}.`, hint:"Obj + is/am/are + being + V3 + by + Sub" });
+      BANK.push({ cat:"TENSE", tag:"Present Perfect", q:`${s.a} ${hvHas(s.n)} ${v.v3} ${o.o}.`, hi: hiTenseSentence(s, v, o, "PRE_PER"), a:`${o.cap} ${oHas} been ${v.v3} by ${s.p}.`, hint:"Obj + has/have + been + V3 + by + Sub" });
+      BANK.push({ cat:"TENSE", tag:"Past Indefinite", q:`${s.a} ${v.past} ${o.o}.`, hi: hiTenseSentence(s, v, o, "PAST_IND"), a:`${o.cap} ${oPast} ${v.v3} by ${s.p}.`, hint:"Obj + was/were + V3 + by + Sub" });
+      BANK.push({ cat:"TENSE", tag:"Past Continuous", q:`${s.a} ${hvPast(s.n)} ${v.ing} ${o.o}.`, hi: hiTenseSentence(s, v, o, "PAST_CON"), a:`${o.cap} ${oPast} being ${v.v3} by ${s.p}.`, hint:"Obj + was/were + being + V3 + by + Sub" });
+      BANK.push({ cat:"TENSE", tag:"Past Perfect", q:`${s.a} had ${v.v3} ${o.o}.`, hi: hiTenseSentence(s, v, o, "PAST_PER"), a:`${o.cap} had been ${v.v3} by ${s.p}.`, hint:"Obj + had been + V3 + by + Sub" });
+      BANK.push({ cat:"TENSE", tag:"Future Indefinite", q:`${s.a} ${shallWill} ${v.base} ${o.o}.`, hi: hiTenseSentence(s, v, o, "FUT_IND"), a:`${o.cap} will be ${v.v3} by ${s.p}.`, hint:"Obj + will/shall be + V3 + by + Sub" });
+      BANK.push({ cat:"TENSE", tag:"Future Perfect", q:`${s.a} ${shallWill} have ${v.v3} ${o.o}.`, hi: hiTenseSentence(s, v, o, "FUT_PER"), a:`${o.cap} will have been ${v.v3} by ${s.p}.`, hint:"Obj + will/shall have been + V3 + by + Sub" });
     }
   }
 }
@@ -1262,10 +1322,20 @@ for (const s of SUBS.slice(0, 6)) {
   for (const m of MODALS) {
     for (const p of PAIRS.slice(0, 5)) {
       const o = p.objs[0];
+      const hiModal = m === "can" || m === "may"
+        ? `${s.hi} ${o.hi} ${p.v.hiRoot} सकता है।`
+        : m === "could"
+          ? `${s.hi} ${o.hi} ${p.v.hiRoot} सकता था।`
+          : m === "should"
+            ? `${s.hi} को ${o.hi} ${p.v.hiRoot}ना चाहिए।`
+            : m === "must"
+              ? `${s.hi} को ${o.hi} अवश्य ${p.v.hiRoot}ना चाहिए।`
+              : `${s.hi} ${o.hi} ${p.v.hiRoot}ता होगा।`;
       BANK.push({
         cat: "MODAL",
         tag: `Modal (${m})`,
         q: `${s.a} ${m} ${p.v.base} ${o.o}.`,
+        hi: hiModal,
         a: `${o.cap} ${m} be ${p.v.v3} by ${s.p}.`,
         hint: `Obj + ${m} be + V3 + by + Sub`
       });
@@ -1282,6 +1352,7 @@ for (const s of SUBS.slice(0, 6)) {
       cat: "INTERROGATIVE",
       tag: "Interrogative (Do/Does)",
       q: `${doDoes(s.n)} ${s.a === "I" ? "I" : s.a.toLowerCase()} ${p.v.base} ${o.o}?`,
+      hi: `क्या ${s.hi} ${o.hi} ${p.v.hiRoot}${hiEndTa(s.g).replace("।", "?")}`,
       a: `${oPre} ${o.o} ${p.v.v3} by ${s.p}?`,
       hint: "Is/Am/Are + Obj + V3 + by + Sub?"
     });
@@ -1289,6 +1360,7 @@ for (const s of SUBS.slice(0, 6)) {
       cat: "INTERROGATIVE",
       tag: "Interrogative (Did)",
       q: `Did ${s.a === "I" ? "I" : s.a.toLowerCase()} ${p.v.base} ${o.o}?`,
+      hi: `क्या ${s.hiNe} ${o.hi} ${p.v.hiV3}?`,
       a: `${oPast} ${o.o} ${p.v.v3} by ${s.p}?`,
       hint: "Was/Were + Obj + V3 + by + Sub?"
     });
@@ -1301,58 +1373,59 @@ for (const p of PAIRS) {
     cat: "INTERROGATIVE",
     tag: "Interrogative (Who -> By whom)",
     q: `Who ${p.v.past} ${o.o}?`,
+    hi: `किसने ${o.hi} ${p.v.hiV3}?`,
     a: `By whom ${oPast} ${o.o} ${p.v.v3}?`,
     hint: "By whom + HV + Obj + V3?"
   });
 }
 
 const IMPERATIVES = [
-  { tag:"Imperative (Order)", q:"Open the door.", a:"Let the door be opened.", hint:"Let + Obj + be + V3" },
-  { tag:"Imperative (Order)", q:"Shut the windows.", a:"Let the windows be shut.", hint:"Let + Obj + be + V3" },
-  { tag:"Imperative (Order)", q:"Post this letter.", a:"Let this letter be posted.", hint:"Let + Obj + be + V3" },
-  { tag:"Imperative (Order)", q:"Call the doctor.", a:"Let the doctor be called.", hint:"Let + Obj + be + V3" },
-  { tag:"Imperative (Order)", q:"Clean the blackboard.", a:"Let the blackboard be cleaned.", hint:"Let + Obj + be + V3" },
-  { tag:"Imperative (Negative Order)", q:"Do not pluck flowers.", a:"Let flowers not be plucked.", hint:"Let + Obj + not be + V3" },
-  { tag:"Imperative (Negative Order)", q:"Do not waste time.", a:"Let time not be wasted.", hint:"Let + Obj + not be + V3" },
-  { tag:"Imperative (Negative Order)", q:"Do not touch it.", a:"Let it not be touched.", hint:"Let + Obj + not be + V3" },
-  { tag:"Imperative (Request)", q:"Please help me.", a:"You are requested to help me.", hint:"You are requested to + V1" },
-  { tag:"Imperative (Request)", q:"Please bring a glass of water.", a:"You are requested to bring a glass of water.", hint:"You are requested to + V1" },
-  { tag:"Imperative (Request)", q:"Kindly forgive my mistake.", a:"You are requested to forgive my mistake.", hint:"You are requested to + V1" },
-  { tag:"Imperative (Request)", q:"Please open the gate.", a:"You are requested to open the gate.", hint:"You are requested to + V1" },
-  { tag:"Imperative (Advice)", q:"Love your country.", a:"Your country should be loved.", hint:"Obj + should be + V3" },
-  { tag:"Imperative (Advice)", q:"Respect elders.", a:"Elders should be respected.", hint:"Obj + should be + V3" },
-  { tag:"Imperative (Advice)", q:"Help the poor.", a:"The poor should be helped.", hint:"Obj + should be + V3" },
-  { tag:"Imperative (Advice)", q:"Obey traffic rules.", a:"Traffic rules should be obeyed.", hint:"Obj + should be + V3" }
+  { tag:"Imperative (Order)", q:"Open the door.", hi:"दरवाज़ा खोलो।", a:"Let the door be opened.", hint:"Let + Obj + be + V3" },
+  { tag:"Imperative (Order)", q:"Shut the windows.", hi:"खिड़कियाँ बंद करो।", a:"Let the windows be shut.", hint:"Let + Obj + be + V3" },
+  { tag:"Imperative (Order)", q:"Post this letter.", hi:"यह पत्र डाक में डालो।", a:"Let this letter be posted.", hint:"Let + Obj + be + V3" },
+  { tag:"Imperative (Order)", q:"Call the doctor.", hi:"डॉक्टर को बुलाओ।", a:"Let the doctor be called.", hint:"Let + Obj + be + V3" },
+  { tag:"Imperative (Order)", q:"Clean the blackboard.", hi:"ब्लैकबोर्ड साफ़ करो।", a:"Let the blackboard be cleaned.", hint:"Let + Obj + be + V3" },
+  { tag:"Imperative (Negative Order)", q:"Do not pluck flowers.", hi:"फूल मत तोड़ो।", a:"Let flowers not be plucked.", hint:"Let + Obj + not be + V3" },
+  { tag:"Imperative (Negative Order)", q:"Do not waste time.", hi:"समय बर्बाद मत करो।", a:"Let time not be wasted.", hint:"Let + Obj + not be + V3" },
+  { tag:"Imperative (Negative Order)", q:"Do not touch it.", hi:"इसे मत छुओ।", a:"Let it not be touched.", hint:"Let + Obj + not be + V3" },
+  { tag:"Imperative (Request)", q:"Please help me.", hi:"कृपया मेरी मदद करें।", a:"You are requested to help me.", hint:"You are requested to + V1" },
+  { tag:"Imperative (Request)", q:"Please bring a glass of water.", hi:"कृपया एक गिलास पानी लाइए।", a:"You are requested to bring a glass of water.", hint:"You are requested to + V1" },
+  { tag:"Imperative (Request)", q:"Kindly forgive my mistake.", hi:"कृपया मेरी गलती माफ़ करें।", a:"You are requested to forgive my mistake.", hint:"You are requested to + V1" },
+  { tag:"Imperative (Request)", q:"Please open the gate.", hi:"कृपया गेट खोलें।", a:"You are requested to open the gate.", hint:"You are requested to + V1" },
+  { tag:"Imperative (Advice)", q:"Love your country.", hi:"अपने देश से प्रेम करो।", a:"Your country should be loved.", hint:"Obj + should be + V3" },
+  { tag:"Imperative (Advice)", q:"Respect elders.", hi:"बड़ों का सम्मान करो।", a:"Elders should be respected.", hint:"Obj + should be + V3" },
+  { tag:"Imperative (Advice)", q:"Help the poor.", hi:"गरीबों की मदद करो।", a:"The poor should be helped.", hint:"Obj + should be + V3" },
+  { tag:"Imperative (Advice)", q:"Obey traffic rules.", hi:"यातायात नियमों का पालन करो।", a:"Traffic rules should be obeyed.", hint:"Obj + should be + V3" }
 ];
 BANK.push(...IMPERATIVES.map(x => ({ cat:"IMPERATIVE", ...x })));
 
 const PREPS = [
-  { q:"I know him.", a:"He is known to me.", hint:"know -> known to" },
-  { q:"Everybody knows Mahatma Gandhi.", a:"Mahatma Gandhi is known to everybody.", hint:"know -> known to" },
-  { q:"Ram married Sita.", a:"Sita was married to Ram.", hint:"marry -> married to" },
-  { q:"Science interests me.", a:"I am interested in science.", hint:"interest -> interested in" },
-  { q:"Music interests Rohan.", a:"Rohan is interested in music.", hint:"interest -> interested in" },
-  { q:"This box contains books.", a:"Books are contained in this box.", hint:"contain -> contained in" },
-  { q:"This bottle contains milk.", a:"Milk is contained in this bottle.", hint:"contain -> contained in" },
-  { q:"His result surprised us.", a:"We were surprised at his result.", hint:"surprise -> surprised at" },
-  { q:"The news shocked everyone.", a:"Everyone was shocked at the news.", hint:"shock -> shocked at" },
-  { q:"Your work satisfied me.", a:"I was satisfied with your work.", hint:"satisfy -> satisfied with" },
-  { q:"His honesty pleased the teacher.", a:"The teacher was pleased with his honesty.", hint:"please -> pleased with" }
+  { q:"I know him.", hi:"मैं उसे जानता हूँ।", a:"He is known to me.", hint:"know -> known to" },
+  { q:"Everybody knows Mahatma Gandhi.", hi:"हर कोई महात्मा गांधी को जानता है।", a:"Mahatma Gandhi is known to everybody.", hint:"know -> known to" },
+  { q:"Ram married Sita.", hi:"राम ने सीता से शादी की।", a:"Sita was married to Ram.", hint:"marry -> married to" },
+  { q:"Science interests me.", hi:"विज्ञान में मेरी रुचि है।", a:"I am interested in science.", hint:"interest -> interested in" },
+  { q:"Music interests Rohan.", hi:"रोहन को संगीत में रुचि है।", a:"Rohan is interested in music.", hint:"interest -> interested in" },
+  { q:"This box contains books.", hi:"इस डिब्बे में किताबें हैं।", a:"Books are contained in this box.", hint:"contain -> contained in" },
+  { q:"This bottle contains milk.", hi:"इस बोतल में दूध है।", a:"Milk is contained in this bottle.", hint:"contain -> contained in" },
+  { q:"His result surprised us.", hi:"उसके परिणाम ने हमें चौंका दिया।", a:"We were surprised at his result.", hint:"surprise -> surprised at" },
+  { q:"The news shocked everyone.", hi:"इस खबर ने सबको झकझोर दिया।", a:"Everyone was shocked at the news.", hint:"shock -> shocked at" },
+  { q:"Your work satisfied me.", hi:"तुम्हारे काम ने मुझे संतुष्ट किया।", a:"I was satisfied with your work.", hint:"satisfy -> satisfied with" },
+  { q:"His honesty pleased the teacher.", hi:"उसकी ईमानदारी ने शिक्षक को खुश कर दिया।", a:"The teacher was pleased with his honesty.", hint:"please -> pleased with" }
 ];
 BANK.push(...PREPS.map(x => ({ cat:"PREPOSITION", tag:"Preposition Verb", ...x })));
 
 const SPECIAL = [
-  { tag:"No 'by' (General Agent)", q:"Someone stole my bicycle.", a:"My bicycle was stolen.", hint:"Drop 'by someone'" },
-  { tag:"No 'by' (General Agent)", q:"Someone has opened the door.", a:"The door has been opened.", hint:"Drop 'by someone'" },
-  { tag:"No 'by' (General Agent)", q:"The police arrested the thieves.", a:"The thieves were arrested.", hint:"Drop 'by the police'" },
-  { tag:"No 'by' (General Agent)", q:"People speak Hindi in North India.", a:"Hindi is spoken in North India.", hint:"Drop 'by people'" },
-  { tag:"No 'by' (General Agent)", q:"People praise him.", a:"He is praised.", hint:"Drop 'by people'" },
-  { tag:"No 'by' (General Agent)", q:"They are repairing the road.", a:"The road is being repaired.", hint:"Drop 'by them'" },
-  { tag:"Double Object", q:"Mother gave me a pen.", a:"I was given a pen by mother.", hint:"Indirect Obj + HV + V3 + Direct Obj + by + Sub" },
-  { tag:"Double Object", q:"She taught us English.", a:"We were taught English by her.", hint:"Obj1 + HV + V3 + Obj2 + by + Sub" },
-  { tag:"Infinitive (to + V1)", q:"He has to finish the work.", a:"The work has to be finished by him.", hint:"to + V1 -> to be + V3" },
-  { tag:"Infinitive (to + V1)", q:"The manager has to sign this file.", a:"This file has to be signed by the manager.", hint:"to + V1 -> to be + V3" },
-  { tag:"Going to", q:"We are going to buy a house.", a:"A house is going to be bought by us.", hint:"going to + V1 -> going to be + V3" }
+  { tag:"No 'by' (General Agent)", q:"Someone stole my bicycle.", hi:"किसी ने मेरी साइकिल चुरा ली।", a:"My bicycle was stolen.", hint:"Drop 'by someone'" },
+  { tag:"No 'by' (General Agent)", q:"Someone has opened the door.", hi:"किसी ने दरवाज़ा खोल दिया है।", a:"The door has been opened.", hint:"Drop 'by someone'" },
+  { tag:"No 'by' (General Agent)", q:"The police arrested the thieves.", hi:"पुलिस ने चोरों को गिरफ्तार कर लिया।", a:"The thieves were arrested.", hint:"Drop 'by the police'" },
+  { tag:"No 'by' (General Agent)", q:"People speak Hindi in North India.", hi:"उत्तर भारत में लोग हिंदी बोलते हैं।", a:"Hindi is spoken in North India.", hint:"Drop 'by people'" },
+  { tag:"No 'by' (General Agent)", q:"People praise him.", hi:"लोग उसकी प्रशंसा करते हैं।", a:"He is praised.", hint:"Drop 'by people'" },
+  { tag:"No 'by' (General Agent)", q:"They are repairing the road.", hi:"वे सड़क की मरम्मत कर रहे हैं।", a:"The road is being repaired.", hint:"Drop 'by them'" },
+  { tag:"Double Object", q:"Mother gave me a pen.", hi:"माँ ने मुझे एक पेन दिया।", a:"I was given a pen by mother.", hint:"Indirect Obj + HV + V3 + Direct Obj + by + Sub" },
+  { tag:"Double Object", q:"She taught us English.", hi:"उसने हमें अंग्रेज़ी पढ़ाई।", a:"We were taught English by her.", hint:"Obj1 + HV + V3 + Obj2 + by + Sub" },
+  { tag:"Infinitive (to + V1)", q:"He has to finish the work.", hi:"उसे काम पूरा करना है।", a:"The work has to be finished by him.", hint:"to + V1 -> to be + V3" },
+  { tag:"Infinitive (to + V1)", q:"The manager has to sign this file.", hi:"मैनेजर को इस फ़ाइल पर हस्ताक्षर करने हैं।", a:"This file has to be signed by the manager.", hint:"to + V1 -> to be + V3" },
+  { tag:"Going to", q:"We are going to buy a house.", hi:"हम एक घर खरीदने जा रहे हैं।", a:"A house is going to be bought by us.", hint:"going to + V1 -> going to be + V3" }
 ];
 BANK.push(...SPECIAL.map(x => ({ cat:"BYDROP", ...x })));
 
@@ -1400,6 +1473,7 @@ function nextQuestion() {
   void qBox.offsetWidth;
   qBox.classList.add("q-animate");
   document.getElementById("qText").textContent = current.q;
+  document.getElementById("qHindi").textContent = current.hi || "";
   document.getElementById("userInput").value = "";
   const fb = document.getElementById("feedback");
   fb.style.display = "none";
