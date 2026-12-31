@@ -217,6 +217,7 @@
     }
     .badge-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .rule-badge { background: #e0e7ff; color: #3730a3; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .stype-badge { background: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
     .pyq-badge { background: #fee2e2; color: #991b1b; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
     .cls-badge { background: #dcfce7; color: #166534; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
     .prompt-label { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
@@ -290,7 +291,7 @@
     <div class="splash-card">
       <div class="splash-badge">JD Coaching &bull; Interactive Lab</div>
       <h2 class="splash-title">Welcome to JD</h2>
-      <p class="splash-sub">English Learning Hub &bull; <span id="splashTotalQ">6000+</span> Questions<br/>Hindi &rarr; English | English &rarr; English | Active-Passive</p>
+      <p class="splash-sub">English Learning Hub &bull; <span id="splashTotalQ">20000+</span> Questions<br/>12 Tenses &times; 4 Types (Aff / Neg / Int / Int-Neg)</p>
       <div class="code-box">
         <label for="studentCodeInput">🔐 Student Access Code</label>
         <input type="text" id="studentCodeInput" class="code-input" placeholder="Enter Code" autocomplete="off" onkeydown="if(event.key==='Enter') verifyAndOpen()" />
@@ -340,7 +341,7 @@
           </div>
           <div class="hc-mid">
             <div class="hc-title">Hindi to English</div>
-            <div class="hc-sub">Tense</div>
+            <div class="hc-sub">12 Tenses (All 4 Types)</div>
             <div class="hc-count" id="cntH2E">0 Questions</div>
           </div>
           <div class="hc-arrow">➜</div>
@@ -353,7 +354,7 @@
           </div>
           <div class="hc-mid">
             <div class="hc-title">English to English</div>
-            <div class="hc-sub">Tense</div>
+            <div class="hc-sub">12 Tenses (All 4 Types)</div>
             <div class="hc-count" id="cntE2E">0 Questions</div>
           </div>
           <div class="hc-arrow">➜</div>
@@ -422,6 +423,16 @@
           </select>
         </label>
         <label>
+          <strong>Type:</strong>
+          <select id="stypeSelect" onchange="qCounter=0;nextQuestion();">
+            <option value="ALL">All (Aff/Neg/Int/Int-Neg)</option>
+            <option value="AFF">Affirmative</option>
+            <option value="NEG">Negative</option>
+            <option value="INT">Interrogative</option>
+            <option value="INTNEG">Interrogative Negative</option>
+          </select>
+        </label>
+        <label>
           <strong>Style:</strong>
           <select id="styleSelect" onchange="renderCurrent()">
             <option value="TYPE">Type Answer</option>
@@ -437,6 +448,7 @@
           <span id="qCounter">Question #1</span>
           <div class="badge-group">
             <span class="cls-badge" id="qClassBadge">Class 6–8</span>
+            <span class="stype-badge" id="qStypeBadge">Affirmative</span>
             <span class="pyq-badge" id="qPyqBadge" style="display:none;">Board PYQ</span>
             <span class="rule-badge" id="qTag">Rule</span>
           </div>
@@ -624,8 +636,10 @@ async function syncProgressToFirebase() {
   } catch (e) {}
 }
 
-/* ================= QUESTION LIBRARY WITH ACCURATE HINDI GRAMMAR ================= */
+/* ================= 12 TENSES x 4 SENTENCE TYPES + ACCURATE HINDI ================= */
 const norm = s => s.toLowerCase().replace(/[.?!,'’"]/g, "").replace(/\s+/g, " ").trim();
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const lowSub = a => a === "I" ? "I" : a.toLowerCase();
 
 const SUBS = [
   { a:"He", p:"him", n:"s", hi:"वह", hiNe:"उसने", g:"m", lvl:"1-5" },
@@ -640,8 +654,6 @@ const SUBS = [
   { a:"The doctor", p:"the doctor", n:"s", hi:"डॉक्टर", hiNe:"डॉक्टर ने", g:"m", lvl:"9-10" }
 ];
 
-// Each verb has proper past participle forms: ms (masculine singular), mp (masculine plural), fs (feminine singular), fp (feminine plural)
-// Each object has proper gender (og: "m" | "f") and number (on: "s" | "p") for exact Hindi "ने" agreement!
 const VERB_SETS = [
   { base:"write", s:"writes", past:"wrote", v3:"written", ing:"writing", hiR:"लिख", v3h:{ ms:"लिखा", mp:"लिखे", fs:"लिखी", fp:"लिखीं" }, lvl:"1-5", objs:[
     { o:"a letter", cap:"A letter", n:"s", hi:"एक पत्र", og:"m", on:"s" },
@@ -701,23 +713,76 @@ const VERB_SETS = [
 function hvPre(n){ return n==="s"?"is":n==="i"?"am":"are"; }
 function hvPast(n){ return (n==="s"||n==="i")?"was":"were"; }
 function hvHas(n){ return n==="s"?"has":"have"; }
-function hiTa(g){ return g==="f"?"ती है।":g==="i"?"ता हूँ।":g==="p"?"ते हैं।":"ता है।"; }
-function hiRaha(g){ return g==="f"?"रही है।":g==="i"?"रहा हूँ।":g==="p"?"रहे हैं।":"रहा है।"; }
-function hiRahaPast(g){ return g==="f"?"रही थी।":g==="p"?"रहे थे।":"रहा था।"; }
-function hiGa(g){ return g==="f"?"एगी।":g==="i"?"ऊँगा।":g==="p"?"एँगे।":"एगा।"; }
+function hiTa(g){ return g==="f"?"ती है":g==="i"?"ता हूँ":g==="p"?"ते हैं":"ता है"; }
+function hiRaha(g){ return g==="f"?"रही है":g==="i"?"रहा हूँ":g==="p"?"रहे हैं":"रहा है"; }
+function hiRahaPast(g){ return g==="f"?"रही थी":g==="p"?"रहे थे":"रहा था"; }
+function hiGa(g){ return g==="f"?"एगी":g==="i"?"ऊँगा":g==="p"?"एँगे":"एगा"; }
+function hiChukaHoga(g){ return g==="f"?"चुकी होगी":g==="i"?"चुका हूँगा":g==="p"?"चुके होंगे":"चुका होगा"; }
+function hiRahaHoga(g){ return g==="f"?"रही होगी":g==="i"?"रहा हूँगा":g==="p"?"रहे होंगे":"रहा होगा"; }
 
-// Exact Hindi gender/number agreement helper for "ने" sentences
 function getPerfVerb(v, o) {
   const key = (o.og === "f" ? "f" : "m") + (o.on === "p" ? "p" : "s");
   return v.v3h[key] || v.v3h.ms;
 }
-function getHai(o) { return o.on === "p" ? "हैं।" : "है।"; }
+function getHai(o) { return o.on === "p" ? "हैं" : "है"; }
 function getTha(o) {
-  if (o.og === "f") return o.on === "p" ? "थीं।" : "थी।";
-  return o.on === "p" ? "थे।" : "था।";
+  if (o.og === "f") return o.on === "p" ? "थीं" : "थी";
+  return o.on === "p" ? "थे" : "था";
 }
 
+const STYPE_LABELS = { AFF:"Affirmative", NEG:"Negative", INT:"Interrogative", INTNEG:"Int. Negative" };
 const BANK = [];
+
+function addTenseSet(s, v, o, lvl, tag, timeHi, timeEn, enForms, hiForms, hints, hasPassive, pForms, pHints) {
+  const types = ["AFF", "NEG", "INT", "INTNEG"];
+  for (const st of types) {
+    // Hindi -> English Tense
+    BANK.push({
+      cat:"H2E", lvl, stype:st, tag,
+      prompt:`Translate into English (${STYPE_LABELS[st]}):`,
+      q: hiForms[st], hi:"", a: enForms[st], hint: hints[st]
+    });
+  }
+  // English -> English Tense Conversions (Affirmative / Negative / Interrogative / Int-Neg)
+  BANK.push({
+    cat:"E2E", lvl, stype:"NEG", tag:`${tag} (→ Negative)`,
+    prompt:`Change into Negative (${tag}):`,
+    q: enForms.AFF, hi: hiForms.NEG, a: enForms.NEG, hint: hints.NEG
+  });
+  BANK.push({
+    cat:"E2E", lvl, stype:"INT", tag:`${tag} (→ Interrogative)`,
+    prompt:`Change into Interrogative (${tag}):`,
+    q: enForms.AFF, hi: hiForms.INT, a: enForms.INT, hint: hints.INT
+  });
+  BANK.push({
+    cat:"E2E", lvl, stype:"INTNEG", tag:`${tag} (→ Int. Negative)`,
+    prompt:`Change into Interrogative Negative (${tag}):`,
+    q: enForms.AFF, hi: hiForms.INTNEG, a: enForms.INTNEG, hint: hints.INTNEG
+  });
+  // Active -> Passive (only for the 8 passive tenses)
+  if (hasPassive && pForms) {
+    BANK.push({
+      cat:"AP", lvl, stype:"AFF", tag,
+      prompt:"Convert into Passive Voice:",
+      q: enForms.AFF, hi: hiForms.AFF, a: pForms.AFF, hint: pHints.AFF
+    });
+    BANK.push({
+      cat:"AP", lvl, stype:"NEG", tag,
+      prompt:"Convert into Passive Voice (Negative):",
+      q: enForms.NEG, hi: hiForms.NEG, a: pForms.NEG, hint: pHints.NEG
+    });
+    BANK.push({
+      cat:"AP", lvl, stype:"INT", tag,
+      prompt:"Convert into Passive Voice (Interrogative):",
+      q: enForms.INT, hi: hiForms.INT, a: pForms.INT, hint: pHints.INT
+    });
+    BANK.push({
+      cat:"AP", lvl, stype:"INTNEG", tag,
+      prompt:"Convert into Passive Voice (Int. Negative):",
+      q: enForms.INTNEG, hi: hiForms.INTNEG, a: pForms.INTNEG, hint: pHints.INTNEG
+    });
+  }
+}
 
 for (const s of SUBS) {
   for (const v of VERB_SETS) {
@@ -726,82 +791,153 @@ for (const s of SUBS) {
       const oPast = o.n==="s"?"was":"were";
       const oHas = o.n==="s"?"has":"have";
       const sV1 = s.n==="s"?v.s:v.base;
+      const doW = s.n==="s"?"does":"do";
+      const preHv = hvPre(s.n);
+      const pastHv = hvPast(s.n);
+      const hasHv = hvHas(s.n);
+      const ls = lowSub(s.a);
       const lvl = (v.lvl==="9-10"||s.lvl==="9-10") ? "9-10" : (v.lvl==="6-8"||s.lvl==="6-8") ? "6-8" : "1-5";
 
-      const preInd = `${s.a} ${sV1} ${o.o}.`;
-      const preCon = `${s.a} ${hvPre(s.n)} ${v.ing} ${o.o}.`;
-      const prePer = `${s.a} ${hvHas(s.n)} ${v.v3} ${o.o}.`;
-      const pastInd = `${s.a} ${v.past} ${o.o}.`;
-      const pastCon = `${s.a} ${hvPast(s.n)} ${v.ing} ${o.o}.`;
-      const pastPer = `${s.a} had ${v.v3} ${o.o}.`;
-      const futInd = `${s.a} will ${v.base} ${o.o}.`;
-      const futPer = `${s.a} will have ${v.v3} ${o.o}.`;
-
       const pv = getPerfVerb(v, o);
-      const hiHai = v.noObjKi ? "है।" : getHai(o);
-      const hiTha = v.noObjKi ? "थी।" : getTha(o);
-      const objBase = v.noObjKi ? `${o.hi} की` : o.hi;
+      const hiHai = v.noObjKi ? "है" : getHai(o);
+      const hiTha = v.noObjKi ? "थी" : getTha(o);
+      const objB = v.noObjKi ? `${o.hi} की` : o.hi;
 
-      const hiPI = `${s.hi} ${objBase} ${v.hiR}${hiTa(s.g)}`;
-      const hiPC = `${s.hi} ${objBase} ${v.hiR} ${hiRaha(s.g)}`;
-      const hiPP = `${s.hiNe} ${o.hi} ${pv} ${hiHai}`;
-      const hiPaI = `${s.hiNe} ${o.hi} ${pv}।`;
-      const hiPaC = `${s.hi} ${objBase} ${v.hiR} ${hiRahaPast(s.g)}`;
-      const hiPaP = `${s.hiNe} ${o.hi} ${pv} ${hiTha}`;
-      const hiFI = `${s.hi} ${objBase} ${v.hiR}${hiGa(s.g)}`;
-      const hiFP = `${s.hi} ${objBase} ${v.hiR} चुका होगा।`;
+      // 1. Present Indefinite
+      addTenseSet(s, v, o, lvl, "Present Indefinite", "", "",
+        { AFF:`${s.a} ${sV1} ${o.o}.`, NEG:`${s.a} ${doW} not ${v.base} ${o.o}.`, INT:`${cap(doW)} ${ls} ${v.base} ${o.o}?`, INTNEG:`${cap(doW)} ${ls} not ${v.base} ${o.o}?` },
+        { AFF:`${s.hi} ${objB} ${v.hiR}${hiTa(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR}${hiTa(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR}${hiTa(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR}${hiTa(s.g)}?` },
+        { AFF:"Sub + V1(s/es) + Obj", NEG:"Sub + do/does not + V1 + Obj", INT:"Do/Does + Sub + V1 + Obj?", INTNEG:"Do/Does + Sub + not + V1 + Obj?" },
+        true,
+        { AFF:`${o.cap} ${oPre} ${v.v3} by ${s.p}.`, NEG:`${o.cap} ${oPre} not ${v.v3} by ${s.p}.`, INT:`${cap(oPre)} ${o.o} ${v.v3} by ${s.p}?`, INTNEG:`${cap(oPre)} ${o.o} not ${v.v3} by ${s.p}?` },
+        { AFF:"Obj + is/am/are + V3 + by + Sub", NEG:"Obj + is/am/are + not + V3 + by + Sub", INT:"Is/Am/Are + Obj + V3 + by + Sub?", INTNEG:"Is/Am/Are + Obj + not + V3 + by + Sub?" }
+      );
 
-      // Active -> Passive
-      BANK.push({ cat:"AP", lvl, tag:"Present Indefinite", prompt:"Convert into Passive Voice:", q:preInd, hi:hiPI, a:`${o.cap} ${oPre} ${v.v3} by ${s.p}.`, hint:"Obj + is/am/are + V3 + by + Sub" });
-      BANK.push({ cat:"AP", lvl, tag:"Present Continuous", prompt:"Convert into Passive Voice:", q:preCon, hi:hiPC, a:`${o.cap} ${oPre} being ${v.v3} by ${s.p}.`, hint:"Obj + is/am/are + being + V3 + by + Sub" });
-      BANK.push({ cat:"AP", lvl, tag:"Present Perfect", prompt:"Convert into Passive Voice:", q:prePer, hi:hiPP, a:`${o.cap} ${oHas} been ${v.v3} by ${s.p}.`, hint:"Obj + has/have + been + V3 + by + Sub" });
-      BANK.push({ cat:"AP", lvl, tag:"Past Indefinite", prompt:"Convert into Passive Voice:", q:pastInd, hi:hiPaI, a:`${o.cap} ${oPast} ${v.v3} by ${s.p}.`, hint:"Obj + was/were + V3 + by + Sub" });
-      BANK.push({ cat:"AP", lvl, tag:"Past Continuous", prompt:"Convert into Passive Voice:", q:pastCon, hi:hiPaC, a:`${o.cap} ${oPast} being ${v.v3} by ${s.p}.`, hint:"Obj + was/were + being + V3 + by + Sub" });
-      BANK.push({ cat:"AP", lvl, tag:"Past Perfect", prompt:"Convert into Passive Voice:", q:pastPer, hi:hiPaP, a:`${o.cap} had been ${v.v3} by ${s.p}.`, hint:"Obj + had been + V3 + by + Sub" });
-      BANK.push({ cat:"AP", lvl, tag:"Future Indefinite", prompt:"Convert into Passive Voice:", q:futInd, hi:hiFI, a:`${o.cap} will be ${v.v3} by ${s.p}.`, hint:"Obj + will be + V3 + by + Sub" });
-      BANK.push({ cat:"AP", lvl:"11-12", tag:"Future Perfect", prompt:"Convert into Passive Voice:", q:futPer, hi:hiFP, a:`${o.cap} will have been ${v.v3} by ${s.p}.`, hint:"Obj + will have been + V3 + by + Sub" });
+      // 2. Present Continuous
+      addTenseSet(s, v, o, lvl, "Present Continuous", "", "",
+        { AFF:`${s.a} ${preHv} ${v.ing} ${o.o}.`, NEG:`${s.a} ${preHv} not ${v.ing} ${o.o}.`, INT:`${cap(preHv)} ${ls} ${v.ing} ${o.o}?`, INTNEG:`${cap(preHv)} ${ls} not ${v.ing} ${o.o}?` },
+        { AFF:`${s.hi} ${objB} ${v.hiR} ${hiRaha(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR} ${hiRaha(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR} ${hiRaha(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR} ${hiRaha(s.g)}?` },
+        { AFF:"Sub + is/am/are + V4 + Obj", NEG:"Sub + is/am/are + not + V4 + Obj", INT:"Is/Am/Are + Sub + V4 + Obj?", INTNEG:"Is/Am/Are + Sub + not + V4 + Obj?" },
+        true,
+        { AFF:`${o.cap} ${oPre} being ${v.v3} by ${s.p}.`, NEG:`${o.cap} ${oPre} not being ${v.v3} by ${s.p}.`, INT:`${cap(oPre)} ${o.o} being ${v.v3} by ${s.p}?`, INTNEG:`${cap(oPre)} ${o.o} not being ${v.v3} by ${s.p}?` },
+        { AFF:"Obj + is/am/are + being + V3 + by + Sub", NEG:"Obj + is/am/are + not being + V3 + by + Sub", INT:"Is/Am/Are + Obj + being + V3 + by + Sub?", INTNEG:"Is/Am/Are + Obj + not being + V3 + by + Sub?" }
+      );
 
-      // Hindi -> English Tense
-      BANK.push({ cat:"H2E", lvl, tag:"Present Indefinite", prompt:"Translate into English:", q:hiPI, hi:"", a:preInd, hint:"Sub + V1(s/es) + Obj" });
-      BANK.push({ cat:"H2E", lvl, tag:"Present Continuous", prompt:"Translate into English:", q:hiPC, hi:"", a:preCon, hint:"Sub + is/am/are + V4(ing) + Obj" });
-      BANK.push({ cat:"H2E", lvl, tag:"Present Perfect", prompt:"Translate into English:", q:hiPP, hi:"", a:prePer, hint:"Sub + has/have + V3 + Obj" });
-      BANK.push({ cat:"H2E", lvl, tag:"Past Indefinite", prompt:"Translate into English:", q:hiPaI, hi:"", a:pastInd, hint:"Sub + V2 + Obj" });
-      BANK.push({ cat:"H2E", lvl, tag:"Past Continuous", prompt:"Translate into English:", q:hiPaC, hi:"", a:pastCon, hint:"Sub + was/were + V4(ing) + Obj" });
-      BANK.push({ cat:"H2E", lvl:"9-10", tag:"Past Perfect", prompt:"Translate into English:", q:hiPaP, hi:"", a:pastPer, hint:"Sub + had + V3 + Obj" });
-      BANK.push({ cat:"H2E", lvl, tag:"Future Indefinite", prompt:"Translate into English:", q:hiFI, hi:"", a:futInd, hint:"Sub + will + V1 + Obj" });
-      BANK.push({ cat:"H2E", lvl:"11-12", tag:"Future Perfect", prompt:"Translate into English:", q:hiFP, hi:"", a:futPer, hint:"Sub + will have + V3 + Obj" });
+      // 3. Present Perfect
+      addTenseSet(s, v, o, lvl, "Present Perfect", "", "",
+        { AFF:`${s.a} ${hasHv} ${v.v3} ${o.o}.`, NEG:`${s.a} ${hasHv} not ${v.v3} ${o.o}.`, INT:`${cap(hasHv)} ${ls} ${v.v3} ${o.o}?`, INTNEG:`${cap(hasHv)} ${ls} not ${v.v3} ${o.o}?` },
+        { AFF:`${s.hiNe} ${o.hi} ${pv} ${hiHai}।`, NEG:`${s.hiNe} ${o.hi} नहीं ${pv} ${hiHai}।`, INT:`क्या ${s.hiNe} ${o.hi} ${pv} ${hiHai}?`, INTNEG:`क्या ${s.hiNe} ${o.hi} नहीं ${pv} ${hiHai}?` },
+        { AFF:"Sub + has/have + V3 + Obj", NEG:"Sub + has/have + not + V3 + Obj", INT:"Has/Have + Sub + V3 + Obj?", INTNEG:"Has/Have + Sub + not + V3 + Obj?" },
+        true,
+        { AFF:`${o.cap} ${oHas} been ${v.v3} by ${s.p}.`, NEG:`${o.cap} ${oHas} not been ${v.v3} by ${s.p}.`, INT:`${cap(oHas)} ${o.o} been ${v.v3} by ${s.p}?`, INTNEG:`${cap(oHas)} ${o.o} not been ${v.v3} by ${s.p}?` },
+        { AFF:"Obj + has/have + been + V3 + by + Sub", NEG:"Obj + has/have + not been + V3 + by + Sub", INT:"Has/Have + Obj + been + V3 + by + Sub?", INTNEG:"Has/Have + Obj + not been + V3 + by + Sub?" }
+      );
 
-      // English -> English Tense
-      BANK.push({ cat:"E2E", lvl, tag:"→ Present Continuous", prompt:"Change into Present Continuous Tense:", q:preInd, hi:hiPC, a:preCon, hint:"Sub + is/am/are + V4(ing) + Obj" });
-      BANK.push({ cat:"E2E", lvl, tag:"→ Past Indefinite", prompt:"Change into Past Indefinite Tense:", q:preInd, hi:hiPaI, a:pastInd, hint:"Sub + V2 + Obj" });
-      BANK.push({ cat:"E2E", lvl, tag:"→ Future Indefinite", prompt:"Change into Future Indefinite Tense:", q:preInd, hi:hiFI, a:futInd, hint:"Sub + will + V1 + Obj" });
-      BANK.push({ cat:"E2E", lvl:"6-8", tag:"→ Present Perfect", prompt:"Change into Present Perfect Tense:", q:pastInd, hi:hiPP, a:prePer, hint:"Sub + has/have + V3 + Obj" });
-      BANK.push({ cat:"E2E", lvl:"9-10", tag:"→ Past Continuous", prompt:"Change into Past Continuous Tense:", q:preCon, hi:hiPaC, a:pastCon, hint:"Sub + was/were + V4(ing) + Obj" });
-      BANK.push({ cat:"E2E", lvl:"11-12", tag:"→ Past Perfect", prompt:"Change into Past Perfect Tense:", q:pastInd, hi:hiPaP, a:pastPer, hint:"Sub + had + V3 + Obj" });
+      // 4. Present Perfect Continuous (Active only, no Passive)
+      addTenseSet(s, v, o, "9-10", "Present Perfect Continuous", "दो घंटे से", "for two hours",
+        { AFF:`${s.a} ${hasHv} been ${v.ing} ${o.o} for two hours.`, NEG:`${s.a} ${hasHv} not been ${v.ing} ${o.o} for two hours.`, INT:`${cap(hasHv)} ${ls} been ${v.ing} ${o.o} for two hours?`, INTNEG:`${cap(hasHv)} ${ls} not been ${v.ing} ${o.o} for two hours?` },
+        { AFF:`${s.hi} दो घंटे से ${objB} ${v.hiR} ${hiRaha(s.g)}।`, NEG:`${s.hi} दो घंटे से ${objB} नहीं ${v.hiR} ${hiRaha(s.g)}।`, INT:`क्या ${s.hi} दो घंटे से ${objB} ${v.hiR} ${hiRaha(s.g)}?`, INTNEG:`क्या ${s.hi} दो घंटे से ${objB} नहीं ${v.hiR} ${hiRaha(s.g)}?` },
+        { AFF:"Sub + has/have been + V4 + Obj + since/for + time", NEG:"Sub + has/have not been + V4 + Obj + since/for + time", INT:"Has/Have + Sub + been + V4 + Obj + since/for + time?", INTNEG:"Has/Have + Sub + not been + V4 + Obj + since/for + time?" },
+        false
+      );
+
+      // 5. Past Indefinite
+      addTenseSet(s, v, o, lvl, "Past Indefinite", "", "",
+        { AFF:`${s.a} ${v.past} ${o.o}.`, NEG:`${s.a} did not ${v.base} ${o.o}.`, INT:`Did ${ls} ${v.base} ${o.o}?`, INTNEG:`Did ${ls} not ${v.base} ${o.o}?` },
+        { AFF:`${s.hiNe} ${o.hi} ${pv}।`, NEG:`${s.hiNe} ${o.hi} नहीं ${pv}।`, INT:`क्या ${s.hiNe} ${o.hi} ${pv}?`, INTNEG:`क्या ${s.hiNe} ${o.hi} नहीं ${pv}?` },
+        { AFF:"Sub + V2 + Obj", NEG:"Sub + did not + V1 + Obj", INT:"Did + Sub + V1 + Obj?", INTNEG:"Did + Sub + not + V1 + Obj?" },
+        true,
+        { AFF:`${o.cap} ${oPast} ${v.v3} by ${s.p}.`, NEG:`${o.cap} ${oPast} not ${v.v3} by ${s.p}.`, INT:`${cap(oPast)} ${o.o} ${v.v3} by ${s.p}?`, INTNEG:`${cap(oPast)} ${o.o} not ${v.v3} by ${s.p}?` },
+        { AFF:"Obj + was/were + V3 + by + Sub", NEG:"Obj + was/were + not + V3 + by + Sub", INT:"Was/Were + Obj + V3 + by + Sub?", INTNEG:"Was/Were + Obj + not + V3 + by + Sub?" }
+      );
+
+      // 6. Past Continuous
+      addTenseSet(s, v, o, lvl, "Past Continuous", "", "",
+        { AFF:`${s.a} ${pastHv} ${v.ing} ${o.o}.`, NEG:`${s.a} ${pastHv} not ${v.ing} ${o.o}.`, INT:`${cap(pastHv)} ${ls} ${v.ing} ${o.o}?`, INTNEG:`${cap(pastHv)} ${ls} not ${v.ing} ${o.o}?` },
+        { AFF:`${s.hi} ${objB} ${v.hiR} ${hiRahaPast(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR} ${hiRahaPast(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR} ${hiRahaPast(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR} ${hiRahaPast(s.g)}?` },
+        { AFF:"Sub + was/were + V4 + Obj", NEG:"Sub + was/were + not + V4 + Obj", INT:"Was/Were + Sub + V4 + Obj?", INTNEG:"Was/Were + Sub + not + V4 + Obj?" },
+        true,
+        { AFF:`${o.cap} ${oPast} being ${v.v3} by ${s.p}.`, NEG:`${o.cap} ${oPast} not being ${v.v3} by ${s.p}.`, INT:`${cap(oPast)} ${o.o} being ${v.v3} by ${s.p}?`, INTNEG:`${cap(oPast)} ${o.o} not being ${v.v3} by ${s.p}?` },
+        { AFF:"Obj + was/were + being + V3 + by + Sub", NEG:"Obj + was/were + not being + V3 + by + Sub", INT:"Was/Were + Obj + being + V3 + by + Sub?", INTNEG:"Was/Were + Obj + not being + V3 + by + Sub?" }
+      );
+
+      // 7. Past Perfect
+      addTenseSet(s, v, o, "9-10", "Past Perfect", "", "",
+        { AFF:`${s.a} had ${v.v3} ${o.o}.`, NEG:`${s.a} had not ${v.v3} ${o.o}.`, INT:`Had ${ls} ${v.v3} ${o.o}?`, INTNEG:`Had ${ls} not ${v.v3} ${o.o}?` },
+        { AFF:`${s.hiNe} ${o.hi} ${pv} ${hiTha}।`, NEG:`${s.hiNe} ${o.hi} नहीं ${pv} ${hiTha}।`, INT:`क्या ${s.hiNe} ${o.hi} ${pv} ${hiTha}?`, INTNEG:`क्या ${s.hiNe} ${o.hi} नहीं ${pv} ${hiTha}?` },
+        { AFF:"Sub + had + V3 + Obj", NEG:"Sub + had not + V3 + Obj", INT:"Had + Sub + V3 + Obj?", INTNEG:"Had + Sub + not + V3 + Obj?" },
+        true,
+        { AFF:`${o.cap} had been ${v.v3} by ${s.p}.`, NEG:`${o.cap} had not been ${v.v3} by ${s.p}.`, INT:`Had ${o.o} been ${v.v3} by ${s.p}?`, INTNEG:`Had ${o.o} not been ${v.v3} by ${s.p}?` },
+        { AFF:"Obj + had been + V3 + by + Sub", NEG:"Obj + had not been + V3 + by + Sub", INT:"Had + Obj + been + V3 + by + Sub?", INTNEG:"Had + Obj + not been + V3 + by + Sub?" }
+      );
+
+      // 8. Past Perfect Continuous (Active only, no Passive)
+      addTenseSet(s, v, o, "11-12", "Past Perfect Continuous", "सुबह से", "since morning",
+        { AFF:`${s.a} had been ${v.ing} ${o.o} since morning.`, NEG:`${s.a} had not been ${v.ing} ${o.o} since morning.`, INT:`Had ${ls} been ${v.ing} ${o.o} since morning?`, INTNEG:`Had ${ls} not been ${v.ing} ${o.o} since morning?` },
+        { AFF:`${s.hi} सुबह से ${objB} ${v.hiR} ${hiRahaPast(s.g)}।`, NEG:`${s.hi} सुबह से ${objB} नहीं ${v.hiR} ${hiRahaPast(s.g)}।`, INT:`क्या ${s.hi} सुबह से ${objB} ${v.hiR} ${hiRahaPast(s.g)}?`, INTNEG:`क्या ${s.hi} सुबह से ${objB} नहीं ${v.hiR} ${hiRahaPast(s.g)}?` },
+        { AFF:"Sub + had been + V4 + Obj + since/for + time", NEG:"Sub + had not been + V4 + Obj + since/for + time", INT:"Had + Sub + been + V4 + Obj + since/for + time?", INTNEG:"Had + Sub + not been + V4 + Obj + since/for + time?" },
+        false
+      );
+
+      // 9. Future Indefinite
+      addTenseSet(s, v, o, lvl, "Future Indefinite", "", "",
+        { AFF:`${s.a} will ${v.base} ${o.o}.`, NEG:`${s.a} will not ${v.base} ${o.o}.`, INT:`Will ${ls} ${v.base} ${o.o}?`, INTNEG:`Will ${ls} not ${v.base} ${o.o}?` },
+        { AFF:`${s.hi} ${objB} ${v.hiR}${hiGa(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR}${hiGa(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR}${hiGa(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR}${hiGa(s.g)}?` },
+        { AFF:"Sub + will + V1 + Obj", NEG:"Sub + will not + V1 + Obj", INT:"Will + Sub + V1 + Obj?", INTNEG:"Will + Sub + not + V1 + Obj?" },
+        true,
+        { AFF:`${o.cap} will be ${v.v3} by ${s.p}.`, NEG:`${o.cap} will not be ${v.v3} by ${s.p}.`, INT:`Will ${o.o} be ${v.v3} by ${s.p}?`, INTNEG:`Will ${o.o} not be ${v.v3} by ${s.p}?` },
+        { AFF:"Obj + will be + V3 + by + Sub", NEG:"Obj + will not be + V3 + by + Sub", INT:"Will + Obj + be + V3 + by + Sub?", INTNEG:"Will + Obj + not be + V3 + by + Sub?" }
+      );
+
+      // 10. Future Continuous (Active only, no Passive)
+      addTenseSet(s, v, o, "9-10", "Future Continuous", "", "",
+        { AFF:`${s.a} will be ${v.ing} ${o.o}.`, NEG:`${s.a} will not be ${v.ing} ${o.o}.`, INT:`Will ${ls} be ${v.ing} ${o.o}?`, INTNEG:`Will ${ls} not be ${v.ing} ${o.o}?` },
+        { AFF:`${s.hi} ${objB} ${v.hiR} ${hiRahaHoga(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR} ${hiRahaHoga(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR} ${hiRahaHoga(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR} ${hiRahaHoga(s.g)}?` },
+        { AFF:"Sub + will be + V4 + Obj", NEG:"Sub + will not be + V4 + Obj", INT:"Will + Sub + be + V4 + Obj?", INTNEG:"Will + Sub + not be + V4 + Obj?" },
+        false
+      );
+
+      // 11. Future Perfect
+      addTenseSet(s, v, o, "11-12", "Future Perfect", "", "",
+        { AFF:`${s.a} will have ${v.v3} ${o.o}.`, NEG:`${s.a} will not have ${v.v3} ${o.o}.`, INT:`Will ${ls} have ${v.v3} ${o.o}?`, INTNEG:`Will ${ls} not have ${v.v3} ${o.o}?` },
+        { AFF:`${s.hi} ${objB} ${v.hiR} ${hiChukaHoga(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR} ${hiChukaHoga(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR} ${hiChukaHoga(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR} ${hiChukaHoga(s.g)}?` },
+        { AFF:"Sub + will have + V3 + Obj", NEG:"Sub + will not have + V3 + Obj", INT:"Will + Sub + have + V3 + Obj?", INTNEG:"Will + Sub + not have + V3 + Obj?" },
+        true,
+        { AFF:`${o.cap} will have been ${v.v3} by ${s.p}.`, NEG:`${o.cap} will not have been ${v.v3} by ${s.p}.`, INT:`Will ${o.o} have been ${v.v3} by ${s.p}?`, INTNEG:`Will ${o.o} not have been ${v.v3} by ${s.p}?` },
+        { AFF:"Obj + will have been + V3 + by + Sub", NEG:"Obj + will not have been + V3 + by + Sub", INT:"Will + Obj + have been + V3 + by + Sub?", INTNEG:"Will + Obj + not have been + V3 + by + Sub?" }
+      );
+
+      // 12. Future Perfect Continuous (Active only, no Passive)
+      addTenseSet(s, v, o, "11-12", "Future Perfect Continuous", "दो घंटे से", "for two hours",
+        { AFF:`${s.a} will have been ${v.ing} ${o.o} for two hours.`, NEG:`${s.a} will not have been ${v.ing} ${o.o} for two hours.`, INT:`Will ${ls} have been ${v.ing} ${o.o} for two hours?`, INTNEG:`Will ${ls} not have been ${v.ing} ${o.o} for two hours?` },
+        { AFF:`${s.hi} दो घंटे से ${objB} ${v.hiR} ${hiRahaHoga(s.g)}।`, NEG:`${s.hi} दो घंटे से ${objB} नहीं ${v.hiR} ${hiRahaHoga(s.g)}।`, INT:`क्या ${s.hi} दो घंटे से ${objB} ${v.hiR} ${hiRahaHoga(s.g)}?`, INTNEG:`क्या ${s.hi} दो घंटे से ${objB} नहीं ${v.hiR} ${hiRahaHoga(s.g)}?` },
+        { AFF:"Sub + will have been + V4 + Obj + since/for + time", NEG:"Sub + will not have been + V4 + Obj + since/for + time", INT:"Will + Sub + have been + V4 + Obj + since/for + time?", INTNEG:"Will + Sub + not have been + V4 + Obj + since/for + time?" },
+        false
+      );
     }
   }
 }
 
 const BOARD_PYQ = [
-  { cat:"AP", lvl:"9-10", pyq:"Class 10 Board", tag:"Interrogative (Who)", prompt:"Convert into Passive Voice:", q:"Who wrote the Ramayana?", hi:"रामायण किसने लिखी?", a:"By whom was the Ramayana written?", hint:"By whom + was/were + Obj + V3?" },
-  { cat:"AP", lvl:"9-10", pyq:"Class 10 Board", tag:"Imperative (Order)", prompt:"Convert into Passive Voice:", q:"Open the door.", hi:"दरवाज़ा खोलो।", a:"Let the door be opened.", hint:"Let + Obj + be + V3" },
-  { cat:"AP", lvl:"9-10", pyq:"Class 10 Board", tag:"Preposition Verb", prompt:"Convert into Passive Voice:", q:"I know him very well.", hi:"मैं उसे बहुत अच्छे से जानता हूँ।", a:"He is known to me very well.", hint:"know → known to (not 'by')" },
-  { cat:"AP", lvl:"9-10", pyq:"Class 10 Board", tag:"Double Object", prompt:"Convert into Passive Voice:", q:"He gave me a book.", hi:"उसने मुझे एक किताब दी।", a:"I was given a book by him.", hint:"Indirect Obj + was/were + V3 + Direct Obj + by + Sub" },
-  { cat:"AP", lvl:"9-10", pyq:"Class 10 Board", tag:"Imperative (Request)", prompt:"Convert into Passive Voice:", q:"Please help me.", hi:"कृपया मेरी मदद करें।", a:"You are requested to help me.", hint:"You are requested to + V1" },
-  { cat:"AP", lvl:"9-10", pyq:"Class 10 Board", tag:"Negative Order", prompt:"Convert into Passive Voice:", q:"Do not waste your time.", hi:"अपना समय बर्बाद मत करो।", a:"Let your time not be wasted.", hint:"Let + Obj + not be + V3" },
-  { cat:"AP", lvl:"11-12", pyq:"Class 12 Board", tag:"Preposition (at)", prompt:"Convert into Passive Voice:", q:"The news surprised everyone.", hi:"इस खबर ने सबको चौंका दिया।", a:"Everyone was surprised at the news.", hint:"surprised takes 'at'" },
-  { cat:"AP", lvl:"11-12", pyq:"Class 12 Board", tag:"Preposition (with)", prompt:"Convert into Passive Voice:", q:"Your work satisfied me.", hi:"तुम्हारे काम ने मुझे संतुष्ट किया।", a:"I was satisfied with your work.", hint:"satisfied takes 'with'" },
-  { cat:"AP", lvl:"11-12", pyq:"Class 12 Board", tag:"No 'by' Agent", prompt:"Convert into Passive Voice:", q:"Someone stole my bicycle.", hi:"किसी ने मेरी साइकिल चुरा ली।", a:"My bicycle was stolen.", hint:"Drop 'by someone'" },
-  { cat:"AP", lvl:"11-12", pyq:"Class 12 Board", tag:"Infinitive Passive", prompt:"Convert into Passive Voice:", q:"He has to finish the work.", hi:"उसे काम पूरा करना है।", a:"The work has to be finished by him.", hint:"to + V1 → to be + V3" },
-  { cat:"AP", lvl:"11-12", pyq:"Class 12 Board", tag:"Preposition (in)", prompt:"Convert into Passive Voice:", q:"This box contains books.", hi:"इस डिब्बे में किताबें हैं।", a:"Books are contained in this box.", hint:"contained takes 'in'" },
-  { cat:"H2E", lvl:"9-10", pyq:"Class 10 Board", tag:"Past Perfect", prompt:"Translate into English:", q:"मेरे स्टेशन पहुँचने से पहले ट्रेन जा चुकी थी।", hi:"", a:"The train had left before I reached the station.", hint:"had + V3 ... before ... V2" },
-  { cat:"H2E", lvl:"9-10", pyq:"Class 10 Board", tag:"Present Perfect Cont.", prompt:"Translate into English:", q:"वह दो घंटे से पढ़ रहा है।", hi:"", a:"He has been reading for two hours.", hint:"has/have been + V4 + for/since" },
-  { cat:"H2E", lvl:"9-10", pyq:"Class 10 Board", tag:"Past Continuous", prompt:"Translate into English:", q:"जब मैं आया, वह सो रहा था।", hi:"", a:"When I came, he was sleeping.", hint:"When + V2, Sub + was/were + V4" },
-  { cat:"H2E", lvl:"11-12", pyq:"Class 12 Board", tag:"Conditional", prompt:"Translate into English:", q:"यदि वह मेहनत करेगा, तो पास हो जाएगा।", hi:"", a:"If he works hard, he will pass.", hint:"If + Present Indef, Future Indef" },
-  { cat:"H2E", lvl:"11-12", pyq:"Class 12 Board", tag:"Proverb", prompt:"Translate into English:", q:"ईमानदारी सबसे अच्छी नीति है।", hi:"", a:"Honesty is the best policy.", hint:"Honesty is..." },
-  { cat:"E2E", lvl:"9-10", pyq:"Class 10 Board", tag:"→ Interrogative", prompt:"Change into Interrogative sentence:", q:"He reads a book daily.", hi:"क्या वह रोज़ एक किताब पढ़ता है?", a:"Does he read a book daily?", hint:"Does + Sub + V1 + Obj?" },
-  { cat:"E2E", lvl:"9-10", pyq:"Class 10 Board", tag:"→ Negative", prompt:"Change into Negative sentence:", q:"She wrote a letter.", prompt:"Change into Negative sentence:", hi:"उसने पत्र नहीं लिखा।", a:"She did not write a letter.", hint:"Sub + did not + V1 + Obj" },
-  { cat:"E2E", lvl:"11-12", pyq:"Class 12 Board", tag:"→ Past Perfect", prompt:"Change into Past Perfect Tense:", q:"They played cricket.", hi:"उन्होंने क्रिकेट खेला था।", a:"They had played cricket.", hint:"Sub + had + V3 + Obj" }
+  { cat:"AP", lvl:"9-10", stype:"INT", pyq:"Class 10 Board", tag:"Interrogative (Who)", prompt:"Convert into Passive Voice:", q:"Who wrote the Ramayana?", hi:"रामायण किसने लिखी?", a:"By whom was the Ramayana written?", hint:"By whom + was/were + Obj + V3?" },
+  { cat:"AP", lvl:"9-10", stype:"AFF", pyq:"Class 10 Board", tag:"Imperative (Order)", prompt:"Convert into Passive Voice:", q:"Open the door.", hi:"दरवाज़ा खोलो।", a:"Let the door be opened.", hint:"Let + Obj + be + V3" },
+  { cat:"AP", lvl:"9-10", stype:"AFF", pyq:"Class 10 Board", tag:"Preposition Verb", prompt:"Convert into Passive Voice:", q:"I know him very well.", hi:"मैं उसे बहुत अच्छे से जानता हूँ।", a:"He is known to me very well.", hint:"know → known to (not 'by')" },
+  { cat:"AP", lvl:"9-10", stype:"AFF", pyq:"Class 10 Board", tag:"Double Object", prompt:"Convert into Passive Voice:", q:"He gave me a book.", hi:"उसने मुझे एक किताब दी।", a:"I was given a book by him.", hint:"Indirect Obj + was/were + V3 + Direct Obj + by + Sub" },
+  { cat:"AP", lvl:"9-10", stype:"AFF", pyq:"Class 10 Board", tag:"Imperative (Request)", prompt:"Convert into Passive Voice:", q:"Please help me.", hi:"कृपया मेरी मदद करें।", a:"You are requested to help me.", hint:"You are requested to + V1" },
+  { cat:"AP", lvl:"9-10", stype:"NEG", pyq:"Class 10 Board", tag:"Negative Order", prompt:"Convert into Passive Voice:", q:"Do not waste your time.", hi:"अपना समय बर्बाद मत करो।", a:"Let your time not be wasted.", hint:"Let + Obj + not be + V3" },
+  { cat:"AP", lvl:"11-12", stype:"AFF", pyq:"Class 12 Board", tag:"Preposition (at)", prompt:"Convert into Passive Voice:", q:"The news surprised everyone.", hi:"इस खबर ने सबको चौंका दिया।", a:"Everyone was surprised at the news.", hint:"surprised takes 'at'" },
+  { cat:"AP", lvl:"11-12", stype:"AFF", pyq:"Class 12 Board", tag:"Preposition (with)", prompt:"Convert into Passive Voice:", q:"Your work satisfied me.", hi:"तुम्हारे काम ने मुझे संतुष्ट किया।", a:"I was satisfied with your work.", hint:"satisfied takes 'with'" },
+  { cat:"AP", lvl:"11-12", stype:"AFF", pyq:"Class 12 Board", tag:"No 'by' Agent", prompt:"Convert into Passive Voice:", q:"Someone stole my bicycle.", hi:"किसी ने मेरी साइकिल चुरा ली।", a:"My bicycle was stolen.", hint:"Drop 'by someone'" },
+  { cat:"AP", lvl:"11-12", stype:"AFF", pyq:"Class 12 Board", tag:"Infinitive Passive", prompt:"Convert into Passive Voice:", q:"He has to finish the work.", hi:"उसे काम पूरा करना है।", a:"The work has to be finished by him.", hint:"to + V1 → to be + V3" },
+  { cat:"AP", lvl:"11-12", stype:"AFF", pyq:"Class 12 Board", tag:"Preposition (in)", prompt:"Convert into Passive Voice:", q:"This box contains books.", hi:"इस डिब्बे में किताबें हैं।", a:"Books are contained in this box.", hint:"contained takes 'in'" },
+  { cat:"H2E", lvl:"9-10", stype:"AFF", pyq:"Class 10 Board", tag:"Past Perfect", prompt:"Translate into English:", q:"मेरे स्टेशन पहुँचने से पहले ट्रेन जा चुकी थी।", hi:"", a:"The train had left before I reached the station.", hint:"had + V3 ... before ... V2" },
+  { cat:"H2E", lvl:"9-10", stype:"AFF", pyq:"Class 10 Board", tag:"Present Perfect Cont.", prompt:"Translate into English:", q:"वह दो घंटे से पढ़ रहा है।", hi:"", a:"He has been reading for two hours.", hint:"has/have been + V4 + for/since" },
+  { cat:"H2E", lvl:"9-10", stype:"AFF", pyq:"Class 10 Board", tag:"Past Continuous", prompt:"Translate into English:", q:"जब मैं आया, वह सो रहा था।", hi:"", a:"When I came, he was sleeping.", hint:"When + V2, Sub + was/were + V4" },
+  { cat:"H2E", lvl:"11-12", stype:"AFF", pyq:"Class 12 Board", tag:"Conditional", prompt:"Translate into English:", q:"यदि वह मेहनत करेगा, तो पास हो जाएगा।", hi:"", a:"If he works hard, he will pass.", hint:"If + Present Indef, Future Indef" },
+  { cat:"H2E", lvl:"11-12", stype:"AFF", pyq:"Class 12 Board", tag:"Proverb", prompt:"Translate into English:", q:"ईमानदारी सबसे अच्छी नीति है।", hi:"", a:"Honesty is the best policy.", hint:"Honesty is..." },
+  { cat:"E2E", lvl:"9-10", stype:"INT", pyq:"Class 10 Board", tag:"→ Interrogative", prompt:"Change into Interrogative sentence:", q:"He reads a book daily.", hi:"क्या वह रोज़ एक किताब पढ़ता है?", a:"Does he read a book daily?", hint:"Does + Sub + V1 + Obj?" },
+  { cat:"E2E", lvl:"9-10", stype:"NEG", pyq:"Class 10 Board", tag:"→ Negative", prompt:"Change into Negative sentence:", q:"She wrote a letter.", hi:"उसने पत्र नहीं लिखा।", a:"She did not write a letter.", hint:"Sub + did not + V1 + Obj" },
+  { cat:"E2E", lvl:"11-12", stype:"AFF", pyq:"Class 12 Board", tag:"→ Past Perfect", prompt:"Change into Past Perfect Tense:", q:"They played cricket.", hi:"उन्होंने क्रिकेट खेला था।", a:"They had played cricket.", hint:"Sub + had + V3 + Obj" }
 ];
 BANK.push(...BOARD_PYQ);
 
@@ -852,6 +988,7 @@ function openCategory(cat, style) {
   document.getElementById("gameScreen").style.display = "block";
   document.getElementById("categorySelect").value = cat;
   document.getElementById("styleSelect").value = style || "TYPE";
+  document.getElementById("stypeSelect").value = "ALL";
   document.getElementById("gameLevelSelect").value = document.getElementById("classLevelSelect").value;
   updateGameTitle(); qCounter = 0; nextQuestion();
 }
@@ -861,8 +998,8 @@ function updateGameTitle() {
   const c = document.getElementById("categorySelect").value;
   const titles = {
     ALL: "JD Coaching — All Mixed Practice",
-    H2E: "JD Coaching — Hindi to English Tense",
-    E2E: "JD Coaching — English to English Tense",
+    H2E: "JD Coaching — Hindi to English (12 Tenses)",
+    E2E: "JD Coaching — English to English (12 Tenses)",
     AP: "JD Coaching — Active to Passive Voice",
     PYQ: "JD Coaching — 10th & 12th Board PYQ"
   };
@@ -872,12 +1009,17 @@ function updateGameTitle() {
 function getPool() {
   const cat = document.getElementById("categorySelect").value;
   const lvl = document.getElementById("gameLevelSelect").value;
+  const st = document.getElementById("stypeSelect").value;
   let pool = BANK;
   if (cat === "PYQ") pool = BANK.filter(x => !!x.pyq);
   else if (cat !== "ALL") pool = BANK.filter(x => x.cat === cat);
   if (lvl !== "ALL") {
     const filtered = pool.filter(x => x.lvl === lvl);
     if (filtered.length > 0) pool = filtered;
+  }
+  if (st !== "ALL") {
+    const filteredSt = pool.filter(x => x.stype === st);
+    if (filteredSt.length > 0) pool = filteredSt;
   }
   document.getElementById("poolCountBadge").textContent = pool.length;
   return pool;
@@ -890,6 +1032,7 @@ function nextQuestion() {
   document.getElementById("qCounter").textContent = `Question #${qCounter}`;
   document.getElementById("qTag").textContent = `Rule: ${current.tag}`;
   document.getElementById("qClassBadge").textContent = `Class ${current.lvl}`;
+  document.getElementById("qStypeBadge").textContent = STYPE_LABELS[current.stype] || "Affirmative";
   const pyqB = document.getElementById("qPyqBadge");
   if (current.pyq) { pyqB.textContent = current.pyq; pyqB.style.display = "inline-block"; }
   else { pyqB.style.display = "none"; }
@@ -968,7 +1111,7 @@ function checkMCQ(btn, opt) {
   recordResult(isOk, opt);
 }
 
-function showHint() { if (current) showFeedback(`Hint (${current.tag}): ${current.hint}`, "hint"); }
+function showHint() { if (current) showFeedback(`Hint (${current.tag} - ${STYPE_LABELS[current.stype] || ""}): ${current.hint}`, "hint"); }
 function revealAnswer() { if (current) { answeredCurrent = true; showFeedback(`Answer: ${current.a}  |  Formula: ${current.hint}`, "hint"); } }
 function resetScore() { score=0; streak=0; correctCount=0; attemptCount=0; saveState(); syncProgressToFirebase(); document.getElementById("progressModal").classList.remove("open"); }
 function clearMistakes() { mistakes=[]; saveState(); syncProgressToFirebase(); }
