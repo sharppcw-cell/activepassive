@@ -100,6 +100,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
     .online-dot {
       width: 8px;
@@ -148,7 +149,7 @@
       gap: 6px;
       font-size: 0.92rem;
     }
-    select, button, input[type="text"] {
+    select, button, input[type="text"], input[type="password"] {
       font-family: inherit;
       font-size: 0.95rem;
     }
@@ -353,6 +354,27 @@
       transform: scale(1.04);
       pointer-events: none;
     }
+    .admin-fab {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 10000;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(15, 23, 42, 0.72);
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .admin-fab:hover {
+      background: rgba(37, 99, 235, 0.85);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
     .splash-card {
       width: 100%;
       max-width: 480px;
@@ -496,6 +518,98 @@
       cursor: pointer;
     }
 
+    /* Admin Modal */
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+    }
+    .admin-modal.open { display: flex; }
+    .admin-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    .admin-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .admin-head h3 { margin: 0; font-size: 1.15rem; }
+    .close-x {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(30, 41, 59, 0.9);
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .admin-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .admin-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-btn.green { background: #059669; }
+    .admin-btn.red { background: #dc2626; }
+    .admin-btn.amber { background: #d97706; }
+    .admin-btn.sm {
+      width: auto;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+    .student-item {
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(30, 41, 59, 0.6);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .st-meta { font-size: 0.8rem; color: #94a3b8; }
+    .st-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
     .app.anim-ready {
       animation: appReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -528,9 +642,7 @@
       50% { transform: scale(1.12); }
       100% { transform: scale(1); }
     }
-    body.bw .splash {
-      background: #000000;
-    }
+    body.bw .splash { background: #000000; }
 
     @media (min-width: 640px) {
       .mcq-grid { grid-template-columns: 1fr 1fr; }
@@ -538,6 +650,46 @@
   </style>
 </head>
 <body>
+  <!-- Floating Admin Button (Always accessible at top right) -->
+  <button class="admin-fab" onclick="openAdminModal()">🔑 Admin</button>
+
+  <!-- Admin Panel Pop-up Modal -->
+  <div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-label="Admin Panel">
+    <div class="admin-card">
+      <div class="admin-head">
+        <h3>🛡️ JD Admin Panel</h3>
+        <button class="close-x" onclick="closeAdminModal()">✕</button>
+      </div>
+
+      <!-- Admin PIN Login View -->
+      <div id="adminLoginView">
+        <p style="margin:0 0 10px;font-size:0.88rem;color:#cbd5e1;">Enter Admin Password to manage students:</p>
+        <input type="password" id="adminPassInput" class="admin-input" placeholder="Enter Admin PIN" onkeydown="if(event.key==='Enter') checkAdminLogin()" />
+        <p id="adminAuthMsg" style="min-height:18px;margin:0 0 8px;font-size:0.84rem;color:#fca5a5;font-weight:700;"></p>
+        <button class="admin-btn" onclick="checkAdminLogin()">Login as Admin</button>
+      </div>
+
+      <!-- Admin Dashboard View -->
+      <div id="adminDashView" style="display:none;">
+        <div style="background:rgba(255,255,255,0.05);padding:12px;border-radius:12px;margin-bottom:14px;">
+          <div style="font-weight:800;margin-bottom:8px;font-size:0.92rem;">➕ Add New Student</div>
+          <div class="admin-row">
+            <input type="text" id="newStudentName" class="admin-input" placeholder="Student Name (e.g. Priya)" />
+            <input type="text" id="newStudentCode" class="admin-input" placeholder="Code (e.g. PRIYA22)" style="text-transform:uppercase;" />
+          </div>
+          <button class="admin-btn green" onclick="adminAddStudent()">Save Student to Firebase</button>
+          <p id="adminActionMsg" style="min-height:18px;margin:8px 0 0;font-size:0.82rem;color:#86efac;font-weight:700;"></p>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:0.92rem;">Students List (<span id="adminStudentCount">0</span>)</strong>
+          <button class="admin-btn sm" onclick="loadAdminStudents()">↻ Refresh</button>
+        </div>
+        <div id="adminStudentList">Loading...</div>
+      </div>
+    </div>
+  </div>
+
   <!-- Welcome Splash Screen with Student Code + Device Lock -->
   <div class="splash" id="splashScreen" role="dialog" aria-modal="true" aria-label="Welcome to JD Coaching">
     <div class="splash-card">
@@ -646,9 +798,14 @@
 
 <script>
 /* =====================================================================
-   FIREBASE REALTIME DATABASE URL (Already configured for jd-activepassive)
+   FIREBASE REALTIME DATABASE URL (jd-activepassive)
    ===================================================================== */
 const FIREBASE_DB_URL = "https://jd-activepassive-default-rtdb.firebaseio.com";
+const ADMIN_PASS = "989798";
+
+function getBaseUrl() {
+  return FIREBASE_DB_URL.replace(/\/+$/, "");
+}
 
 // Unique persistent Device ID stored in this browser
 function getOrCreateDeviceId() {
@@ -694,8 +851,7 @@ async function verifyAndOpen() {
   setAuthMsg("Verifying access...", true);
 
   try {
-    const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
-    const res = await fetch(`${baseUrl}/allowed_students/${encodeURIComponent(code)}.json`, { cache: "no-store" });
+    const res = await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}.json`, { cache: "no-store" });
     if (!res.ok) throw new Error("Network error");
     const student = await res.json();
 
@@ -708,15 +864,14 @@ async function verifyAndOpen() {
       return;
     }
 
-    // Extra Security: 1 Code = 1 Device Lock
+    // 1 Code = 1 Device Lock
     if (student.deviceId && student.deviceId !== DEVICE_ID) {
       setAuthMsg("This code is already locked to another phone.");
       return;
     }
 
-    // First-time login on this device: bind deviceId in Firebase
     if (!student.deviceId) {
-      const bindRes = await fetch(`${baseUrl}/allowed_students/${encodeURIComponent(code)}/deviceId.json`, {
+      const bindRes = await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}/deviceId.json`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(DEVICE_ID)
@@ -736,6 +891,131 @@ async function verifyAndOpen() {
     btn.disabled = false;
     btn.textContent = "Open Karen →";
   }
+}
+
+/* =====================================================================
+   ADMIN PANEL (Password: 989798)
+   ===================================================================== */
+function openAdminModal() {
+  document.getElementById("adminModal").classList.add("open");
+  document.getElementById("adminAuthMsg").textContent = "";
+  document.getElementById("adminPassInput").value = "";
+}
+
+function closeAdminModal() {
+  document.getElementById("adminModal").classList.remove("open");
+}
+
+function checkAdminLogin() {
+  const pass = document.getElementById("adminPassInput").value.trim();
+  if (pass === ADMIN_PASS) {
+    document.getElementById("adminLoginView").style.display = "none";
+    document.getElementById("adminDashView").style.display = "block";
+    loadAdminStudents();
+  } else {
+    document.getElementById("adminAuthMsg").textContent = "Galat password!";
+  }
+}
+
+function setAdminMsg(msg, isErr = false) {
+  const el = document.getElementById("adminActionMsg");
+  el.style.color = isErr ? "#fca5a5" : "#86efac";
+  el.textContent = msg;
+}
+
+async function adminAddStudent() {
+  const name = document.getElementById("newStudentName").value.trim();
+  const code = document.getElementById("newStudentCode").value.trim().toUpperCase().replace(/\s+/g, "");
+
+  if (!name || !code) {
+    setAdminMsg("Naam aur Code dono daalein.", true);
+    return;
+  }
+
+  setAdminMsg("Saving...");
+  try {
+    const res = await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: name, active: true })
+    });
+    if (!res.ok) throw new Error("Save failed");
+    document.getElementById("newStudentName").value = "";
+    document.getElementById("newStudentCode").value = "";
+    setAdminMsg(`Added: ${name} (${code})`);
+    loadAdminStudents();
+  } catch (e) {
+    setAdminMsg("Save nahi ho paya. Internet check karein.", true);
+  }
+}
+
+async function loadAdminStudents() {
+  const listEl = document.getElementById("adminStudentList");
+  listEl.innerHTML = "<div style='font-size:0.85rem;color:#94a3b8;'>Loading students...</div>";
+  try {
+    const res = await fetch(`${getBaseUrl()}/allowed_students.json`, { cache: "no-store" });
+    const data = await res.json();
+    if (!data) {
+      document.getElementById("adminStudentCount").textContent = "0";
+      listEl.innerHTML = "<div style='font-size:0.85rem;color:#94a3b8;'>Abhi koi student nahi hai.</div>";
+      return;
+    }
+    const keys = Object.keys(data).sort();
+    document.getElementById("adminStudentCount").textContent = keys.length;
+    listEl.innerHTML = keys.map(code => {
+      const s = data[code] || {};
+      const isActive = s.active === true;
+      const lockedText = s.deviceId ? "🔒 Locked to phone" : "🟢 Unlocked (New)";
+      return `
+        <div class="student-item">
+          <div>
+            <strong>${escapeHtml(s.name || "Student")}</strong> <span style="color:#93c5fd;">(${escapeHtml(code)})</span>
+            <div class="st-meta">${isActive ? "✅ Allowed" : "⛔ Blocked"} &bull; ${lockedText}</div>
+          </div>
+          <div class="st-actions">
+            <button class="admin-btn sm ${isActive ? "amber" : "green"}" onclick="toggleStudentActive('${escapeJs(code)}', ${!isActive})">
+              ${isActive ? "Block" : "Allow"}
+            </button>
+            ${s.deviceId ? `<button class="admin-btn sm" onclick="resetStudentDevice('${escapeJs(code)}')">Reset Lock</button>` : ""}
+            <button class="admin-btn sm red" onclick="deleteStudent('${escapeJs(code)}')">Delete</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  } catch (e) {
+    listEl.innerHTML = "<div style='font-size:0.85rem;color:#fca5a5;'>Error loading list.</div>";
+  }
+}
+
+async function toggleStudentActive(code, newStatus) {
+  await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}/active.json`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(newStatus)
+  });
+  loadAdminStudents();
+}
+
+async function resetStudentDevice(code) {
+  await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}/deviceId.json`, {
+    method: "DELETE"
+  });
+  loadAdminStudents();
+}
+
+async function deleteStudent(code) {
+  if (!confirm(`Delete student ${code}?`)) return;
+  await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}.json`, {
+    method: "DELETE"
+  });
+  loadAdminStudents();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function escapeJs(s) {
+  return String(s).replace(/'/g,"\'");
 }
 
 function replayIntro() {
@@ -1124,7 +1404,6 @@ function toggleSpeed() {
   }, 1000);
 }
 
-// Pre-fill last used student code on load
 const savedCode = localStorage.getItem("jd_ap_last_code");
 if (savedCode) {
   document.getElementById("studentCodeInput").value = savedCode;
