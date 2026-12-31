@@ -217,12 +217,171 @@
       margin-bottom: 6px;
       background: var(--card);
     }
+
+    /* Welcome Splash / Intro Overlay */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 20% 20%, #1e293b 0%, #0f172a 55%, #020617 100%);
+      color: #ffffff;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .splash.hide {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+    .splash-card {
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+      padding: 34px 26px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      animation: splashPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes splashPop {
+      0% { opacity: 0; transform: translateY(24px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .splash-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      margin-bottom: 14px;
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.25); }
+      50% { box-shadow: 0 0 22px 4px rgba(255,255,255,0.18); }
+    }
+    .splash-title {
+      margin: 0;
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #ffffff 0%, #93c5fd 50%, #ffffff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 3.2s linear infinite;
+    }
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    .splash-sub {
+      margin: 10px 0 24px;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+    .open-btn {
+      position: relative;
+      overflow: hidden;
+      padding: 13px 32px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #0f172a;
+      background: #ffffff;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255,255,255,0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .open-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 34px rgba(255,255,255,0.32); }
+    .open-btn:active { transform: scale(0.97); }
+    .open-btn::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -120%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(15,23,42,0.18), transparent);
+      animation: btnSweep 2.6s ease-in-out infinite;
+    }
+    @keyframes btnSweep {
+      0% { left: -120%; }
+      60%, 100% { left: 160%; }
+    }
+    .replay-intro-btn {
+      padding: 7px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* App entrance & micro-animations */
+    .app.anim-ready {
+      animation: appReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes appReveal {
+      0% { opacity: 0; transform: translateY(18px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .q-animate {
+      animation: qSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes qSlideIn {
+      0% { opacity: 0; transform: translateX(18px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .feedback.ok { animation: popOk 0.35s ease both; }
+    .feedback.err { animation: shakeErr 0.38s ease both; }
+    @keyframes popOk {
+      0% { transform: scale(0.96); }
+      60% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shakeErr {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .pill.bump { animation: pillBump 0.32s ease; }
+    @keyframes pillBump {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    body.bw .splash {
+      background: #000000;
+    }
+
     @media (min-width: 640px) {
       .mcq-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
 <body>
+  <!-- Welcome Splash Screen -->
+  <div class="splash" id="splashScreen" role="dialog" aria-modal="true" aria-label="Welcome to JD Coaching">
+    <div class="splash-card">
+      <div class="splash-badge">JD Coaching &bull; Interactive Lab</div>
+      <h2 class="splash-title">Welcome to JD</h2>
+      <p class="splash-sub">Active &rarr; Passive Voice Game &bull; 1,943+ Curated Practice Questions</p>
+      <button class="open-btn" id="openGameBtn" onclick="openGame()">Open Karen &rarr;</button>
+    </div>
+  </div>
+
   <div class="app">
     <header>
       <div class="brand">
@@ -262,6 +421,7 @@
       <button class="btn sec" onclick="toggleSpeed()" id="speedBtn">60s Speed Mode</button>
       <button class="btn sec" onclick="document.body.classList.toggle('bw')">B&amp;W Mode</button>
       <button class="btn sec" onclick="resetScore()">Reset Score</button>
+      <button class="replay-intro-btn" onclick="replayIntro()">Welcome Screen</button>
     </div>
 
     <div class="q-box">
@@ -514,7 +674,11 @@ let timeLeft = 60;
 
 function saveState() {
   localStorage.setItem("jd_ap_state", JSON.stringify({ score, streak, correctCount, attemptCount, mistakes: mistakes.slice(0, 30) }));
-  document.getElementById("score").textContent = score;
+  const scoreEl = document.getElementById("score");
+  scoreEl.textContent = score;
+  scoreEl.parentElement.classList.remove("bump");
+  void scoreEl.parentElement.offsetWidth;
+  scoreEl.parentElement.classList.add("bump");
   document.getElementById("streak").textContent = streak;
   document.getElementById("correctCount").textContent = correctCount;
   document.getElementById("attemptCount").textContent = attemptCount;
@@ -533,6 +697,10 @@ function nextQuestion() {
   answeredCurrent = false;
   document.getElementById("qCounter").textContent = `Question #${qCounter}`;
   document.getElementById("qTag").textContent = `Rule: ${current.tag}`;
+  const qBox = document.querySelector(".q-box");
+  qBox.classList.remove("q-animate");
+  void qBox.offsetWidth;
+  qBox.classList.add("q-animate");
   document.getElementById("qText").textContent = current.q;
   document.getElementById("userInput").value = "";
   const fb = document.getElementById("feedback");
@@ -676,6 +844,21 @@ function toggleSpeed() {
       showFeedback(`Time's up! Final Score: ${score} | Correct: ${correctCount}/${attemptCount}`, "hint");
     }
   }, 1000);
+}
+
+
+function openGame() {
+  const splash = document.getElementById("splashScreen");
+  const app = document.querySelector(".app");
+  splash.classList.add("hide");
+  app.classList.add("anim-ready");
+  setTimeout(() => { splash.style.display = "none"; }, 480);
+}
+function replayIntro() {
+  const splash = document.getElementById("splashScreen");
+  splash.style.display = "flex";
+  void splash.offsetWidth;
+  splash.classList.remove("hide");
 }
 
 saveState();
