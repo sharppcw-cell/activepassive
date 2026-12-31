@@ -441,6 +441,58 @@
       display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
     }
 
+    /* ================= E-BOOKS & PROTECTED PDF VIEWER ================= */
+    .ebook-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: rgba(30,41,59,0.8); border: 1.5px solid rgba(167,139,250,0.35);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+    }
+    .ebook-title { font-weight: 900; color: #f8fafc; font-size: 0.96rem; }
+    .ebook-sub { font-size: 0.78rem; color: #cbd5e1; margin-top: 2px; }
+    .ebook-viewer-ov {
+      position: fixed; inset: 0; z-index: 10100; display: none;
+      flex-direction: column; background: #0f172a; color: #ffffff;
+    }
+    .ebook-viewer-ov.open { display: flex; }
+    .ebook-viewer-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 14px; background: #1e293b; border-bottom: 1px solid rgba(255,255,255,0.14);
+      flex-shrink: 0;
+    }
+    .ebook-viewer-title {
+      font-weight: 800; font-size: 0.96rem; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .ebook-frame-wrap {
+      position: relative; flex: 1; width: 100%; overflow: hidden;
+      background: #020617;
+      user-select: none; -webkit-user-select: none;
+    }
+    .ebook-frame-wrap iframe {
+      width: 100%; height: 100%; border: 0; display: block;
+    }
+    /* Transparent shield on top-right corner to discourage clicking Drive's pop-out button */
+    .ebook-popout-shield {
+      position: absolute; top: 0; right: 0; width: 72px; height: 56px;
+      z-index: 5; background: transparent; cursor: not-allowed;
+    }
+    /* Subtle diagonal watermark across the reader */
+    .ebook-watermark {
+      position: absolute; inset: 0; z-index: 4; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .ebook-watermark span {
+      transform: rotate(-28deg);
+      font-size: 1.55rem; font-weight: 900; letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.14);
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.28);
+      white-space: nowrap; text-align: center;
+    }
+    @media print {
+      .ebook-viewer-ov { display: none !important; }
+    }
+
     /* ================= MODALS ================= */
     .modal-ov {
       position: fixed; inset: 0; z-index: 10050; display: none;
@@ -620,7 +672,7 @@
 
       <div class="hub-bottom">
         <button class="nav-pill p1" onclick="openMyProgressModal()">⭐ My Progress</button>
-        <button class="nav-pill p2" onclick="openCategory('ALL', 'MCQ')">🏆 Quiz</button>
+        <button class="nav-pill p2" onclick="openEbooksModal()">📚 E-Books</button>
         <button class="nav-pill p3" onclick="openCategory('ALL', 'TYPE')">📖 Practice</button>
         <button class="nav-pill p4" onclick="openCategory('PYQ', 'TYPE')">📊 Board PYQ</button>
       </div>
@@ -744,6 +796,33 @@
     </div>
   </div>
 
+  <!-- ================= E-BOOKS LIBRARY MODAL ================= -->
+  <div class="modal-ov" id="ebooksModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>📚 JD Coaching — E-Books & Notes</h3>
+        <button class="close-x" onclick="closeEbooksModal()">✕</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:0.82rem;color:#cbd5e1;">
+        🔒 View-Only Mode: Notes sirf app ke andar padhne ke liye hain.
+      </p>
+      <div id="ebooksStudentList">Loading notes...</div>
+    </div>
+  </div>
+
+  <!-- ================= PROTECTED IN-APP PDF READER ================= -->
+  <div class="ebook-viewer-ov" id="ebookViewerOverlay" oncontextmenu="return false;">
+    <div class="ebook-viewer-bar">
+      <div class="ebook-viewer-title" id="ebookViewerTitle">📚 E-Book Reader</div>
+      <button class="close-x" onclick="closeEbookViewer()">✕ Close</button>
+    </div>
+    <div class="ebook-frame-wrap" oncontextmenu="return false;">
+      <div class="ebook-popout-shield" title="Download & Pop-out Disabled"></div>
+      <div class="ebook-watermark"><span id="ebookWatermarkText">JD Coaching</span></div>
+      <iframe id="ebookFrame" allow="autoplay" sandbox="allow-scripts allow-same-origin"></iframe>
+    </div>
+  </div>
+
   <!-- ================= STUDENT PROFILE & SETTINGS MODAL ================= -->
   <div class="modal-ov" id="profileModal">
     <div class="modal-card">
@@ -835,6 +914,27 @@
           <button class="admin-btn green" onclick="adminAddStudent()">Save Student to Firebase</button>
           <p id="adminActionMsg" style="min-height:18px;margin:8px 0 0;font-size:0.82rem;color:#86efac;font-weight:700;"></p>
         </div>
+        <div style="background:rgba(124,58,237,0.12);border:1px solid rgba(167,139,250,0.3);padding:12px;border-radius:14px;margin-bottom:14px;">
+          <div style="font-weight:800;margin-bottom:8px;font-size:0.9rem;">📚 E-Books / Notes Manager (PDF)</div>
+          <input type="text" id="ebTitle" class="admin-input" placeholder="Title (e.g. Active Passive Full Notes)" />
+          <div class="admin-row">
+            <input type="text" id="ebClass" class="admin-input" placeholder="Class/Tag (e.g. Class 9–12)" />
+            <select id="ebSourceType" class="admin-input" onchange="toggleEbSource()">
+              <option value="drive">Google Drive Link (Best)</option>
+              <option value="upload">Direct PDF Upload (≤2 MB)</option>
+            </select>
+          </div>
+          <div id="ebDriveWrap">
+            <input type="text" id="ebUrl" class="admin-input" placeholder="Paste Google Drive PDF share link" />
+          </div>
+          <div id="ebUploadWrap" style="display:none;margin-bottom:10px;">
+            <input type="file" id="ebFileInput" accept="application/pdf" class="admin-input" style="padding:7px;" />
+          </div>
+          <button class="admin-btn purple" id="ebSaveBtn" onclick="adminSaveEbook()">+ Add E-Book to Firebase</button>
+          <p id="ebActionMsg" style="min-height:16px;margin:7px 0 0;font-size:0.8rem;color:#c4b5fd;font-weight:700;"></p>
+          <div id="adminEbooksList" style="margin-top:8px;"></div>
+        </div>
+
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
           <strong style="font-size:0.92rem;">Students List (<span id="adminStudentCount">0</span>)</strong>
           <button class="admin-btn sm" onclick="loadAdminStudents()">↻ Refresh</button>
@@ -1545,6 +1645,183 @@ function openMyProgressModal() {
 
 /* ================= ADMIN PANEL (989798) ================= */
 
+
+/* ================= E-BOOKS & PROTECTED VIEWER LOGIC ================= */
+let cachedEbooks = {};
+
+function toDrivePreviewUrl(rawUrl) {
+  const url = String(rawUrl || "").trim();
+  // Match /file/d/FILE_ID/ or ?id=FILE_ID
+  let match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (!match) match = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (match && match[1]) {
+    return `https://drive.google.com/file/d/${match[1]}/preview`;
+  }
+  return url;
+}
+
+function toggleEbSource() {
+  const mode = document.getElementById("ebSourceType").value;
+  document.getElementById("ebDriveWrap").style.display = mode === "drive" ? "block" : "none";
+  document.getElementById("ebUploadWrap").style.display = mode === "upload" ? "block" : "none";
+}
+
+function setEbMsg(msg, isErr = false) {
+  const el = document.getElementById("ebActionMsg");
+  el.style.color = isErr ? "#fca5a5" : "#86efac";
+  el.textContent = msg;
+}
+
+async function adminSaveEbook() {
+  const title = document.getElementById("ebTitle").value.trim();
+  const classTag = document.getElementById("ebClass").value.trim() || "All Classes";
+  const mode = document.getElementById("ebSourceType").value;
+  const btn = document.getElementById("ebSaveBtn");
+
+  if (!title) { setEbMsg("PDF ka Title zaroor likhein.", true); return; }
+
+  btn.disabled = true;
+  setEbMsg("Saving...");
+
+  try {
+    let payload = { title, classTag, mode, addedAt: new Date().toLocaleDateString("en-IN") };
+
+    if (mode === "drive") {
+      const rawUrl = document.getElementById("ebUrl").value.trim();
+      if (!rawUrl) { setEbMsg("Google Drive link paste karein.", true); btn.disabled = false; return; }
+      payload.url = toDrivePreviewUrl(rawUrl);
+    } else {
+      const fileInput = document.getElementById("ebFileInput");
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) { setEbMsg("PDF file chunein.", true); btn.disabled = false; return; }
+      if (file.size > 2.2 * 1024 * 1024) {
+        setEbMsg("File 2 MB se badi hai. Kripya Google Drive Link option use karein.", true);
+        btn.disabled = false; return;
+      }
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      payload.url = dataUrl;
+    }
+
+    const res = await fetch(`${getBaseUrl()}/ebooks.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error("Save failed");
+
+    document.getElementById("ebTitle").value = "";
+    document.getElementById("ebClass").value = "";
+    document.getElementById("ebUrl").value = "";
+    document.getElementById("ebFileInput").value = "";
+    setEbMsg(`✅ Added: ${title}`);
+    loadAdminEbooks();
+  } catch (e) {
+    setEbMsg("Save nahi ho paya. Firebase Rules ya internet check karein.", true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function loadAdminEbooks() {
+  const el = document.getElementById("adminEbooksList");
+  if (!el) return;
+  try {
+    const res = await fetch(`${getBaseUrl()}/ebooks.json`, { cache: "no-store" });
+    const data = await res.json();
+    cachedEbooks = data || {};
+    const keys = Object.keys(cachedEbooks);
+    if (keys.length === 0) {
+      el.innerHTML = "<div class='st-meta'>Abhi koi E-Book add nahi hai.</div>";
+      return;
+    }
+    el.innerHTML = keys.map(id => {
+      const b = cachedEbooks[id] || {};
+      return `
+        <div class="student-item" style="margin-top:6px;padding:8px 10px;">
+          <div>
+            <strong style="font-size:0.84rem;">${escapeHtml(b.title || "Notes")}</strong>
+            <div class="st-meta">${escapeHtml(b.classTag || "All")} &bull; ${b.mode === "upload" ? "PDF File" : "Drive Link"}</div>
+          </div>
+          <div class="st-actions">
+            <button class="admin-btn sm purple" onclick="openEbookReader('${escapeJs(id)}')">👁 View</button>
+            <button class="admin-btn sm red" onclick="deleteEbook('${escapeJs(id)}')">Delete</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  } catch (e) {
+    el.innerHTML = "<div class='st-meta'>Error loading E-Books.</div>";
+  }
+}
+
+async function deleteEbook(id) {
+  if (!confirm("Delete this E-Book?")) return;
+  await fetch(`${getBaseUrl()}/ebooks/${encodeURIComponent(id)}.json`, { method: "DELETE" });
+  loadAdminEbooks();
+}
+
+async function openEbooksModal() {
+  document.getElementById("ebooksModal").classList.add("open");
+  const el = document.getElementById("ebooksStudentList");
+  el.innerHTML = "<div class='st-meta'>Loading E-Books...</div>";
+  try {
+    const res = await fetch(`${getBaseUrl()}/ebooks.json`, { cache: "no-store" });
+    const data = await res.json();
+    cachedEbooks = data || {};
+    const keys = Object.keys(cachedEbooks);
+    if (keys.length === 0) {
+      el.innerHTML = "<div class='st-meta'>Abhi koi E-Book upload nahi ki gayi hai.</div>";
+      return;
+    }
+    el.innerHTML = keys.map(id => {
+      const b = cachedEbooks[id] || {};
+      return `
+        <div class="ebook-item">
+          <div>
+            <div class="ebook-title">📄 ${escapeHtml(b.title || "Notes")}</div>
+            <div class="ebook-sub">🎓 ${escapeHtml(b.classTag || "All Classes")}</div>
+          </div>
+          <button class="admin-btn sm purple" onclick="openEbookReader('${escapeJs(id)}')">Read &rarr;</button>
+        </div>
+      `;
+    }).join("");
+  } catch (e) {
+    el.innerHTML = "<div class='st-meta'>Internet check karein.</div>";
+  }
+}
+
+function closeEbooksModal() {
+  document.getElementById("ebooksModal").classList.remove("open");
+}
+
+function openEbookReader(id) {
+  const b = cachedEbooks[id];
+  if (!b || !b.url) return;
+  document.getElementById("ebookViewerTitle").textContent = `📚 ${b.title || "E-Book Reader"}`;
+  const wm = ACTIVE_STUDENT_CODE
+    ? `JD Coaching • ${ACTIVE_STUDENT_NAME} (${ACTIVE_STUDENT_CODE})`
+    : `JD Coaching • View Only`;
+  document.getElementById("ebookWatermarkText").textContent = wm;
+
+  const frame = document.getElementById("ebookFrame");
+  if (b.mode === "upload" && String(b.url).startsWith("data:application/pdf")) {
+    frame.src = b.url + "#toolbar=0&navpanes=0&scrollbar=1";
+  } else {
+    frame.src = b.url;
+  }
+  document.getElementById("ebookViewerOverlay").classList.add("open");
+}
+
+function closeEbookViewer() {
+  document.getElementById("ebookViewerOverlay").classList.remove("open");
+  document.getElementById("ebookFrame").src = "about:blank";
+}
+
 let CURRENT_PROFILE = {};
 
 function openProfileModal() {
@@ -1697,6 +1974,7 @@ function checkAdminLogin() {
     document.getElementById("adminStudentView").style.display = "none";
     document.getElementById("adminDashView").style.display = "block";
     loadAdminStudents();
+    loadAdminEbooks();
   } else {
     document.getElementById("adminAuthMsg").textContent = "Galat password!";
   }
