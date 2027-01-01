@@ -470,6 +470,19 @@
     .bubble.violet { background: #7c3aed; }
     .bubble.rose { background: #db2777; }
     body[data-theme="cosmic"] #homeHub .hub-card.purple .hc-sub { color: #d8b4fe; }
+
+    .voice-dir-bar {
+      display: none; gap: 6px; flex-wrap: wrap; align-items: center;
+      margin-bottom: 10px; padding: 8px 10px; border-radius: 14px;
+      background: #f0fdf4; border: 2px solid #4ade80;
+    }
+    .voice-dir-bar.show { display: flex; }
+    .voice-chip {
+      padding: 5px 11px; border-radius: 999px; border: 1.5px solid #16a34a;
+      background: #ffffff; color: #166534; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    .voice-chip.active { background: #16a34a; color: #ffffff; }
+
     .nar-dir-bar {
       display: none; gap: 6px; flex-wrap: wrap; align-items: center;
       margin-bottom: 10px; padding: 8px 10px; border-radius: 14px;
@@ -1351,8 +1364,9 @@
             <option value="ALL">All Mixed</option>
             <option value="H2E">Hindi → English Tense</option>
             <option value="E2E">English → English Tense</option>
-            <option value="AP">Active → Passive</option>
+            <option value="AP">Active ⇄ Passive</option>
             <option value="PYQ">10th & 12th Board PYQ</option>
+            <option value="NAR">Direct ⇄ Indirect Speech</option>
           </select>
         </label>
         <label>
@@ -1376,6 +1390,12 @@
         <button class="btn sec" onclick="document.body.classList.toggle('bw')">◑ B&amp;W</button>
       </div>
 
+      <div class="voice-dir-bar" id="voiceDirBar">
+        <strong style="font-size:0.8rem;color:#14532d;">Voice Mode:</strong>
+        <button type="button" class="voice-chip active" id="voiceAllBtn" onclick="setVoiceDir('ALL')">Both (Active ⇄ Passive)</button>
+        <button type="button" class="voice-chip" id="voiceA2PBtn" onclick="setVoiceDir('A2P')">Active → Passive</button>
+        <button type="button" class="voice-chip" id="voiceP2ABtn" onclick="setVoiceDir('P2A')">Passive → Active</button>
+      </div>
       <div class="nar-dir-bar" id="narDirBar">
         <strong style="font-size:0.8rem;color:#4c1d95;">Narration Mode:</strong>
         <button type="button" class="nar-chip active" id="narAllBtn" onclick="setNarDir('ALL')">Both (Direct ⇄ Indirect)</button>
@@ -2317,7 +2337,24 @@ function openCategory(cat, style) {
   updateGameTitle(); qCounter = 0; nextQuestion();
 }
 
-function onCategoryChange() { updateGameTitle(); qCounter = 0; nextQuestion(); }
+function onCategoryChange() {
+  const c = document.getElementById("categorySelect").value;
+  const vBar = document.getElementById("voiceDirBar");
+  const nBar = document.getElementById("narDirBar");
+  if (c === "NAR") {
+    NAR_MODE = true;
+    if (vBar) vBar.classList.remove("show");
+    if (nBar) nBar.classList.add("show");
+    document.getElementById("gameTitle").textContent = "JD Coaching — Direct ⇄ Indirect Speech";
+  } else {
+    NAR_MODE = false;
+    if (nBar) nBar.classList.remove("show");
+    if (vBar) vBar.classList.toggle("show", c === "AP");
+    updateGameTitle();
+  }
+  qCounter = 0;
+  nextQuestion();
+}
 function updateGameTitle() {
   const c = document.getElementById("categorySelect").value;
   const titles = {
@@ -3677,6 +3714,82 @@ buildMCQ = function() {
     b.onclick = () => checkMCQ(b, opt);
     grid.appendChild(b);
   });
+};
+
+
+/* ================= ACTIVE <-> PASSIVE REVERSE ENGINE + ALL MIXED ================= */
+let VOICE_DIR = "ALL"; // ALL, A2P, P2A
+
+function setVoiceDir(dir, shouldNext = true) {
+  VOICE_DIR = dir;
+  const aBtn = document.getElementById("voiceAllBtn");
+  const pBtn = document.getElementById("voiceA2PBtn");
+  const rBtn = document.getElementById("voiceP2ABtn");
+  if (aBtn) aBtn.classList.toggle("active", dir === "ALL");
+  if (pBtn) pBtn.classList.toggle("active", dir === "A2P");
+  if (rBtn) rBtn.classList.toggle("active", dir === "P2A");
+  if (shouldNext) { qCounter = 0; nextQuestion(); }
+}
+
+const _prevOpenCategory2 = openCategory;
+openCategory = function(cat, style) {
+  _prevOpenCategory2(cat, style);
+  const vBar = document.getElementById("voiceDirBar");
+  if (vBar) vBar.classList.toggle("show", cat === "AP");
+  if (cat === "AP") {
+    document.getElementById("gameTitle").textContent = "JD Coaching — Active ⇄ Passive Voice";
+  }
+};
+
+const _prevGetPool2 = getPool;
+getPool = function() {
+  if (NAR_MODE) return _prevGetPool2();
+  const cat = document.getElementById("categorySelect").value;
+  if (cat === "ALL") {
+    const lvl = document.getElementById("gameLevelSelect").value;
+    const st = document.getElementById("stypeSelect").value;
+    const narMapped = (typeof NARRATION_BANK !== "undefined" ? NARRATION_BANK : []).map(x => ({
+      cat: "NAR", lvl: x.lvl, stype: x.stype, tag: "Narration: " + x.tag,
+      prompt: x.dir === "I2D" ? "Convert Indirect → Direct Speech:" : "Convert Direct → Indirect Speech:",
+      q: x.q, hi: x.hi || "", a: x.a, hint: x.hint
+    }));
+    let pool = BANK.concat(narMapped);
+    if (lvl !== "ALL") {
+      const f = pool.filter(x => x.lvl === lvl);
+      if (f.length > 0) pool = f;
+    }
+    if (st !== "ALL") {
+      const fSt = pool.filter(x => x.stype === st);
+      if (fSt.length > 0) pool = fSt;
+    }
+    document.getElementById("poolCountBadge").textContent = pool.length.toLocaleString("en-IN");
+    return pool;
+  }
+  return _prevGetPool2();
+};
+
+const _prevNextQuestion2 = nextQuestion;
+nextQuestion = function() {
+  if (NAR_MODE) return _prevNextQuestion2();
+  const cat = document.getElementById("categorySelect").value;
+  _prevNextQuestion2();
+  if (cat === "AP" && current && current.cat === "AP") {
+    const useReverse = (VOICE_DIR === "P2A") || (VOICE_DIR === "ALL" && Math.random() < 0.5);
+    if (useReverse) {
+      const origQ = current.q;
+      const origA = current.a;
+      current = Object.assign({}, current, {
+        q: origA,
+        a: origQ,
+        prompt: "Convert Passive → Active Voice:",
+        tag: current.tag + " (Reverse)"
+      });
+      document.getElementById("qTag").textContent = `Rule: ${current.tag}`;
+      document.getElementById("qStypeBadge").textContent = "Passive → Active";
+      document.getElementById("qPromptLabel").textContent = current.prompt;
+      document.getElementById("qText").textContent = current.q;
+    }
+  }
 };
 
 saveState();
