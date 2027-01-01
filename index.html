@@ -3646,15 +3646,22 @@ function openNarration(dir = "ALL") {
   document.getElementById("narDirBar").classList.add("show");
   const cs = document.getElementById("categorySelect"); if (cs) cs.value = "NAR";
   document.getElementById("gameTitle").textContent = "JD Coaching — Direct ⇄ Indirect Speech";
-  setNarDir(dir, false);
+  setNarDir(dir, true);
 }
 
 function setNarDir(dir, shouldNext = true) {
+  NAR_MODE = true;
   NAR_DIR = dir;
+  const cs = document.getElementById("categorySelect");
+  if (cs) cs.value = "NAR";
+  document.getElementById("narDirBar").classList.add("show");
+  const vBar = document.getElementById("voiceDirBar");
+  if (vBar) vBar.classList.remove("show");
   document.getElementById("narAllBtn").classList.toggle("active", dir === "ALL");
   document.getElementById("narD2IBtn").classList.toggle("active", dir === "D2I");
   document.getElementById("narI2DBtn").classList.toggle("active", dir === "I2D");
-  if (shouldNext) { qCounter = 0; nextQuestion(); }
+  qCounter = 0;
+  nextQuestion();
 }
 
 const _origOpenCategory = openCategory;
