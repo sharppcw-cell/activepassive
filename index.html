@@ -455,6 +455,33 @@
     .nav-pill.p3 { background: linear-gradient(180deg, #4ade80, #16a34a); box-shadow: 0 5px 0 #15803d; }
     .nav-pill.p4 { background: linear-gradient(180deg, #fb7185, #e11d48); box-shadow: 0 5px 0 #be123c; }
 
+
+    .hub-card.purple {
+      background: linear-gradient(180deg, #faf5ff 0%, #ede9fe 100%);
+      border-color: #a78bfa;
+      box-shadow: 0 7px 0 #7c3aed, 0 12px 20px rgba(124, 58, 237, 0.18);
+    }
+    .hub-card.purple:active { box-shadow: 0 3px 0 #7c3aed; }
+    .hub-card.purple .hc-sub { color: #6d28d9; }
+    .hub-card.purple .hc-arrow {
+      background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
+      box-shadow: 0 4px 0 #5b21b6;
+    }
+    .bubble.violet { background: #7c3aed; }
+    .bubble.rose { background: #db2777; }
+    body[data-theme="cosmic"] #homeHub .hub-card.purple .hc-sub { color: #d8b4fe; }
+    .nar-dir-bar {
+      display: none; gap: 6px; flex-wrap: wrap; align-items: center;
+      margin-bottom: 10px; padding: 8px 10px; border-radius: 14px;
+      background: #f5f3ff; border: 2px solid #c4b5fd;
+    }
+    .nar-dir-bar.show { display: flex; }
+    .nar-chip {
+      padding: 5px 11px; border-radius: 999px; border: 1.5px solid #8b5cf6;
+      background: #ffffff; color: #5b21b6; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    .nar-chip.active { background: #7c3aed; color: #ffffff; }
+
     /* ================= PRACTICE GAME SCREEN ================= */
     #gameScreen { display: none; padding: 14px 12px 44px; }
     .app {
@@ -1265,6 +1292,19 @@
           </div>
           <div class="hc-arrow">➜</div>
         </div>
+
+        <div class="hub-card purple" onclick="openNarration('ALL')">
+          <div class="hc-left">
+            <span class="bubble violet">Direct</span>
+            <span class="bubble rose">Indirect</span>
+          </div>
+          <div class="hc-mid">
+            <div class="hc-title">Direct - Indirect</div>
+            <div class="hc-sub">Direct ⇄ Indirect Speech</div>
+            <div class="hc-count" id="cntNAR">32 Questions</div>
+          </div>
+          <div class="hc-arrow">➜</div>
+        </div>
       </div>
 
       <div class="hub-bottom">
@@ -1336,6 +1376,12 @@
         <button class="btn sec" onclick="document.body.classList.toggle('bw')">◑ B&amp;W</button>
       </div>
 
+      <div class="nar-dir-bar" id="narDirBar">
+        <strong style="font-size:0.8rem;color:#4c1d95;">Narration Mode:</strong>
+        <button type="button" class="nar-chip active" id="narAllBtn" onclick="setNarDir('ALL')">Both (Direct ⇄ Indirect)</button>
+        <button type="button" class="nar-chip" id="narD2IBtn" onclick="setNarDir('D2I')">Direct → Indirect</button>
+        <button type="button" class="nar-chip" id="narI2DBtn" onclick="setNarDir('I2D')">Indirect → Direct</button>
+      </div>
       <div class="q-box">
         <div class="tag-row">
           <span id="qCounter">Question #1</span>
@@ -3542,6 +3588,96 @@ function toggleKbAuto() {
     });
   });
 })();
+
+
+/* ================= DIRECT <-> INDIRECT NARRATION ENGINE ================= */
+const NARRATION_BANK = [{"dir": "D2I", "lvl": "9-10", "stype": "AFF", "tag": "Assertive (Present RV)", "q": "Ram says to Rani, \"I am coming today.\"", "hi": "राम रानी से कहता है, 'मैं आज आ रहा हूँ।'", "a": "Ram tells Rani that he is coming today.", "hint": "RV Present/Future -> Tense & 'today' no change; S-O-N pronoun"}, {"dir": "D2I", "lvl": "9-10", "stype": "AFF", "tag": "Assertive (Present RV)", "q": "Sachin says to Dhoni, \"You cannot play this match.\"", "hi": "सचिन धोनी से कहता है, 'तुम यह मैच नहीं खेल सकते।'", "a": "Sachin tells Dhoni that he cannot play this match.", "hint": "RV Present -> no tense change; you -> he"}, {"dir": "D2I", "lvl": "6-8", "stype": "AFF", "tag": "Assertive (Present RV)", "q": "The girl says to the boy, \"He is good.\"", "hi": "लड़की लड़के से कहती है, 'वह अच्छा है।'", "a": "The girl tells the boy that he is good.", "hint": "3rd person pronoun no change"}, {"dir": "D2I", "lvl": "9-10", "stype": "AFF", "tag": "Assertive (Past RV)", "q": "Ram said to Rani, \"I am coming today.\"", "hi": "राम ने रानी से कहा, 'मैं आज आ रहा हूँ।'", "a": "Ram told Rani that he was coming that day.", "hint": "said to -> told, that, is -> was, today -> that day"}, {"dir": "D2I", "lvl": "9-10", "stype": "AFF", "tag": "Assertive (Past RV)", "q": "She said to me, \"I finished my work yesterday.\"", "hi": "उसने मुझसे कहा, 'मैंने कल अपना काम पूरा कर लिया।'", "a": "She told me that she had finished her work the previous day.", "hint": "V2 -> had + V3, yesterday -> the previous day"}, {"dir": "D2I", "lvl": "11-12", "stype": "AFF", "tag": "Assertive (Past RV)", "q": "He said to me, \"I am reading a novel now.\"", "hi": "उसने मुझसे कहा, 'मैं अभी एक उपन्यास पढ़ रहा हूँ।'", "a": "He told me that he was reading a novel then.", "hint": "am reading -> was reading, now -> then"}, {"dir": "D2I", "lvl": "9-10", "stype": "AFF", "tag": "Universal Truth", "q": "The teacher said, \"The sun rises in the east.\"", "hi": "शिक्षक ने कहा, 'सूर्य पूर्व में उगता है।'", "a": "The teacher said that the sun rises in the east.", "hint": "Universal truth -> No tense change even with Past RV"}, {"dir": "D2I", "lvl": "9-10", "stype": "AFF", "tag": "Proverb / Truth", "q": "The teacher said, \"Honesty is the best policy.\"", "hi": "शिक्षक ने कहा, 'ईमानदारी सबसे अच्छी नीति है।'", "a": "The teacher said that honesty is the best policy.", "hint": "Proverb -> No tense change"}, {"dir": "D2I", "lvl": "9-10", "stype": "INT", "tag": "Interrogative (Yes/No)", "q": "Ram says to Rani, \"May I come in?\"", "hi": "राम रानी से कहता है, 'क्या मैं अंदर आ सकता हूँ?'", "a": "Ram asks Rani if he may come in.", "hint": "asks + if/whether + affirmative order"}, {"dir": "D2I", "lvl": "9-10", "stype": "INT", "tag": "Interrogative (Yes/No)", "q": "The boy said to the girl, \"Are you coming today?\"", "hi": "लड़के ने लड़की से कहा, 'क्या तुम आज आ रही हो?'", "a": "The boy asked the girl if she was coming that day.", "hint": "asked + if + Sub + was/were + V4"}, {"dir": "D2I", "lvl": "9-10", "stype": "INT", "tag": "Interrogative (Yes/No)", "q": "He said to me, \"Do you like coffee?\"", "hi": "उसने मुझसे कहा, 'क्या तुम्हें कॉफ़ी पसंद है?'", "a": "He asked me if I liked coffee.", "hint": "Remove do/does, use V2 in affirmative order"}, {"dir": "D2I", "lvl": "11-12", "stype": "INT", "tag": "Interrogative (Yes/No)", "q": "Sita said to Geeta, \"Have you completed your homework?\"", "hi": "सीता ने गीता से कहा, 'क्या तुमने अपना होमवर्क पूरा कर लिया?'", "a": "Sita asked Geeta if she had completed her homework.", "hint": "have + V3 -> had + V3"}, {"dir": "D2I", "lvl": "9-10", "stype": "INT", "tag": "Interrogative (Wh-)", "q": "Ram says to Rani, \"Where are you going?\"", "hi": "राम रानी से कहता है, 'तुम कहाँ जा रही हो?'", "a": "Ram asks Rani where she is going.", "hint": "Use Wh- word as conjunction (no 'that'/'if')"}, {"dir": "D2I", "lvl": "11-12", "stype": "INT", "tag": "Interrogative (Wh-)", "q": "Virat said to Anushka, \"How will you drive the car today?\"", "hi": "विराट ने अनुष्का से कहा, 'आज तुम कार कैसे चलाओगी?'", "a": "Virat asked Anushka how she would drive the car that day.", "hint": "will -> would, today -> that day"}, {"dir": "D2I", "lvl": "11-12", "stype": "INT", "tag": "Interrogative (Wh-)", "q": "The teacher said to Ravi, \"Why did you come late?\"", "hi": "शिक्षक ने रवि से कहा, 'तुम देर से क्यों आए?'", "a": "The teacher asked Ravi why he had come late.", "hint": "did + V1 -> had + V3"}, {"dir": "D2I", "lvl": "9-10", "stype": "AFF", "tag": "Imperative (Request)", "q": "Alice said to Callie, \"Give me the ink-pen for today.\"", "hi": "एलिस ने कैली से कहा, 'आज के लिए मुझे स्याही-कलम दो।'", "a": "Alice requested Callie to give her the ink-pen for that day.", "hint": "requested + Object + to + V1"}, {"dir": "D2I", "lvl": "9-10", "stype": "NEG", "tag": "Imperative (Negative)", "q": "The teacher said to me, \"Do not make a noise.\"", "hi": "शिक्षक ने मुझसे कहा, 'शोर मत मचाओ।'", "a": "The teacher warned me not to make a noise.", "hint": "warned/forbade + not to + V1"}, {"dir": "D2I", "lvl": "11-12", "stype": "AFF", "tag": "Imperative (Let's)", "q": "Ram said, \"Let's play basketball on the ground.\"", "hi": "राम ने कहा, 'चलो मैदान में बास्केटबॉल खेलते हैं।'", "a": "Ram suggested that they should play basketball on the ground.", "hint": "Let's -> suggested that they/we should + V1"}, {"dir": "D2I", "lvl": "11-12", "stype": "AFF", "tag": "Exclamatory", "q": "Ram said, \"What a beautiful sight it is!\"", "hi": "राम ने कहा, 'यह कितना सुंदर दृश्य है!'", "a": "Ram exclaimed that it was a very beautiful sight.", "hint": "exclaimed that + very/great + affirmative"}, {"dir": "D2I", "lvl": "11-12", "stype": "AFF", "tag": "Exclamatory (Joy)", "q": "All players said, \"Hurrah! We have won the match.\"", "hi": "सभी खिलाड़ियों ने कहा, 'हुर्रे! हम मैच जीत गए।'", "a": "All players exclaimed with joy that they had won the match.", "hint": "Hurrah -> exclaimed with joy that"}, {"dir": "D2I", "lvl": "11-12", "stype": "AFF", "tag": "Exclamatory (Sorrow)", "q": "The boy said, \"Alas! I have lost my watch.\"", "hi": "लड़के ने कहा, 'हाय! मेरी घड़ी खो गई।'", "a": "The boy exclaimed with sorrow that he had lost his watch.", "hint": "Alas -> exclaimed with sorrow that"}, {"dir": "D2I", "lvl": "11-12", "stype": "AFF", "tag": "Optative (Prayer)", "q": "She said to me, \"May God bless you!\"", "hi": "उसने मुझसे कहा, 'भगवान तुम्हारा भला करे!'", "a": "She prayed that God might bless me.", "hint": "prayed that + God might + V1"}, {"dir": "D2I", "lvl": "11-12", "stype": "AFF", "tag": "Optative (Wish)", "q": "The old man said, \"May you live long!\"", "hi": "बूढ़े व्यक्ति ने कहा, 'तुम दीर्घायु हो!'", "a": "The old man wished that I might live long.", "hint": "wished that + Sub + might + V1"}, {"dir": "D2I", "lvl": "9-10", "stype": "AFF", "tag": "Imperative (Advice)", "q": "The doctor said to the patient, \"Take this medicine twice a day.\"", "hi": "डॉक्टर ने मरीज़ से कहा, 'यह दवा दिन में दो बार लो।'", "a": "The doctor advised the patient to take that medicine twice a day.", "hint": "advised + to + V1, this -> that"}, {"dir": "I2D", "lvl": "9-10", "stype": "AFF", "tag": "Reverse (Present RV)", "q": "Ram tells Rani that he is coming today.", "hi": "Indirect -> Direct में बदलें", "a": "Ram says to Rani, \"I am coming today.\"", "hint": "tells -> says to, he -> I"}, {"dir": "I2D", "lvl": "9-10", "stype": "AFF", "tag": "Reverse (Past RV)", "q": "Ram told Rani that he was coming that day.", "hi": "Indirect -> Direct में बदलें", "a": "Ram said to Rani, \"I am coming today.\"", "hint": "told -> said to, was -> am, that day -> today"}, {"dir": "I2D", "lvl": "11-12", "stype": "AFF", "tag": "Reverse (Past Perfect)", "q": "She told me that she had finished her work the previous day.", "hi": "Indirect -> Direct में बदलें", "a": "She said to me, \"I finished my work yesterday.\"", "hint": "had + V3 -> V2, previous day -> yesterday"}, {"dir": "I2D", "lvl": "9-10", "stype": "AFF", "tag": "Reverse (Universal Truth)", "q": "The teacher said that the sun rises in the east.", "hi": "Indirect -> Direct में बदलें", "a": "The teacher said, \"The sun rises in the east.\"", "hint": "Keep quotes & exact present tense"}, {"dir": "I2D", "lvl": "9-10", "stype": "INT", "tag": "Reverse (Yes/No Q)", "q": "He asked me if I liked coffee.", "hi": "Indirect -> Direct में बदलें", "a": "He said to me, \"Do you like coffee?\"", "hint": "asked + if -> said to + Do/Does...?"}, {"dir": "I2D", "lvl": "11-12", "stype": "INT", "tag": "Reverse (Wh- Q)", "q": "Virat asked Anushka how she would drive the car that day.", "hi": "Indirect -> Direct में बदलें", "a": "Virat said to Anushka, \"How will you drive the car today?\"", "hint": "would -> will, that day -> today"}, {"dir": "I2D", "lvl": "9-10", "stype": "AFF", "tag": "Reverse (Imperative)", "q": "The doctor advised the patient to take that medicine twice a day.", "hi": "Indirect -> Direct में बदलें", "a": "The doctor said to the patient, \"Take this medicine twice a day.\"", "hint": "advised to -> said to, that -> this"}, {"dir": "I2D", "lvl": "11-12", "stype": "AFF", "tag": "Reverse (Optative)", "q": "She prayed that God might bless me.", "hi": "Indirect -> Direct में बदलें", "a": "She said to me, \"May God bless you!\"", "hint": "prayed that ... might -> said to, \"May ...!\""}];
+let NAR_MODE = false;
+let NAR_DIR = "ALL";
+
+function openNarration(dir = "ALL") {
+  NAR_MODE = true;
+  NAR_DIR = dir;
+  document.getElementById("homeHub").style.display = "none";
+  document.getElementById("gamesScreen").style.display = "none";
+  document.getElementById("gameScreen").style.display = "block";
+  document.getElementById("narDirBar").classList.add("show");
+  document.getElementById("gameTitle").textContent = "JD Coaching — Direct ⇄ Indirect Speech";
+  setNarDir(dir, false);
+}
+
+function setNarDir(dir, shouldNext = true) {
+  NAR_DIR = dir;
+  document.getElementById("narAllBtn").classList.toggle("active", dir === "ALL");
+  document.getElementById("narD2IBtn").classList.toggle("active", dir === "D2I");
+  document.getElementById("narI2DBtn").classList.toggle("active", dir === "I2D");
+  if (shouldNext) { qCounter = 0; nextQuestion(); }
+}
+
+const _origOpenCategory = openCategory;
+openCategory = function(cat, style) {
+  NAR_MODE = false;
+  const bar = document.getElementById("narDirBar");
+  if (bar) bar.classList.remove("show");
+  _origOpenCategory(cat, style);
+};
+
+const _origGetPool = getPool;
+getPool = function() {
+  if (!NAR_MODE) return _origGetPool();
+  const lvl = document.getElementById("gameLevelSelect").value;
+  let pool = NARRATION_BANK.filter(x => NAR_DIR === "ALL" || x.dir === NAR_DIR);
+  if (lvl !== "ALL") {
+    const f = pool.filter(x => x.lvl === lvl);
+    if (f.length > 0) pool = f;
+  }
+  document.getElementById("poolCountBadge").textContent = pool.length.toLocaleString("en-IN");
+  return pool;
+};
+
+const _origNextQuestion = nextQuestion;
+nextQuestion = function() {
+  if (!NAR_MODE) return _origNextQuestion();
+  const pool = getPool();
+  current = pool[Math.floor(Math.random() * pool.length)];
+  current.cat = "NAR";
+  current.prompt = current.dir === "I2D" ? "Convert Indirect → Direct Speech:" : "Convert Direct → Indirect Speech:";
+  qCounter++; answeredCurrent = false;
+  document.getElementById("qCounter").textContent = `Question #${qCounter}`;
+  document.getElementById("qTag").textContent = `Rule: ${current.tag}`;
+  document.getElementById("qClassBadge").textContent = `Class ${current.lvl}`;
+  document.getElementById("qStypeBadge").textContent = current.dir === "I2D" ? "Indirect → Direct" : "Direct → Indirect";
+  document.getElementById("qPyqBadge").style.display = "none";
+  document.getElementById("qPromptLabel").textContent = current.prompt;
+  document.getElementById("qText").textContent = current.q;
+  const hiEl = document.getElementById("qHindi");
+  if (current.hi) { hiEl.textContent = current.hi; hiEl.style.display = "block"; }
+  else { hiEl.style.display = "none"; }
+  document.getElementById("userInput").value = "";
+  const fb = document.getElementById("feedback");
+  fb.style.display = "none"; fb.className = "feedback";
+  renderCurrent();
+};
+
+const _origBuildMCQ = buildMCQ;
+buildMCQ = function() {
+  if (!NAR_MODE) return _origBuildMCQ();
+  const grid = document.getElementById("mcqGrid");
+  grid.innerHTML = "";
+  const opts = [current.a];
+  const others = NARRATION_BANK.filter(x => x.a !== current.a).sort(() => Math.random() - 0.5);
+  for (const item of others) {
+    if (opts.length >= 4) break;
+    if (!opts.includes(item.a)) opts.push(item.a);
+  }
+  opts.sort(() => Math.random() - 0.5);
+  opts.forEach(opt => {
+    const b = document.createElement("button");
+    b.className = "mcq-btn"; b.textContent = opt;
+    b.onclick = () => checkMCQ(b, opt);
+    grid.appendChild(b);
+  });
+};
 
 saveState();
 </script>
