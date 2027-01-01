@@ -3638,7 +3638,9 @@ function openNarration(dir = "ALL") {
   document.getElementById("homeHub").style.display = "none";
   document.getElementById("gamesScreen").style.display = "none";
   document.getElementById("gameScreen").style.display = "block";
+  const vBar = document.getElementById("voiceDirBar"); if (vBar) vBar.classList.remove("show");
   document.getElementById("narDirBar").classList.add("show");
+  const cs = document.getElementById("categorySelect"); if (cs) cs.value = "NAR";
   document.getElementById("gameTitle").textContent = "JD Coaching — Direct ⇄ Indirect Speech";
   setNarDir(dir, false);
 }
@@ -3733,6 +3735,9 @@ function setVoiceDir(dir, shouldNext = true) {
 
 const _prevOpenCategory2 = openCategory;
 openCategory = function(cat, style) {
+  NAR_MODE = false;
+  const nBar = document.getElementById("narDirBar");
+  if (nBar) nBar.classList.remove("show");
   _prevOpenCategory2(cat, style);
   const vBar = document.getElementById("voiceDirBar");
   if (vBar) vBar.classList.toggle("show", cat === "AP");
@@ -3743,6 +3748,8 @@ openCategory = function(cat, style) {
 
 const _prevGetPool2 = getPool;
 getPool = function() {
+  const catSel = document.getElementById("categorySelect");
+  if (catSel && catSel.value !== "NAR") NAR_MODE = false;
   if (NAR_MODE) return _prevGetPool2();
   const cat = document.getElementById("categorySelect").value;
   if (cat === "ALL") {
