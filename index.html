@@ -2313,61 +2313,71 @@ const MATCH_PAIRS = [
 let owlHp = 100, monsterHp = 100, bossCurrent = null, bossLocked = false;
 let matchLeftSel = null, matchRightSel = null, matchPairsRound = [], matchDoneSet = new Set();
 
-/* ================= 200+ MAGIC VOICE REVEAL EXAMPLES ================= */
-const MAGIC_ACTORS = [
-  { s:"The pilot", p:"the pilot", e:"✈️" },
-  { s:"The chef", p:"the chef", e:"👨‍🍳" },
-  { s:"The doctor", p:"the doctor", e:"👨‍⚕️" },
-  { s:"The teacher", p:"the teacher", e:"👩‍🏫" },
-  { s:"The farmer", p:"the farmer", e:"👨‍🌾" },
-  { s:"The painter", p:"the painter", e:"🎨" },
-  { s:"The singer", p:"the singer", e:"🎤" },
-  { s:"The tailor", p:"the tailor", e:"🧵" },
-  { s:"The baker", p:"the baker", e:"🧁" },
-  { s:"The driver", p:"the driver", e:"🚗" }
+/* ================= REALISTIC MAGIC VOICE REVEAL (MIXED TENSES + HINDI) ================= */
+const MAGIC_REAL = [
+  // Present Continuous (like cat chasing mouse)
+  { e:"🐱🐭", act:"The cat is chasing the mouse.", actHi:"बिल्ली चूहे का पीछा कर रही है।", pas:"The mouse is being chased by the cat.", pasHi:"चूहे का पीछा बिल्ली के द्वारा किया जा रहा है।", obj:"The mouse", hv:"is being chased", sub:"by the cat" },
+  { e:"✈️", act:"The pilot flies the aeroplane.", actHi:"पायलट हवाई जहाज़ उड़ाता है।", pas:"The aeroplane is flown by the pilot.", pasHi:"हवाई जहाज़ पायलट के द्वारा उड़ाया जाता है।", obj:"The aeroplane", hv:"is flown", sub:"by the pilot" },
+  { e:"👨‍🍳", act:"The chef is cooking biryani.", actHi:"शेफ बिरयानी बना रहा है।", pas:"Biryani is being cooked by the chef.", pasHi:"बिरयानी शेफ के द्वारा बनाई जा रही है।", obj:"Biryani", hv:"is being cooked", sub:"by the chef" },
+  { e:"⚽", act:"The boy kicked the football.", actHi:"लड़के ने फुटबॉल को लात मारी।", pas:"The football was kicked by the boy.", pasHi:"फुटबॉल को लड़के के द्वारा लात मारी गई।", obj:"The football", hv:"was kicked", sub:"by the boy" },
+  { e:"👮", act:"The police caught the thief.", actHi:"पुलिस ने चोर को पकड़ लिया।", pas:"The thief was caught by the police.", pasHi:"चोर पुलिस के द्वारा पकड़ा गया।", obj:"The thief", hv:"was caught", sub:"by the police" },
+  { e:"🐕", act:"The dog is barking at the stranger.", actHi:"कुत्ता अजनबी पर भौंक रहा है।", pas:"The stranger is being barked at by the dog.", pasHi:"अजनबी पर कुत्ते के द्वारा भौंका जा रहा है।", obj:"The stranger", hv:"is being barked at", sub:"by the dog" },
+  { e:"👩‍🏫", act:"The teacher is teaching English.", actHi:"शिक्षिका अंग्रेज़ी पढ़ा रही हैं।", pas:"English is being taught by the teacher.", pasHi:"अंग्रेज़ी शिक्षिका के द्वारा पढ़ाई जा रही है।", obj:"English", hv:"is being taught", sub:"by the teacher" },
+  { e:"👨‍🌾", act:"The farmer grows wheat.", actHi:"किसान गेहूँ उगाता है।", pas:"Wheat is grown by the farmer.", pasHi:"गेहूँ किसान के द्वारा उगाया जाता है।", obj:"Wheat", hv:"is grown", sub:"by the farmer" },
+  { e:"🎨", act:"The painter painted the wall.", actHi:"पेंटर ने दीवार रंगी।", pas:"The wall was painted by the painter.", pasHi:"दीवार पेंटर के द्वारा रंगी गई।", obj:"The wall", hv:"was painted", sub:"by the painter" },
+  { e:"🎤", act:"She is singing a sweet song.", actHi:"वह एक मधुर गीत गा रही है।", pas:"A sweet song is being sung by her.", pasHi:"एक मधुर गीत उसके द्वारा गाया जा रहा है।", obj:"A sweet song", hv:"is being sung", sub:"by her" },
+  { e:"📚", act:"Ram has read this book.", actHi:"राम यह किताब पढ़ चुका है।", pas:"This book has been read by Ram.", pasHi:"यह किताब राम के द्वारा पढ़ी जा चुकी है।", obj:"This book", hv:"has been read", sub:"by Ram" },
+  { e:"✉️", act:"Sita wrote a letter.", actHi:"सीता ने एक पत्र लिखा।", pas:"A letter was written by Sita.", pasHi:"एक पत्र सीता के द्वारा लिखा गया।", obj:"A letter", hv:"was written", sub:"by Sita" },
+  { e:"🍰", act:"Mother is baking a cake.", actHi:"माँ केक बना रही हैं।", pas:"A cake is being baked by mother.", pasHi:"केक माँ के द्वारा बनाया जा रहा है।", obj:"A cake", hv:"is being baked", sub:"by mother" },
+  { e:"🏏", act:"The boys are playing cricket.", actHi:"लड़के क्रिकेट खेल रहे हैं।", pas:"Cricket is being played by the boys.", pasHi:"क्रिकेट लड़कों के द्वारा खेला जा रहा है।", obj:"Cricket", hv:"is being played", sub:"by the boys" },
+  { e:"👨‍⚕️", act:"The doctor examined the patient.", actHi:"डॉक्टर ने मरीज़ की जाँच की।", pas:"The patient was examined by the doctor.", pasHi:"मरीज़ की जाँच डॉक्टर के द्वारा की गई।", obj:"The patient", hv:"was examined", sub:"by the doctor" },
+  { e:"🔧", act:"The mechanic repaired the car.", actHi:"मैकेनिक ने कार की मरम्मत की।", pas:"The car was repaired by the mechanic.", pasHi:"कार की मरम्मत मैकेनिक के द्वारा की गई।", obj:"The car", hv:"was repaired", sub:"by the mechanic" },
+  { e:"🧵", act:"The tailor is stitching a shirt.", actHi:"दर्जी एक कमीज़ सिल रहा है।", pas:"A shirt is being stitched by the tailor.", pasHi:"एक कमीज़ दर्जी के द्वारा सिली जा रही है।", obj:"A shirt", hv:"is being stitched", sub:"by the tailor" },
+  { e:"🌱", act:"The gardener waters the plants.", actHi:"माली पौधों को पानी देता है।", pas:"The plants are watered by the gardener.", pasHi:"पौधों को माली के द्वारा पानी दिया जाता है।", obj:"The plants", hv:"are watered", sub:"by the gardener" },
+  { e:"🏠", act:"The mason built this house.", actHi:"राजमिस्त्री ने यह घर बनाया।", pas:"This house was built by the mason.", pasHi:"यह घर राजमिस्त्री के द्वारा बनाया गया।", obj:"This house", hv:"was built", sub:"by the mason" },
+  { e:"🚗", act:"The driver will drive the bus.", actHi:"ड्राइवर बस चलाएगा।", pas:"The bus will be driven by the driver.", pasHi:"बस ड्राइवर के द्वारा चलाई जाएगी।", obj:"The bus", hv:"will be driven", sub:"by the driver" },
+  { e:"🍎", act:"He ate an apple.", actHi:"उसने एक सेब खाया।", pas:"An apple was eaten by him.", pasHi:"एक सेब उसके द्वारा खाया गया।", obj:"An apple", hv:"was eaten", sub:"by him" },
+  { e:"🪟", act:"The servant opened the window.", actHi:"नौकर ने खिड़की खोली।", pas:"The window was opened by the servant.", pasHi:"खिड़की नौकर के द्वारा खोली गई।", obj:"The window", hv:"was opened", sub:"by the servant" },
+  { e:"🧹", act:"She is cleaning the room.", actHi:"वह कमरा साफ़ कर रही है।", pas:"The room is being cleaned by her.", pasHi:"कमरा उसके द्वारा साफ़ किया जा रहा है।", obj:"The room", hv:"is being cleaned", sub:"by her" },
+  { e:"📖", act:"They have finished the homework.", actHi:"वे होमवर्क पूरा कर चुके हैं।", pas:"The homework has been finished by them.", pasHi:"होमवर्क उनके द्वारा पूरा किया जा चुका है।", obj:"The homework", hv:"has been finished", sub:"by them" },
+  { e:"🦁", act:"The lion chased the deer.", actHi:"शेर ने हिरण का पीछा किया।", pas:"The deer was chased by the lion.", pasHi:"हिरण का पीछा शेर के द्वारा किया गया।", obj:"The deer", hv:"was chased", sub:"by the lion" },
+  { e:"🦅", act:"The eagle caught a fish.", actHi:"चील ने एक मछली पकड़ी।", pas:"A fish was caught by the eagle.", pasHi:"एक मछली चील के द्वारा पकड़ी गई।", obj:"A fish", hv:"was caught", sub:"by the eagle" },
+  { e:"📬", act:"The postman delivered the letter.", actHi:"डाकिए ने पत्र पहुँचाया।", pas:"The letter was delivered by the postman.", pasHi:"पत्र डाकिए के द्वारा पहुँचाया गया।", obj:"The letter", hv:"was delivered", sub:"by the postman" },
+  { e:"🎸", act:"The boy is playing the guitar.", actHi:"लड़का गिटार बजा रहा है।", pas:"The guitar is being played by the boy.", pasHi:"गिटार लड़के के द्वारा बजाया जा रहा है।", obj:"The guitar", hv:"is being played", sub:"by the boy" },
+  { e:"🐮", act:"The cow is eating green grass.", actHi:"गाय हरी घास खा रही है।", pas:"Green grass is being eaten by the cow.", pasHi:"हरी घास गाय के द्वारा खाई जा रही है।", obj:"Green grass", hv:"is being eaten", sub:"by the cow" },
+  { e:"🚒", act:"The firemen put out the fire.", actHi:"दमकलकर्मियों ने आग बुझाई।", pas:"The fire was put out by the firemen.", pasHi:"आग दमकलकर्मियों के द्वारा बुझाई गई।", obj:"The fire", hv:"was put out", sub:"by the firemen" }
 ];
-const MAGIC_VERBS = [
-  { v1:"flies", v3:"flown", hv:"is", o:"the aeroplane", O:"The aeroplane", e:"✈️" },
-  { v1:"cooks", v3:"cooked", hv:"is", o:"the food", O:"The food", e:"🍛" },
-  { v1:"checks", v3:"checked", hv:"is", o:"the patient", O:"The patient", e:"🩺" },
-  { v1:"teaches", v3:"taught", hv:"is", o:"English grammar", O:"English grammar", e:"📚" },
-  { v1:"grows", v3:"grown", hv:"are", o:"fresh crops", O:"Fresh crops", e:"🌾" },
-  { v1:"paints", v3:"painted", hv:"is", o:"a picture", O:"A picture", e:"🖼️" },
-  { v1:"sings", v3:"sung", hv:"is", o:"a sweet song", O:"A sweet song", e:"🎵" },
-  { v1:"stitches", v3:"stitched", hv:"is", o:"a new shirt", O:"A new shirt", e:"👕" },
-  { v1:"bakes", v3:"baked", hv:"is", o:"a tasty cake", O:"A tasty cake", e:"🎂" },
-  { v1:"drives", v3:"driven", hv:"is", o:"the school bus", O:"The school bus", e:"🚌" },
-  { v1:"writes", v3:"written", hv:"is", o:"a letter", O:"A letter", e:"✉️" },
-  { v1:"reads", v3:"read", hv:"is", o:"a storybook", O:"A storybook", e:"📖" },
-  { v1:"opens", v3:"opened", hv:"is", o:"the classroom door", O:"The classroom door", e:"🚪" },
-  { v1:"cleans", v3:"cleaned", hv:"is", o:"the whiteboard", O:"The whiteboard", e:"🧽" },
-  { v1:"plays", v3:"played", hv:"is", o:"cricket", O:"Cricket", e:"🏏" },
-  { v1:"builds", v3:"built", hv:"is", o:"a strong house", O:"A strong house", e:"🏠" },
-  { v1:"repairs", v3:"repaired", hv:"is", o:"the bicycle", O:"The bicycle", e:"🚲" },
-  { v1:"catches", v3:"caught", hv:"is", o:"the ball", O:"The ball", e:"⚽" },
-  { v1:"watches", v3:"watched", hv:"is", o:"the match", O:"The match", e:"📺" },
-  { v1:"waters", v3:"watered", hv:"are", o:"the plants", O:"The plants", e:"🌱" }
-];
-const MAGIC_DECK = [];
-MAGIC_DECK.push({
-  e:"✈️",
-  active:"The pilot flies the aeroplane.",
-  passive:"The aeroplane is flown by the pilot.",
-  obj:"The aeroplane", hv:"is flown", sub:"by the pilot"
-});
-for (const a of MAGIC_ACTORS) {
-  for (const v of MAGIC_VERBS) {
-    const act = `${a.s} ${v.v1} ${v.o}.`;
-    if (act === MAGIC_DECK[0].active) continue;
-    MAGIC_DECK.push({
-      e: v.e || a.e,
-      active: act,
-      passive: `${v.O} ${v.hv} ${v.v3} by ${a.p}.`,
-      obj: v.O,
-      hv: `${v.hv} ${v.v3}`,
-      sub: `by ${a.p}`
-    });
-  }
+
+// Build full varied deck from BANK's Active-Passive items so user gets 200+ distinct real sentences
+const MAGIC_DECK = MAGIC_REAL.map(x => ({
+  e: x.e,
+  active: x.act,
+  actHi: x.actHi,
+  passive: x.pas,
+  pasHi: x.pasHi,
+  obj: x.obj,
+  hv: x.hv,
+  sub: x.sub
+}));
+
+// Add shuffled unique Active-Passive items from the main BANK (no duplicate "The pilot")
+const apBank = BANK.filter(x => x.cat === "AP" && !MAGIC_DECK.some(m => m.active === x.q));
+const shuffledAp = [...apBank].sort(() => Math.random() - 0.5);
+const AP_EMOJIS = ["✨", "📘", "📝", "🎯", "🌟", "💡", "🧩", "🏆"];
+for (const item of shuffledAp) {
+  if (MAGIC_DECK.length >= 200) break;
+  const parts = item.a.split(" by ");
+  const objPart = item.a.split(" ")[0] + (item.a.split(" ")[1] ? " " + item.a.split(" ")[1] : "");
+  MAGIC_DECK.push({
+    e: AP_EMOJIS[MAGIC_DECK.length % AP_EMOJIS.length],
+    active: item.q,
+    actHi: item.hi || "",
+    passive: item.a,
+    pasHi: "",
+    obj: objPart,
+    hv: item.tag || "Passive",
+    sub: parts[1] ? "by " + parts[1].replace(/[.?!]$/, "") : ""
+  });
 }
 let magicIdx = 0;
 
@@ -2411,8 +2421,8 @@ function renderMagicCard() {
   document.getElementById("magicTotal").textContent = MAGIC_DECK.length;
   document.getElementById("magicNum").textContent = magicIdx + 1;
   document.getElementById("magicEmoji").textContent = item.e;
-  document.getElementById("magicActiveText").textContent = item.active;
-  document.getElementById("magicPassiveText").textContent = item.passive;
+  document.getElementById("magicActiveText").innerHTML = escapeHtml(item.active) + (item.actHi ? `<div style="font-size:0.86rem;color:#334155;font-weight:700;margin-top:3px;">${escapeHtml(item.actHi)}</div>` : "");
+  document.getElementById("magicPassiveText").innerHTML = escapeHtml(item.passive) + (item.pasHi ? `<div style="font-size:0.86rem;color:#166534;font-weight:700;margin-top:3px;">${escapeHtml(item.pasHi)}</div>` : "");
   document.getElementById("magicPassiveBox").classList.remove("show");
   document.getElementById("magicSparkles").textContent = "⬇️ ✨ ⬇️";
   document.getElementById("magicSwapTokens").innerHTML = "";
