@@ -590,6 +590,39 @@
       font-size: 1.25rem; margin: 4px 0; min-height: 24px;
       transition: transform 0.35s ease, opacity 0.35s ease;
     }
+    .magic-input-wrap {
+      position: relative; z-index: 2;
+      max-width: 96%; margin: 6px auto 8px;
+      display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+    }
+    .magic-input {
+      flex: 1; min-width: 200px;
+      padding: 10px 12px; border-radius: 14px;
+      border: 2.5px solid #0284c7; background: #ffffff;
+      color: #0f172a; font-size: 0.95rem; font-weight: 800; outline: none;
+    }
+    .magic-input:focus { border-color: #16a34a; }
+    .magic-shelf {
+      margin-top: 10px; padding: 10px 12px;
+      border-radius: 16px; border: 2px dashed #f59e0b;
+      background: #fffbeb; text-align: left;
+    }
+    .magic-shelf-title {
+      font-size: 0.82rem; font-weight: 900; color: #92400e; margin-bottom: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .magic-items-row {
+      display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px;
+    }
+    .reward-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px;
+      background: #ffffff; border: 1.5px solid #fbbf24;
+      font-size: 0.78rem; font-weight: 800; color: #451a03;
+      box-shadow: 0 2px 0 #fcd34d;
+      animation: tokPop 0.35s ease backwards;
+    }
+
     .magic-passive-box {
       position: relative; z-index: 2;
       background: rgba(255,255,255,0.95);
@@ -928,7 +961,7 @@
         <button type="button" class="game-menu-card magic" onclick="startSelectedGame('MAGIC')">
           <div class="gm-icon">✈️✨</div>
           <div class="gm-title">Magic Voice Reveal</div>
-          <div class="gm-sub">200+ Animated Examples • Active → Passive</div>
+          <div class="gm-sub">1000+ Animated Examples • Active → Passive</div>
         </button>
         <button type="button" class="game-menu-card boss" onclick="startSelectedGame('BOSS')">
           <div class="gm-icon">🦉⚔️👾</div>
@@ -942,24 +975,43 @@
         </button>
       </div>
 
-      <!-- GAME 1: MAGIC VOICE REVEAL (VIDEO-STYLE ANIMATION, 200+ EXAMPLES) -->
+      <!-- GAME 1: MAGIC VOICE REVEAL (1000+ EXAMPLES + REWARD COLLECTOR) -->
       <div id="magicGamePanel" style="display:none;">
         <div class="magic-stage">
           <div class="magic-cloud c1">☁️</div>
           <div class="magic-cloud c2">☁️</div>
-          <div class="magic-scene-emoji" id="magicEmoji">✈️</div><br/>
-          <div class="magic-voice-pill">Active Voice • #<span id="magicNum">1</span> / <span id="magicTotal">200</span></div><br/>
-          <div class="magic-active-line" id="magicActiveText">The pilot flies the aeroplane.</div>
+          <div class="magic-scene-emoji" id="magicEmoji">🐱🐭</div><br/>
+          <div class="magic-voice-pill">Active Voice • #<span id="magicNum">1</span> / <span id="magicTotal">1000</span></div><br/>
+          <div class="magic-active-line" id="magicActiveText">Loading...</div>
           <div class="magic-sparkle-row" id="magicSparkles">⬇️ ✨ ⬇️</div>
+
+          <div class="magic-input-wrap">
+            <input type="text" id="magicUserInput" class="magic-input" placeholder="Yahan Passive Voice likhein..." onkeydown="if(event.key==='Enter') checkMagicAnswer()" />
+            <button type="button" class="btn" onclick="checkMagicAnswer()">✓ Check</button>
+          </div>
+
           <div class="magic-passive-box" id="magicPassiveBox">
             <div style="font-size:0.72rem;color:#475569;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:3px;">Passive Voice</div>
-            <div id="magicPassiveText">The aeroplane is flown by the pilot.</div>
+            <div id="magicPassiveText"></div>
             <div class="magic-swap-tokens" id="magicSwapTokens"></div>
           </div>
         </div>
+
+        <div class="feedback" id="magicFeedback"></div>
+
         <div class="action-row" style="justify-content:center;">
           <button class="btn hint-btn" id="magicRevealBtn" onclick="revealMagicPassive()">✨ Reveal Passive</button>
           <button class="btn next-btn" onclick="nextMagicCard()">Next Example &rarr;</button>
+        </div>
+
+        <div class="magic-shelf">
+          <div class="magic-shelf-title">
+            <span>🎁 My Collected Rewards (<span id="magicRewardCount">0</span>)</span>
+            <span style="font-size:0.74rem;color:#b45309;">Sahi = Naya Item | Galat = Pichhla Item Gayab!</span>
+          </div>
+          <div class="magic-items-row" id="magicRewardsRow">
+            <span style="font-size:0.78rem;color:#92400e;opacity:0.75;">Abhi koi item nahi hai — sahi jawab dekar jeetein!</span>
+          </div>
         </div>
       </div>
 
@@ -2348,7 +2400,7 @@ const MAGIC_REAL = [
   { e:"🚒", act:"The firemen put out the fire.", actHi:"दमकलकर्मियों ने आग बुझाई।", pas:"The fire was put out by the firemen.", pasHi:"आग दमकलकर्मियों के द्वारा बुझाई गई।", obj:"The fire", hv:"was put out", sub:"by the firemen" }
 ];
 
-// Build full varied deck from BANK's Active-Passive items so user gets 200+ distinct real sentences
+// Build 1000+ unique Active-Passive examples from MAGIC_REAL + main BANK
 const MAGIC_DECK = MAGIC_REAL.map(x => ({
   e: x.e,
   active: x.act,
@@ -2360,14 +2412,14 @@ const MAGIC_DECK = MAGIC_REAL.map(x => ({
   sub: x.sub
 }));
 
-// Add shuffled unique Active-Passive items from the main BANK (no duplicate "The pilot")
 const apBank = BANK.filter(x => x.cat === "AP" && !MAGIC_DECK.some(m => m.active === x.q));
 const shuffledAp = [...apBank].sort(() => Math.random() - 0.5);
-const AP_EMOJIS = ["✨", "📘", "📝", "🎯", "🌟", "💡", "🧩", "🏆"];
+const AP_EMOJIS = ["✨", "📘", "📝", "🎯", "🌟", "💡", "🧩", "🏆", "🚀", "🎈"];
 for (const item of shuffledAp) {
-  if (MAGIC_DECK.length >= 200) break;
+  if (MAGIC_DECK.length >= 1000) break;
   const parts = item.a.split(" by ");
-  const objPart = item.a.split(" ")[0] + (item.a.split(" ")[1] ? " " + item.a.split(" ")[1] : "");
+  const objWords = item.a.split(" ");
+  const objPart = objWords[0] + (objWords[1] ? " " + objWords[1] : "");
   MAGIC_DECK.push({
     e: AP_EMOJIS[MAGIC_DECK.length % AP_EMOJIS.length],
     active: item.q,
@@ -2379,6 +2431,19 @@ for (const item of shuffledAp) {
     sub: parts[1] ? "by " + parts[1].replace(/[.?!]$/, "") : ""
   });
 }
+
+// Reward pool: each correct answer unlocks a new item; wrong answer removes the last collected item
+const MAGIC_REWARDS_POOL = [
+  "🎧 Earbuds", "📱 iPhone", "⌚ Smart Watch", "🚲 Cycle", "🎸 Guitar",
+  "💻 Laptop", "🎮 Game Console", "👟 Shoes", "🎒 School Bag", "🕶️ Sunglasses",
+  "📷 Camera", "🎧 Headphones", "🏆 Gold Trophy", "⚽ Football", "🏏 Cricket Bat",
+  "📚 Story Book", "🧸 Teddy Bear", "🛴 Scooter", "🧢 Cap", "🎨 Art Kit",
+  "💎 Diamond", "👑 Crown", "🚀 Toy Rocket", "🚁 Drone", "🎁 Mystery Box",
+  "🍫 Chocolate", "🍕 Pizza", "🍦 Ice Cream", "🥇 Gold Medal", "🌟 Super Star"
+];
+let magicCollected = JSON.parse(localStorage.getItem("jd_magic_rewards") || "[]");
+let magicAnswered = false;
+let magicOrder = [];
 let magicIdx = 0;
 
 function openGamesHub() {
@@ -2405,6 +2470,7 @@ function startSelectedGame(tab) {
   document.getElementById("bossGamePanel").style.display = tab === "BOSS" ? "block" : "none";
   document.getElementById("matchGamePanel").style.display = tab === "MATCH" ? "block" : "none";
   if (tab === "MAGIC") {
+    shuffleMagicDeckOrder();
     document.getElementById("gamesSubTitle").textContent = "Magic Voice Reveal • " + MAGIC_DECK.length + " Examples";
     renderMagicCard();
   } else if (tab === "BOSS") {
@@ -2416,8 +2482,35 @@ function startSelectedGame(tab) {
   }
 }
 
+function shuffleMagicDeckOrder() {
+  magicOrder = Array.from({ length: MAGIC_DECK.length }, (_, i) => i);
+  for (let i = magicOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [magicOrder[i], magicOrder[j]] = [magicOrder[j], magicOrder[i]];
+  }
+  magicIdx = 0;
+}
+
+function renderMagicRewards() {
+  const row = document.getElementById("magicRewardsRow");
+  const cnt = document.getElementById("magicRewardCount");
+  if (!row || !cnt) return;
+  cnt.textContent = magicCollected.length;
+  if (magicCollected.length === 0) {
+    row.innerHTML = `<span style="font-size:0.78rem;color:#92400e;opacity:0.75;">Abhi koi item nahi hai — sahi jawab dekar jeetein!</span>`;
+    return;
+  }
+  row.innerHTML = magicCollected.map(item => `<span class="reward-chip">${escapeHtml(item)}</span>`).join("");
+}
+
+function getCurrentMagicItem() {
+  if (!magicOrder || magicOrder.length !== MAGIC_DECK.length) shuffleMagicDeckOrder();
+  return MAGIC_DECK[magicOrder[magicIdx]];
+}
+
 function renderMagicCard() {
-  const item = MAGIC_DECK[magicIdx];
+  const item = getCurrentMagicItem();
+  magicAnswered = false;
   document.getElementById("magicTotal").textContent = MAGIC_DECK.length;
   document.getElementById("magicNum").textContent = magicIdx + 1;
   document.getElementById("magicEmoji").textContent = item.e;
@@ -2426,10 +2519,60 @@ function renderMagicCard() {
   document.getElementById("magicPassiveBox").classList.remove("show");
   document.getElementById("magicSparkles").textContent = "⬇️ ✨ ⬇️";
   document.getElementById("magicSwapTokens").innerHTML = "";
+  const inp = document.getElementById("magicUserInput");
+  if (inp) inp.value = "";
+  const fb = document.getElementById("magicFeedback");
+  if (fb) { fb.style.display = "none"; fb.className = "feedback"; }
+  renderMagicRewards();
+}
+
+function checkMagicAnswer() {
+  if (magicAnswered) return;
+  const item = getCurrentMagicItem();
+  const inp = document.getElementById("magicUserInput");
+  const userRaw = inp ? inp.value.trim() : "";
+  const fb = document.getElementById("magicFeedback");
+  if (!userRaw) {
+    fb.className = "feedback hint";
+    fb.innerHTML = "Pehle box mein Passive Voice likhein!";
+    fb.style.display = "block";
+    return;
+  }
+  magicAnswered = true;
+  const isOk = norm(userRaw) === norm(item.passive);
+  revealMagicPassive();
+  if (isOk) {
+    score += 15;
+    streak++;
+    // Pick a new reward item not yet collected (or random if all collected)
+    const remaining = MAGIC_REWARDS_POOL.filter(r => !magicCollected.includes(r));
+    const reward = remaining.length > 0
+      ? remaining[Math.floor(Math.random() * remaining.length)]
+      : MAGIC_REWARDS_POOL[Math.floor(Math.random() * MAGIC_REWARDS_POOL.length)];
+    magicCollected.push(reward);
+    localStorage.setItem("jd_magic_rewards", JSON.stringify(magicCollected));
+    fb.className = "feedback ok";
+    fb.innerHTML = `🎉 Sahi jawab! Aapko mila: <strong>${escapeHtml(reward)}</strong> (+15 Score)`;
+  } else {
+    streak = 0;
+    let lostMsg = "Koi item nahi tha.";
+    if (magicCollected.length > 0) {
+      const lost = magicCollected.pop();
+      localStorage.setItem("jd_magic_rewards", JSON.stringify(magicCollected));
+      lostMsg = `Aapka pichhla item <strong>${escapeHtml(lost)}</strong> chala gaya!`;
+    }
+    fb.className = "feedback err";
+    fb.innerHTML = `❌ Galat! ${lostMsg}<br/>Sahi jawab: <strong>${escapeHtml(item.passive)}</strong>`;
+  }
+  fb.style.display = "block";
+  document.getElementById("gScore").textContent = score;
+  renderMagicRewards();
+  saveState();
+  syncProgressToFirebase();
 }
 
 function revealMagicPassive() {
-  const item = MAGIC_DECK[magicIdx];
+  const item = getCurrentMagicItem();
   document.getElementById("magicSparkles").textContent = "✨🌟 Magic Swap! 🌟✨";
   document.getElementById("magicPassiveBox").classList.add("show");
   document.getElementById("magicSwapTokens").innerHTML =
@@ -2439,6 +2582,7 @@ function revealMagicPassive() {
 }
 
 function nextMagicCard() {
+  if (!magicOrder || magicOrder.length !== MAGIC_DECK.length) shuffleMagicDeckOrder();
   magicIdx = (magicIdx + 1) % MAGIC_DECK.length;
   renderMagicCard();
 }
