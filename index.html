@@ -527,6 +527,95 @@
     .match-btn.done { border-color: #16a34a; background: #dcfce7; color: #14532d; opacity: 0.85; }
     .match-btn.bad { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
 
+
+    /* ================= MAGIC ACTIVE-PASSIVE ANIMATION GAME ================= */
+    .game-pick-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (min-width: 560px) { .game-pick-grid { grid-template-columns: repeat(3, 1fr); } }
+    .game-menu-card {
+      text-align: center; border: 3px solid #cbd5e1; border-radius: 22px; padding: 18px 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      cursor: pointer; box-shadow: 0 6px 0 #cbd5e1; transition: transform 0.1s ease;
+    }
+    .game-menu-card:active { transform: translateY(3px); box-shadow: 0 3px 0 #cbd5e1; }
+    .game-menu-card.boss { border-color: #fbbf24; background: linear-gradient(180deg, #fffdf0 0%, #fef3c7 100%); box-shadow: 0 6px 0 #d97706; }
+    .game-menu-card.match { border-color: #60a5fa; background: linear-gradient(180deg, #f8fbff 0%, #dbeafe 100%); box-shadow: 0 6px 0 #2563eb; }
+    .game-menu-card.magic { border-color: #4ade80; background: linear-gradient(180deg, #f4fdf7 0%, #dcfce7 100%); box-shadow: 0 6px 0 #16a34a; }
+    .gm-icon { font-size: 2.3rem; line-height: 1; margin-bottom: 6px; }
+    .gm-title { font-weight: 900; font-size: 1.02rem; color: #1e3a5f; }
+    .gm-sub { font-size: 0.78rem; color: #475569; font-weight: 700; margin-top: 3px; }
+
+    .magic-stage {
+      position: relative; overflow: hidden;
+      border-radius: 24px; border: 3px solid #7dd3fc;
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 65%, #e0f2fe 100%);
+      padding: 18px 14px 20px; margin-bottom: 14px;
+      text-align: center; min-height: 220px;
+      box-shadow: inset 0 -6px 0 rgba(255,255,255,0.45), 0 8px 18px rgba(14,165,233,0.18);
+    }
+    .magic-cloud {
+      position: absolute; font-size: 2.4rem; opacity: 0.78; pointer-events: none;
+      animation: cloudDrift 14s linear infinite;
+    }
+    .magic-cloud.c1 { top: 10px; left: -10%; animation-duration: 16s; }
+    .magic-cloud.c2 { top: 65px; left: -20%; animation-duration: 21s; font-size: 1.9rem; }
+    @keyframes cloudDrift {
+      from { transform: translateX(0); }
+      to { transform: translateX(130vw); }
+    }
+    .magic-scene-emoji {
+      position: relative; z-index: 2;
+      font-size: 3.1rem; line-height: 1.1; margin: 2px auto 8px;
+      display: inline-block;
+      filter: drop-shadow(0 6px 8px rgba(15,23,42,0.22));
+      animation: sceneFly 2.4s ease-in-out infinite;
+    }
+    @keyframes sceneFly {
+      0%, 100% { transform: translateY(0) translateX(-4px) rotate(-2deg); }
+      50% { transform: translateY(-8px) translateX(6px) rotate(3deg); }
+    }
+    .magic-voice-pill {
+      position: relative; z-index: 2;
+      display: inline-block; padding: 3px 12px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase;
+      background: #0f3057; color: #fde047; margin-bottom: 5px;
+    }
+    .magic-active-line {
+      position: relative; z-index: 2;
+      font-size: 1.24rem; font-weight: 900; color: #0f172a;
+      background: rgba(255,255,255,0.88); display: inline-block;
+      padding: 6px 14px; border-radius: 14px; margin-bottom: 8px;
+    }
+    .magic-sparkle-row {
+      position: relative; z-index: 2;
+      font-size: 1.25rem; margin: 4px 0; min-height: 24px;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .magic-passive-box {
+      position: relative; z-index: 2;
+      background: rgba(255,255,255,0.95);
+      border: 2.5px dashed #16a34a; border-radius: 16px;
+      padding: 10px 14px; margin: 4px auto 0; max-width: 96%;
+      font-size: 1.18rem; font-weight: 900; color: #15803d;
+      opacity: 0; transform: scale(0.85) translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .magic-passive-box.show { opacity: 1; transform: scale(1) translateY(0); }
+    .magic-swap-tokens {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+      margin-top: 8px; position: relative; z-index: 2;
+    }
+    .tok {
+      padding: 4px 9px; border-radius: 10px; font-size: 0.85rem; font-weight: 800;
+      animation: tokPop 0.35s ease backwards;
+    }
+    .tok.obj { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; }
+    .tok.hv { background: #fef3c7; color: #92400e; border: 1.5px solid #fbbf24; }
+    .tok.sub { background: #dbeafe; color: #1e40af; border: 1.5px solid #60a5fa; }
+    @keyframes tokPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     /* ================= MODALS ================= */
     .modal-ov {
       position: fixed; inset: 0; z-index: 10050; display: none;
@@ -825,26 +914,57 @@
       <div class="game-header">
         <div>
           <h1>🎮 JD Coaching — Grammar Games</h1>
-          <small>Owl vs. Monster &bull; Helping Verb Match</small>
+          <small id="gamesSubTitle">Select a game to start playing</small>
         </div>
         <div class="stats">
           <span class="pill score-pill">🏆 <span id="gScore">0</span></span>
+          <button class="btn sec" id="gamesBackBtn" style="display:none;" onclick="showGamesMenu()">&larr; All Games</button>
           <button class="btn home-btn" onclick="goHomeHub()">&larr; Home Menu</button>
         </div>
       </div>
 
-      <div class="game-pick-grid">
-        <button type="button" class="game-pick-card active" id="pickBossBtn" onclick="switchGameTab('BOSS')">
-          <div style="font-weight:900;font-size:1rem;color:#1e3a5f;">🦉⚔️👾 Owl vs. Monster</div>
-          <div style="font-size:0.8rem;color:#475569;font-weight:700;">Boss Battle • 100 HP each</div>
+      <!-- MENU: shown first; no game is visible until user clicks one -->
+      <div id="gamesMenuPanel" class="game-pick-grid">
+        <button type="button" class="game-menu-card magic" onclick="startSelectedGame('MAGIC')">
+          <div class="gm-icon">✈️✨</div>
+          <div class="gm-title">Magic Voice Reveal</div>
+          <div class="gm-sub">200+ Animated Examples • Active → Passive</div>
         </button>
-        <button type="button" class="game-pick-card" id="pickMatchBtn" onclick="switchGameTab('MATCH')">
-          <div style="font-weight:900;font-size:1rem;color:#1e3a5f;">🧩 Helping Verb Match</div>
-          <div style="font-size:0.8rem;color:#475569;font-weight:700;">Jodi Milao • Tense + Formula</div>
+        <button type="button" class="game-menu-card boss" onclick="startSelectedGame('BOSS')">
+          <div class="gm-icon">🦉⚔️👾</div>
+          <div class="gm-title">Owl vs. Monster</div>
+          <div class="gm-sub">Boss Battle • 100 HP each</div>
+        </button>
+        <button type="button" class="game-menu-card match" onclick="startSelectedGame('MATCH')">
+          <div class="gm-icon">🧩</div>
+          <div class="gm-title">Helping Verb Match</div>
+          <div class="gm-sub">Jodi Milao • Tense + Formula</div>
         </button>
       </div>
 
-      <div id="bossGamePanel">
+      <!-- GAME 1: MAGIC VOICE REVEAL (VIDEO-STYLE ANIMATION, 200+ EXAMPLES) -->
+      <div id="magicGamePanel" style="display:none;">
+        <div class="magic-stage">
+          <div class="magic-cloud c1">☁️</div>
+          <div class="magic-cloud c2">☁️</div>
+          <div class="magic-scene-emoji" id="magicEmoji">✈️</div><br/>
+          <div class="magic-voice-pill">Active Voice • #<span id="magicNum">1</span> / <span id="magicTotal">200</span></div><br/>
+          <div class="magic-active-line" id="magicActiveText">The pilot flies the aeroplane.</div>
+          <div class="magic-sparkle-row" id="magicSparkles">⬇️ ✨ ⬇️</div>
+          <div class="magic-passive-box" id="magicPassiveBox">
+            <div style="font-size:0.72rem;color:#475569;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:3px;">Passive Voice</div>
+            <div id="magicPassiveText">The aeroplane is flown by the pilot.</div>
+            <div class="magic-swap-tokens" id="magicSwapTokens"></div>
+          </div>
+        </div>
+        <div class="action-row" style="justify-content:center;">
+          <button class="btn hint-btn" id="magicRevealBtn" onclick="revealMagicPassive()">✨ Reveal Passive</button>
+          <button class="btn next-btn" onclick="nextMagicCard()">Next Example &rarr;</button>
+        </div>
+      </div>
+
+      <!-- GAME 2: OWL VS MONSTER -->
+      <div id="bossGamePanel" style="display:none;">
         <div class="hp-row">
           <div class="hp-box">
             <div style="font-weight:800;font-size:0.86rem;">🦉 JD Owl: <span id="owlHpTxt">100</span> HP</div>
@@ -868,6 +988,7 @@
         </div>
       </div>
 
+      <!-- GAME 3: HELPING VERB MATCH -->
       <div id="matchGamePanel" style="display:none;">
         <div class="q-box">
           <div class="tag-row">
@@ -1696,22 +1817,125 @@ const MATCH_PAIRS = [
 let owlHp = 100, monsterHp = 100, bossCurrent = null, bossLocked = false;
 let matchLeftSel = null, matchRightSel = null, matchPairsRound = [], matchDoneSet = new Set();
 
+/* ================= 200+ MAGIC VOICE REVEAL EXAMPLES ================= */
+const MAGIC_ACTORS = [
+  { s:"The pilot", p:"the pilot", e:"✈️" },
+  { s:"The chef", p:"the chef", e:"👨‍🍳" },
+  { s:"The doctor", p:"the doctor", e:"👨‍⚕️" },
+  { s:"The teacher", p:"the teacher", e:"👩‍🏫" },
+  { s:"The farmer", p:"the farmer", e:"👨‍🌾" },
+  { s:"The painter", p:"the painter", e:"🎨" },
+  { s:"The singer", p:"the singer", e:"🎤" },
+  { s:"The tailor", p:"the tailor", e:"🧵" },
+  { s:"The baker", p:"the baker", e:"🧁" },
+  { s:"The driver", p:"the driver", e:"🚗" }
+];
+const MAGIC_VERBS = [
+  { v1:"flies", v3:"flown", hv:"is", o:"the aeroplane", O:"The aeroplane", e:"✈️" },
+  { v1:"cooks", v3:"cooked", hv:"is", o:"the food", O:"The food", e:"🍛" },
+  { v1:"checks", v3:"checked", hv:"is", o:"the patient", O:"The patient", e:"🩺" },
+  { v1:"teaches", v3:"taught", hv:"is", o:"English grammar", O:"English grammar", e:"📚" },
+  { v1:"grows", v3:"grown", hv:"are", o:"fresh crops", O:"Fresh crops", e:"🌾" },
+  { v1:"paints", v3:"painted", hv:"is", o:"a picture", O:"A picture", e:"🖼️" },
+  { v1:"sings", v3:"sung", hv:"is", o:"a sweet song", O:"A sweet song", e:"🎵" },
+  { v1:"stitches", v3:"stitched", hv:"is", o:"a new shirt", O:"A new shirt", e:"👕" },
+  { v1:"bakes", v3:"baked", hv:"is", o:"a tasty cake", O:"A tasty cake", e:"🎂" },
+  { v1:"drives", v3:"driven", hv:"is", o:"the school bus", O:"The school bus", e:"🚌" },
+  { v1:"writes", v3:"written", hv:"is", o:"a letter", O:"A letter", e:"✉️" },
+  { v1:"reads", v3:"read", hv:"is", o:"a storybook", O:"A storybook", e:"📖" },
+  { v1:"opens", v3:"opened", hv:"is", o:"the classroom door", O:"The classroom door", e:"🚪" },
+  { v1:"cleans", v3:"cleaned", hv:"is", o:"the whiteboard", O:"The whiteboard", e:"🧽" },
+  { v1:"plays", v3:"played", hv:"is", o:"cricket", O:"Cricket", e:"🏏" },
+  { v1:"builds", v3:"built", hv:"is", o:"a strong house", O:"A strong house", e:"🏠" },
+  { v1:"repairs", v3:"repaired", hv:"is", o:"the bicycle", O:"The bicycle", e:"🚲" },
+  { v1:"catches", v3:"caught", hv:"is", o:"the ball", O:"The ball", e:"⚽" },
+  { v1:"watches", v3:"watched", hv:"is", o:"the match", O:"The match", e:"📺" },
+  { v1:"waters", v3:"watered", hv:"are", o:"the plants", O:"The plants", e:"🌱" }
+];
+const MAGIC_DECK = [];
+// First example matches the user's aeroplane video
+MAGIC_DECK.push({
+  e:"✈️",
+  active:"The pilot flies the aeroplane.",
+  passive:"The aeroplane is flown by the pilot.",
+  obj:"The aeroplane", hv:"is flown", sub:"by the pilot"
+});
+for (const a of MAGIC_ACTORS) {
+  for (const v of MAGIC_VERBS) {
+    const act = `${a.s} ${v.v1} ${v.o}.`;
+    if (act === MAGIC_DECK[0].active) continue;
+    MAGIC_DECK.push({
+      e: v.e || a.e,
+      active: act,
+      passive: `${v.O} ${v.hv} ${v.v3} by ${a.p}.`,
+      obj: v.O,
+      hv: `${v.hv} ${v.v3}`,
+      sub: `by ${a.p}`
+    });
+  }
+}
+let magicIdx = 0;
+
 function openGamesHub() {
   document.getElementById("homeHub").style.display = "none";
   document.getElementById("gameScreen").style.display = "none";
   document.getElementById("gamesScreen").style.display = "block";
   document.getElementById("gScore").textContent = score;
-  switchGameTab("BOSS");
+  showGamesMenu();
 }
 
-function switchGameTab(tab) {
-  const isBoss = tab === "BOSS";
-  document.getElementById("pickBossBtn").classList.toggle("active", isBoss);
-  document.getElementById("pickMatchBtn").classList.toggle("active", !isBoss);
-  document.getElementById("bossGamePanel").style.display = isBoss ? "block" : "none";
-  document.getElementById("matchGamePanel").style.display = isBoss ? "none" : "block";
-  if (isBoss) { if (!bossCurrent) resetBossBattle(); }
-  else { initMatchRound(); }
+function showGamesMenu() {
+  document.getElementById("gamesMenuPanel").style.display = "grid";
+  document.getElementById("magicGamePanel").style.display = "none";
+  document.getElementById("bossGamePanel").style.display = "none";
+  document.getElementById("matchGamePanel").style.display = "none";
+  document.getElementById("gamesBackBtn").style.display = "none";
+  document.getElementById("gamesSubTitle").textContent = "Select a game to start playing";
+}
+
+function startSelectedGame(tab) {
+  document.getElementById("gamesMenuPanel").style.display = "none";
+  document.getElementById("gamesBackBtn").style.display = "inline-flex";
+  document.getElementById("magicGamePanel").style.display = tab === "MAGIC" ? "block" : "none";
+  document.getElementById("bossGamePanel").style.display = tab === "BOSS" ? "block" : "none";
+  document.getElementById("matchGamePanel").style.display = tab === "MATCH" ? "block" : "none";
+  if (tab === "MAGIC") {
+    document.getElementById("gamesSubTitle").textContent = "Magic Voice Reveal • " + MAGIC_DECK.length + " Examples";
+    renderMagicCard();
+  } else if (tab === "BOSS") {
+    document.getElementById("gamesSubTitle").textContent = "Owl vs. Monster • Boss Battle";
+    resetBossBattle();
+  } else {
+    document.getElementById("gamesSubTitle").textContent = "Helping Verb Match • Jodi Milao";
+    initMatchRound();
+  }
+}
+
+function renderMagicCard() {
+  const item = MAGIC_DECK[magicIdx];
+  document.getElementById("magicTotal").textContent = MAGIC_DECK.length;
+  document.getElementById("magicNum").textContent = magicIdx + 1;
+  document.getElementById("magicEmoji").textContent = item.e;
+  document.getElementById("magicActiveText").textContent = item.active;
+  document.getElementById("magicPassiveText").textContent = item.passive;
+  document.getElementById("magicPassiveBox").classList.remove("show");
+  document.getElementById("magicSparkles").textContent = "⬇️ ✨ ⬇️";
+  document.getElementById("magicSwapTokens").innerHTML = "";
+}
+
+function revealMagicPassive() {
+  const item = MAGIC_DECK[magicIdx];
+  document.getElementById("magicSparkles").textContent = "✨🌟 Magic Swap! 🌟✨";
+  document.getElementById("magicPassiveBox").classList.add("show");
+  document.getElementById("magicSwapTokens").innerHTML =
+    `<span class="tok obj">${escapeHtml(item.obj)}</span>` +
+    `<span class="tok hv">${escapeHtml(item.hv)}</span>` +
+    `<span class="tok sub">${escapeHtml(item.sub)}</span>`;
+}
+
+function nextMagicCard() {
+  magicIdx = (magicIdx + 1) % MAGIC_DECK.length;
+  renderMagicCard();
 }
 
 function syncBossHpUi() {
