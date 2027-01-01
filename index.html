@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <title>JD Coaching — English Learning Hub (Class 1–12)</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#1e3a5f" />
@@ -1058,6 +1058,33 @@
       font-size: 0.76rem; font-weight: 900;
     }
 
+
+    /* ================= SETTINGS: KEYBOARD AUTO-ADJUST (ON / OFF) ================= */
+    .kb-toggle-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: rgba(30, 41, 59, 0.78); border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
+    }
+    .kb-toggle-row strong { font-size: 0.85rem; color: #f8fafc; display: block; }
+    .kb-toggle-row small { font-size: 0.74rem; color: #94a3b8; display: block; }
+    .kb-switch-btn {
+      padding: 7px 14px; border-radius: 999px; border: 2px solid #60a5fa;
+      background: #2563eb; color: #ffffff; font-weight: 900; font-size: 0.78rem;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .kb-switch-btn.off { background: #334155; border-color: #64748b; color: #cbd5e1; }
+
+    body.kb-auto.kb-open #gamesScreen .game-header { display: none; }
+    body.kb-auto.kb-open #stairsGamePanel .part-bar { display: none; }
+    body.kb-auto.kb-open #stairsGamePanel .stairs-stage { height: 118px; transition: height 0.22s ease; }
+    body.kb-auto.kb-open #stairsGamePanel .verb-emoji { font-size: 1.5rem; }
+    body.kb-auto.kb-open #stairsGamePanel .verb-hindi { font-size: 1.12rem; }
+    body.kb-auto.kb-open #magicGamePanel .magic-stage { padding: 10px 10px 12px; }
+    body.kb-auto.kb-open #magicGamePanel .magic-scene-emoji { font-size: 1.65rem; margin: 0 auto 4px; }
+    body.kb-auto.kb-open #magicGamePanel .magic-sparkle-row { display: none; }
+    body.kb-auto.kb-open #magicGamePanel .magic-active-line { font-size: 1.0rem; padding: 5px 10px; margin-bottom: 6px; }
+    body.kb-auto.kb-open #magicGamePanel .magic-shelf { display: none; }
+
     /* ================= MODALS ================= */
     .modal-ov {
       position: fixed; inset: 0; z-index: 10050; display: none;
@@ -1612,6 +1639,14 @@
         <button type="button" class="theme-opt-btn t-ocean" id="thOcean" onclick="setStudentTheme('ocean')">🌊 Ocean Mint</button>
         <button type="button" class="theme-opt-btn t-cosmic" id="thCosmic" onclick="setStudentTheme('cosmic')">🌙 Cosmic Dark</button>
         <button type="button" class="theme-opt-btn t-lavender" id="thLavender" onclick="setStudentTheme('lavender')">🌸 Soft Lavender</button>
+      </div>
+
+      <div class="kb-toggle-row">
+        <div>
+          <strong>⌨️ Keyboard Auto-Adjust</strong>
+          <small>Mobile keyboard khulne par stage chhoti karein</small>
+        </div>
+        <button type="button" class="kb-switch-btn" id="kbAutoBtn" onclick="toggleKbAuto()">ON</button>
       </div>
 
       <label class="prof-label">Student Name (पूरा नाम)</label>
@@ -3461,6 +3496,52 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
 }
+
+
+/* ================= KEYBOARD AUTO-ADJUST ENGINE ================= */
+const KB_AUTO_KEY = "jd_kb_auto_adjust";
+function isKbAutoEnabled() {
+  const v = localStorage.getItem(KB_AUTO_KEY);
+  return v === null ? true : v === "true";
+}
+function applyKbAutoUi() {
+  const enabled = isKbAutoEnabled();
+  document.body.classList.toggle("kb-auto", enabled);
+  const btn = document.getElementById("kbAutoBtn");
+  if (btn) {
+    btn.textContent = enabled ? "ON" : "OFF";
+    btn.classList.toggle("off", !enabled);
+  }
+}
+function toggleKbAuto() {
+  const next = !isKbAutoEnabled();
+  localStorage.setItem(KB_AUTO_KEY, String(next));
+  if (!next) document.body.classList.remove("kb-open");
+  applyKbAutoUi();
+}
+(function initKbAutoListeners() {
+  applyKbAutoUi();
+  const inputIds = ["inpV1", "inpV2", "inpV3", "magicUserInput"];
+  inputIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("focus", () => {
+      if (!isKbAutoEnabled()) return;
+      document.body.classList.add("kb-open");
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 220);
+    });
+    el.addEventListener("blur", () => {
+      setTimeout(() => {
+        const active = document.activeElement;
+        if (!active || !inputIds.includes(active.id)) {
+          document.body.classList.remove("kb-open");
+        }
+      }, 150);
+    });
+  });
+})();
 
 saveState();
 </script>
