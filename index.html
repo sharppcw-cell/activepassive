@@ -2414,14 +2414,54 @@ const MAGIC_DECK = MAGIC_REAL.map(x => ({
 
 const apBank = BANK.filter(x => x.cat === "AP" && !MAGIC_DECK.some(m => m.active === x.q));
 const shuffledAp = [...apBank].sort(() => Math.random() - 0.5);
-const AP_EMOJIS = ["✨", "📘", "📝", "🎯", "🌟", "💡", "🧩", "🏆", "🚀", "🎈"];
+function getMatchingEmoji(sentence) {
+  const s = String(sentence || "").toLowerCase();
+  if (s.includes("apple")) return "🍎";
+  if (s.includes("mango")) return "🥭";
+  if (s.includes("milk")) return "🥛";
+  if (s.includes("water")) return "💧";
+  if (s.includes("dinner") || s.includes("food") || s.includes("biryani")) return "🍽️";
+  if (s.includes("cake")) return "🎂";
+  if (s.includes("letter")) return "✉️";
+  if (s.includes("newspaper")) return "📰";
+  if (s.includes("notes")) return "📝";
+  if (s.includes("book") || s.includes("story") || s.includes("chapter")) return "📖";
+  if (s.includes("cricket")) return "🏏";
+  if (s.includes("football")) return "⚽";
+  if (s.includes("guitar")) return "🎸";
+  if (s.includes("song") || s.includes("sing")) return "🎵";
+  if (s.includes("car")) return "🚗";
+  if (s.includes("bus")) return "🚌";
+  if (s.includes("bicycle")) return "🚲";
+  if (s.includes("aeroplane") || s.includes("plane") || s.includes("pilot")) return "✈️";
+  if (s.includes("laptop")) return "💻";
+  if (s.includes("picture") || s.includes("paint")) return "🎨";
+  if (s.includes("wall")) return "🧱";
+  if (s.includes("door")) return "🚪";
+  if (s.includes("window")) return "🪟";
+  if (s.includes("box")) return "📦";
+  if (s.includes("table")) return "🪑";
+  if (s.includes("room") || s.includes("house")) return "🏠";
+  if (s.includes("clean")) return "🧹";
+  if (s.includes("sum") || s.includes("question") || s.includes("puzzle")) return "🧮";
+  if (s.includes("plant")) return "🌱";
+  if (s.includes("cat") && s.includes("mouse")) return "🐱🐭";
+  if (s.includes("dog")) return "🐕";
+  if (s.includes("cow")) return "🐮";
+  if (s.includes("lion")) return "🦁";
+  if (s.includes("fish") || s.includes("eagle")) return "🦅";
+  if (s.includes("shirt") || s.includes("tailor")) return "👕";
+  if (s.includes("patient") || s.includes("doctor")) return "👨‍⚕️";
+  if (s.includes("teacher")) return "👩‍🏫";
+  return "📘";
+}
 for (const item of shuffledAp) {
   if (MAGIC_DECK.length >= 1000) break;
   const parts = item.a.split(" by ");
   const objWords = item.a.split(" ");
   const objPart = objWords[0] + (objWords[1] ? " " + objWords[1] : "");
   MAGIC_DECK.push({
-    e: AP_EMOJIS[MAGIC_DECK.length % AP_EMOJIS.length],
+    e: getMatchingEmoji(item.q),
     active: item.q,
     actHi: item.hi || "",
     passive: item.a,
