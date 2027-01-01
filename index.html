@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JD Coaching — English Learning Hub (Class 1–12)</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="JD Coaching" />
+
   <style>
     :root {
       --bg-cream: #fffdf5;
@@ -64,6 +71,28 @@
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .splash.hide { opacity: 0; transform: scale(1.03); pointer-events: none; }
+    .splash-fs-btn {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 10001;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #1e3a5f;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(30, 58, 95, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .splash-fs-btn:active { transform: translateY(2px); }
+
     .splash-admin-btn {
       position: fixed;
       top: 14px;
@@ -1079,6 +1108,7 @@
     <div class="ambient-orb orb1"></div>
     <div class="ambient-orb orb2"></div>
     <div class="ambient-orb orb3"></div>
+    <button type="button" class="splash-fs-btn" id="splashFsBtn" onclick="toggleFullScreen()" title="Full Screen">⛶ Full</button>
     <button class="clay-admin-btn splash-admin-btn" onclick="openAdminModal()">🔑 Admin</button>
     <div class="splash-card">
       <div class="owl-stage">
@@ -1140,6 +1170,7 @@
       <div class="hub-topbar">
         <button class="clay-icon-btn" title="Login Screen" onclick="replayIntro()">🏠</button>
         <div class="top-right-btns">
+          <button type="button" class="clay-icon-btn" id="hubFsBtn" title="Full Screen" onclick="toggleFullScreen()">⛶</button>
           <button class="clay-icon-btn" title="Student Profile & Settings" onclick="openProfileModal()">⚙️</button>
         </div>
       </div>
@@ -3398,6 +3429,37 @@ function checkStairsVerb() {
   document.getElementById("gScore").textContent = score;
   saveState();
   syncProgressToFirebase();
+}
+
+
+/* ================= FULL SCREEN TOGGLE & PWA SERVICE WORKER ================= */
+function toggleFullScreen() {
+  const doc = window.document;
+  const docEl = doc.documentElement;
+  const isFs = doc.fullscreenElement || doc.webkitFullscreenElement || doc.mozFullScreenElement || doc.msFullscreenElement;
+  if (!isFs) {
+    const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.mozRequestFullScreen || docEl.msRequestFullscreen;
+    if (req) req.call(docEl).catch(() => {});
+  } else {
+    const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.mozCancelFullScreen || doc.msExitFullscreen;
+    if (exit) exit.call(doc).catch(() => {});
+  }
+}
+
+function updateFsButtons() {
+  const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+  const sBtn = document.getElementById("splashFsBtn");
+  const hBtn = document.getElementById("hubFsBtn");
+  if (sBtn) sBtn.textContent = isFs ? "✕ Exit" : "⛶ Full";
+  if (hBtn) hBtn.textContent = isFs ? "✕" : "⛶";
+}
+document.addEventListener("fullscreenchange", updateFsButtons);
+document.addEventListener("webkitfullscreenchange", updateFsButtons);
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
 }
 
 saveState();
