@@ -1646,7 +1646,7 @@
           <strong>⌨️ Keyboard Auto-Adjust</strong>
           <small>Mobile keyboard khulne par stage chhoti karein</small>
         </div>
-        <button type="button" class="kb-switch-btn" id="kbAutoBtn" onclick="toggleKbAuto()">ON</button>
+        <button type="button" class="kb-switch-btn off" id="kbAutoBtn" onclick="toggleKbAuto()">OFF</button>
       </div>
 
       <label class="prof-label">Student Name (पूरा नाम)</label>
@@ -3502,7 +3502,7 @@ if ("serviceWorker" in navigator) {
 const KB_AUTO_KEY = "jd_kb_auto_adjust";
 function isKbAutoEnabled() {
   const v = localStorage.getItem(KB_AUTO_KEY);
-  return v === null ? true : v === "true";
+  return v === null ? false : v === "true";
 }
 function applyKbAutoUi() {
   const enabled = isKbAutoEnabled();
