@@ -1803,291 +1803,6 @@ function recordResult(isOk, userText, isMcq = false) {
     );
   }
   
-/* ================= GRAMMAR GAMES ENGINE ================= */
-const MATCH_PAIRS = [
-  { tense: "Present Indefinite", formula: "V1 (s/es) / do-does" },
-  { tense: "Present Continuous", formula: "is/am/are + V4 (ing)" },
-  { tense: "Present Perfect", formula: "has/have + V3" },
-  { tense: "Past Indefinite", formula: "V2 / did + V1" },
-  { tense: "Past Continuous", formula: "was/were + V4 (ing)" },
-  { tense: "Past Perfect", formula: "had + V3" },
-  { tense: "Future Indefinite", formula: "will/shall + V1" },
-  { tense: "Future Perfect", formula: "will/shall have + V3" }
-];
-let owlHp = 100, monsterHp = 100, bossCurrent = null, bossLocked = false;
-let matchLeftSel = null, matchRightSel = null, matchPairsRound = [], matchDoneSet = new Set();
-
-/* ================= 200+ MAGIC VOICE REVEAL EXAMPLES ================= */
-const MAGIC_ACTORS = [
-  { s:"The pilot", p:"the pilot", e:"✈️" },
-  { s:"The chef", p:"the chef", e:"👨‍🍳" },
-  { s:"The doctor", p:"the doctor", e:"👨‍⚕️" },
-  { s:"The teacher", p:"the teacher", e:"👩‍🏫" },
-  { s:"The farmer", p:"the farmer", e:"👨‍🌾" },
-  { s:"The painter", p:"the painter", e:"🎨" },
-  { s:"The singer", p:"the singer", e:"🎤" },
-  { s:"The tailor", p:"the tailor", e:"🧵" },
-  { s:"The baker", p:"the baker", e:"🧁" },
-  { s:"The driver", p:"the driver", e:"🚗" }
-];
-const MAGIC_VERBS = [
-  { v1:"flies", v3:"flown", hv:"is", o:"the aeroplane", O:"The aeroplane", e:"✈️" },
-  { v1:"cooks", v3:"cooked", hv:"is", o:"the food", O:"The food", e:"🍛" },
-  { v1:"checks", v3:"checked", hv:"is", o:"the patient", O:"The patient", e:"🩺" },
-  { v1:"teaches", v3:"taught", hv:"is", o:"English grammar", O:"English grammar", e:"📚" },
-  { v1:"grows", v3:"grown", hv:"are", o:"fresh crops", O:"Fresh crops", e:"🌾" },
-  { v1:"paints", v3:"painted", hv:"is", o:"a picture", O:"A picture", e:"🖼️" },
-  { v1:"sings", v3:"sung", hv:"is", o:"a sweet song", O:"A sweet song", e:"🎵" },
-  { v1:"stitches", v3:"stitched", hv:"is", o:"a new shirt", O:"A new shirt", e:"👕" },
-  { v1:"bakes", v3:"baked", hv:"is", o:"a tasty cake", O:"A tasty cake", e:"🎂" },
-  { v1:"drives", v3:"driven", hv:"is", o:"the school bus", O:"The school bus", e:"🚌" },
-  { v1:"writes", v3:"written", hv:"is", o:"a letter", O:"A letter", e:"✉️" },
-  { v1:"reads", v3:"read", hv:"is", o:"a storybook", O:"A storybook", e:"📖" },
-  { v1:"opens", v3:"opened", hv:"is", o:"the classroom door", O:"The classroom door", e:"🚪" },
-  { v1:"cleans", v3:"cleaned", hv:"is", o:"the whiteboard", O:"The whiteboard", e:"🧽" },
-  { v1:"plays", v3:"played", hv:"is", o:"cricket", O:"Cricket", e:"🏏" },
-  { v1:"builds", v3:"built", hv:"is", o:"a strong house", O:"A strong house", e:"🏠" },
-  { v1:"repairs", v3:"repaired", hv:"is", o:"the bicycle", O:"The bicycle", e:"🚲" },
-  { v1:"catches", v3:"caught", hv:"is", o:"the ball", O:"The ball", e:"⚽" },
-  { v1:"watches", v3:"watched", hv:"is", o:"the match", O:"The match", e:"📺" },
-  { v1:"waters", v3:"watered", hv:"are", o:"the plants", O:"The plants", e:"🌱" }
-];
-const MAGIC_DECK = [];
-// First example matches the user's aeroplane video
-MAGIC_DECK.push({
-  e:"✈️",
-  active:"The pilot flies the aeroplane.",
-  passive:"The aeroplane is flown by the pilot.",
-  obj:"The aeroplane", hv:"is flown", sub:"by the pilot"
-});
-for (const a of MAGIC_ACTORS) {
-  for (const v of MAGIC_VERBS) {
-    const act = `${a.s} ${v.v1} ${v.o}.`;
-    if (act === MAGIC_DECK[0].active) continue;
-    MAGIC_DECK.push({
-      e: v.e || a.e,
-      active: act,
-      passive: `${v.O} ${v.hv} ${v.v3} by ${a.p}.`,
-      obj: v.O,
-      hv: `${v.hv} ${v.v3}`,
-      sub: `by ${a.p}`
-    });
-  }
-}
-let magicIdx = 0;
-
-function openGamesHub() {
-  document.getElementById("homeHub").style.display = "none";
-  document.getElementById("gameScreen").style.display = "none";
-  document.getElementById("gamesScreen").style.display = "block";
-  document.getElementById("gScore").textContent = score;
-  showGamesMenu();
-}
-
-function showGamesMenu() {
-  document.getElementById("gamesMenuPanel").style.display = "grid";
-  document.getElementById("magicGamePanel").style.display = "none";
-  document.getElementById("bossGamePanel").style.display = "none";
-  document.getElementById("matchGamePanel").style.display = "none";
-  document.getElementById("gamesBackBtn").style.display = "none";
-  document.getElementById("gamesSubTitle").textContent = "Select a game to start playing";
-}
-
-function startSelectedGame(tab) {
-  document.getElementById("gamesMenuPanel").style.display = "none";
-  document.getElementById("gamesBackBtn").style.display = "inline-flex";
-  document.getElementById("magicGamePanel").style.display = tab === "MAGIC" ? "block" : "none";
-  document.getElementById("bossGamePanel").style.display = tab === "BOSS" ? "block" : "none";
-  document.getElementById("matchGamePanel").style.display = tab === "MATCH" ? "block" : "none";
-  if (tab === "MAGIC") {
-    document.getElementById("gamesSubTitle").textContent = "Magic Voice Reveal • " + MAGIC_DECK.length + " Examples";
-    renderMagicCard();
-  } else if (tab === "BOSS") {
-    document.getElementById("gamesSubTitle").textContent = "Owl vs. Monster • Boss Battle";
-    resetBossBattle();
-  } else {
-    document.getElementById("gamesSubTitle").textContent = "Helping Verb Match • Jodi Milao";
-    initMatchRound();
-  }
-}
-
-function renderMagicCard() {
-  const item = MAGIC_DECK[magicIdx];
-  document.getElementById("magicTotal").textContent = MAGIC_DECK.length;
-  document.getElementById("magicNum").textContent = magicIdx + 1;
-  document.getElementById("magicEmoji").textContent = item.e;
-  document.getElementById("magicActiveText").textContent = item.active;
-  document.getElementById("magicPassiveText").textContent = item.passive;
-  document.getElementById("magicPassiveBox").classList.remove("show");
-  document.getElementById("magicSparkles").textContent = "⬇️ ✨ ⬇️";
-  document.getElementById("magicSwapTokens").innerHTML = "";
-}
-
-function revealMagicPassive() {
-  const item = MAGIC_DECK[magicIdx];
-  document.getElementById("magicSparkles").textContent = "✨🌟 Magic Swap! 🌟✨";
-  document.getElementById("magicPassiveBox").classList.add("show");
-  document.getElementById("magicSwapTokens").innerHTML =
-    `<span class="tok obj">${escapeHtml(item.obj)}</span>` +
-    `<span class="tok hv">${escapeHtml(item.hv)}</span>` +
-    `<span class="tok sub">${escapeHtml(item.sub)}</span>`;
-}
-
-function nextMagicCard() {
-  magicIdx = (magicIdx + 1) % MAGIC_DECK.length;
-  renderMagicCard();
-}
-
-function syncBossHpUi() {
-  document.getElementById("owlHpTxt").textContent = owlHp;
-  document.getElementById("monsterHpTxt").textContent = monsterHp;
-  document.getElementById("owlHpBar").style.width = Math.max(0, owlHp) + "%";
-  document.getElementById("monsterHpBar").style.width = Math.max(0, monsterHp) + "%";
-  document.getElementById("gScore").textContent = score;
-}
-
-function resetBossBattle() {
-  owlHp = 100; monsterHp = 100;
-  syncBossHpUi();
-  nextBossRound();
-}
-
-function nextBossRound() {
-  if (owlHp <= 0 || monsterHp <= 0) {
-    owlHp = 100; monsterHp = 100;
-    syncBossHpUi();
-  }
-  bossLocked = false;
-  bossCurrent = BANK[Math.floor(Math.random() * BANK.length)];
-  document.getElementById("bossRule").textContent = `${bossCurrent.tag} (${STYPE_LABELS[bossCurrent.stype] || "AFF"})`;
-  document.getElementById("bossQ").textContent = bossCurrent.q;
-  document.getElementById("bossHi").textContent = bossCurrent.hi || "";
-  const fb = document.getElementById("bossFeedback");
-  fb.style.display = "none"; fb.className = "feedback";
-
-  const opts = [bossCurrent.a];
-  const pool = BANK.filter(x => x.cat === bossCurrent.cat && x.a !== bossCurrent.a);
-  while (opts.length < 4 && pool.length > 0) {
-    const p = pool[Math.floor(Math.random() * pool.length)].a;
-    if (!opts.includes(p)) opts.push(p);
-  }
-  opts.sort(() => Math.random() - 0.5);
-  const grid = document.getElementById("bossOptions");
-  grid.innerHTML = "";
-  opts.forEach(opt => {
-    const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "mcq-btn"; btn.textContent = opt;
-    btn.onclick = () => checkBossAnswer(btn, opt);
-    grid.appendChild(btn);
-  });
-}
-
-function checkBossAnswer(btn, opt) {
-  if (bossLocked || !bossCurrent) return;
-  bossLocked = true;
-  const ok = opt === bossCurrent.a;
-  const fb = document.getElementById("bossFeedback");
-  document.querySelectorAll("#bossOptions .mcq-btn").forEach(b => {
-    if (b.textContent === bossCurrent.a) b.classList.add("correct");
-    else if (b === btn && !ok) b.classList.add("wrong");
-    b.disabled = true;
-  });
-  if (ok) {
-    monsterHp = Math.max(0, monsterHp - 20);
-    score += 15;
-    if (monsterHp === 0) {
-      score += 25;
-      fb.className = "feedback ok";
-      fb.innerHTML = "🎉 Victory! Owl ne Monster ko hara diya! (+25 Bonus)";
-    } else {
-      fb.className = "feedback ok";
-      fb.innerHTML = `⚔️ Hit! Monster -20 HP (${escapeHtml(bossCurrent.a)})`;
-    }
-  } else {
-    owlHp = Math.max(0, owlHp - 20);
-    streak = 0;
-    fb.className = "feedback err";
-    fb.innerHTML = `💥 Monster Attack! Owl -20 HP. Sahi jawab: <strong>${escapeHtml(bossCurrent.a)}</strong>`;
-  }
-  fb.style.display = "block";
-  syncBossHpUi();
-  saveState();
-  syncProgressToFirebase();
-}
-
-function initMatchRound() {
-  matchLeftSel = null; matchRightSel = null; matchDoneSet = new Set();
-  const copy = [...MATCH_PAIRS].sort(() => Math.random() - 0.5);
-  matchPairsRound = copy.slice(0, 4);
-  document.getElementById("matchDoneCnt").textContent = "0";
-  const fb = document.getElementById("matchFeedback");
-  fb.style.display = "none"; fb.className = "feedback";
-
-  const leftCol = document.getElementById("matchLeftCol");
-  const rightCol = document.getElementById("matchRightCol");
-  leftCol.innerHTML = ""; rightCol.innerHTML = "";
-
-  const rightShuffled = [...matchPairsRound].sort(() => Math.random() - 0.5);
-  matchPairsRound.forEach((item, idx) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "match-btn"; b.dataset.key = String(idx);
-    b.textContent = item.tense;
-    b.onclick = () => pickMatchSide("L", b, idx);
-    leftCol.appendChild(b);
-  });
-  rightShuffled.forEach(item => {
-    const realIdx = matchPairsRound.indexOf(item);
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "match-btn"; b.dataset.key = String(realIdx);
-    b.textContent = item.formula;
-    b.onclick = () => pickMatchSide("R", b, realIdx);
-    rightCol.appendChild(b);
-  });
-}
-
-function pickMatchSide(side, btn, idx) {
-  if (matchDoneSet.has(idx)) return;
-  if (side === "L") {
-    document.querySelectorAll("#matchLeftCol .match-btn").forEach(b => b.classList.remove("sel"));
-    btn.classList.add("sel");
-    matchLeftSel = { btn, idx };
-  } else {
-    document.querySelectorAll("#matchRightCol .match-btn").forEach(b => b.classList.remove("sel"));
-    btn.classList.add("sel");
-    matchRightSel = { btn, idx };
-  }
-  if (matchLeftSel && matchRightSel) {
-    const fb = document.getElementById("matchFeedback");
-    if (matchLeftSel.idx === matchRightSel.idx) {
-      matchDoneSet.add(matchLeftSel.idx);
-      matchLeftSel.btn.classList.remove("sel"); matchLeftSel.btn.classList.add("done");
-      matchRightSel.btn.classList.remove("sel"); matchRightSel.btn.classList.add("done");
-      document.getElementById("matchDoneCnt").textContent = String(matchDoneSet.size);
-      score += 10;
-      if (matchDoneSet.size === 4) {
-        score += 20;
-        fb.className = "feedback ok";
-        fb.innerHTML = "🏆 Round Complete! +20 Bonus Points!";
-        fb.style.display = "block";
-      }
-      document.getElementById("gScore").textContent = score;
-      saveState();
-      syncProgressToFirebase();
-    } else {
-      const lBtn = matchLeftSel.btn, rBtn = matchRightSel.btn;
-      lBtn.classList.add("bad"); rBtn.classList.add("bad");
-      fb.className = "feedback err";
-      fb.innerHTML = "❌ Jodi galat hai. Sahi Tense + Formula milayein.";
-      fb.style.display = "block";
-      setTimeout(() => {
-        lBtn.classList.remove("bad", "sel");
-        rBtn.classList.remove("bad", "sel");
-      }, 450);
-    }
-    matchLeftSel = null; matchRightSel = null;
-  }
-}
-
 saveState(); syncProgressToFirebase();
 }
 
@@ -2113,372 +1828,8 @@ function checkMCQ(btn, opt) {
 function showHint() { if (current) showFeedbackHtml(`💡 Hint (${escapeHtml(current.tag)} - ${escapeHtml(STYPE_LABELS[current.stype] || "")}): ${escapeHtml(current.hint)}`, "hint"); }
 function revealAnswer() { if (current) { answeredCurrent = true; showFeedbackHtml(`👁 Answer: <strong>${escapeHtml(current.a)}</strong><br/>Formula: ${escapeHtml(current.hint)}`, "hint"); } }
 function resetScore() { score=0; streak=0; correctCount=0; attemptCount=0; 
-/* ================= GRAMMAR GAMES ENGINE ================= */
-const MATCH_PAIRS = [
-  { tense: "Present Indefinite", formula: "V1 (s/es) / do-does" },
-  { tense: "Present Continuous", formula: "is/am/are + V4 (ing)" },
-  { tense: "Present Perfect", formula: "has/have + V3" },
-  { tense: "Past Indefinite", formula: "V2 / did + V1" },
-  { tense: "Past Continuous", formula: "was/were + V4 (ing)" },
-  { tense: "Past Perfect", formula: "had + V3" },
-  { tense: "Future Indefinite", formula: "will/shall + V1" },
-  { tense: "Future Perfect", formula: "will/shall have + V3" }
-];
-let owlHp = 100, monsterHp = 100, bossCurrent = null, bossLocked = false;
-let matchLeftSel = null, matchRightSel = null, matchPairsRound = [], matchDoneSet = new Set();
-
-function openGamesHub() {
-  document.getElementById("homeHub").style.display = "none";
-  document.getElementById("gameScreen").style.display = "none";
-  document.getElementById("gamesScreen").style.display = "block";
-  document.getElementById("gScore").textContent = score;
-  switchGameTab("BOSS");
-}
-
-function switchGameTab(tab) {
-  const isBoss = tab === "BOSS";
-  document.getElementById("pickBossBtn").classList.toggle("active", isBoss);
-  document.getElementById("pickMatchBtn").classList.toggle("active", !isBoss);
-  document.getElementById("bossGamePanel").style.display = isBoss ? "block" : "none";
-  document.getElementById("matchGamePanel").style.display = isBoss ? "none" : "block";
-  if (isBoss) { if (!bossCurrent) resetBossBattle(); }
-  else { initMatchRound(); }
-}
-
-function syncBossHpUi() {
-  document.getElementById("owlHpTxt").textContent = owlHp;
-  document.getElementById("monsterHpTxt").textContent = monsterHp;
-  document.getElementById("owlHpBar").style.width = Math.max(0, owlHp) + "%";
-  document.getElementById("monsterHpBar").style.width = Math.max(0, monsterHp) + "%";
-  document.getElementById("gScore").textContent = score;
-}
-
-function resetBossBattle() {
-  owlHp = 100; monsterHp = 100;
-  syncBossHpUi();
-  nextBossRound();
-}
-
-function nextBossRound() {
-  if (owlHp <= 0 || monsterHp <= 0) {
-    owlHp = 100; monsterHp = 100;
-    syncBossHpUi();
-  }
-  bossLocked = false;
-  bossCurrent = BANK[Math.floor(Math.random() * BANK.length)];
-  document.getElementById("bossRule").textContent = `${bossCurrent.tag} (${STYPE_LABELS[bossCurrent.stype] || "AFF"})`;
-  document.getElementById("bossQ").textContent = bossCurrent.q;
-  document.getElementById("bossHi").textContent = bossCurrent.hi || "";
-  const fb = document.getElementById("bossFeedback");
-  fb.style.display = "none"; fb.className = "feedback";
-
-  const opts = [bossCurrent.a];
-  const pool = BANK.filter(x => x.cat === bossCurrent.cat && x.a !== bossCurrent.a);
-  while (opts.length < 4 && pool.length > 0) {
-    const p = pool[Math.floor(Math.random() * pool.length)].a;
-    if (!opts.includes(p)) opts.push(p);
-  }
-  opts.sort(() => Math.random() - 0.5);
-  const grid = document.getElementById("bossOptions");
-  grid.innerHTML = "";
-  opts.forEach(opt => {
-    const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "mcq-btn"; btn.textContent = opt;
-    btn.onclick = () => checkBossAnswer(btn, opt);
-    grid.appendChild(btn);
-  });
-}
-
-function checkBossAnswer(btn, opt) {
-  if (bossLocked || !bossCurrent) return;
-  bossLocked = true;
-  const ok = opt === bossCurrent.a;
-  const fb = document.getElementById("bossFeedback");
-  document.querySelectorAll("#bossOptions .mcq-btn").forEach(b => {
-    if (b.textContent === bossCurrent.a) b.classList.add("correct");
-    else if (b === btn && !ok) b.classList.add("wrong");
-    b.disabled = true;
-  });
-  if (ok) {
-    monsterHp = Math.max(0, monsterHp - 20);
-    score += 15;
-    if (monsterHp === 0) {
-      score += 25;
-      fb.className = "feedback ok";
-      fb.innerHTML = "🎉 Victory! Owl ne Monster ko hara diya! (+25 Bonus)";
-    } else {
-      fb.className = "feedback ok";
-      fb.innerHTML = `⚔️ Hit! Monster -20 HP (${escapeHtml(bossCurrent.a)})`;
-    }
-  } else {
-    owlHp = Math.max(0, owlHp - 20);
-    streak = 0;
-    fb.className = "feedback err";
-    fb.innerHTML = `💥 Monster Attack! Owl -20 HP. Sahi jawab: <strong>${escapeHtml(bossCurrent.a)}</strong>`;
-  }
-  fb.style.display = "block";
-  syncBossHpUi();
-  saveState();
-  syncProgressToFirebase();
-}
-
-function initMatchRound() {
-  matchLeftSel = null; matchRightSel = null; matchDoneSet = new Set();
-  const copy = [...MATCH_PAIRS].sort(() => Math.random() - 0.5);
-  matchPairsRound = copy.slice(0, 4);
-  document.getElementById("matchDoneCnt").textContent = "0";
-  const fb = document.getElementById("matchFeedback");
-  fb.style.display = "none"; fb.className = "feedback";
-
-  const leftCol = document.getElementById("matchLeftCol");
-  const rightCol = document.getElementById("matchRightCol");
-  leftCol.innerHTML = ""; rightCol.innerHTML = "";
-
-  const rightShuffled = [...matchPairsRound].sort(() => Math.random() - 0.5);
-  matchPairsRound.forEach((item, idx) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "match-btn"; b.dataset.key = String(idx);
-    b.textContent = item.tense;
-    b.onclick = () => pickMatchSide("L", b, idx);
-    leftCol.appendChild(b);
-  });
-  rightShuffled.forEach(item => {
-    const realIdx = matchPairsRound.indexOf(item);
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "match-btn"; b.dataset.key = String(realIdx);
-    b.textContent = item.formula;
-    b.onclick = () => pickMatchSide("R", b, realIdx);
-    rightCol.appendChild(b);
-  });
-}
-
-function pickMatchSide(side, btn, idx) {
-  if (matchDoneSet.has(idx)) return;
-  if (side === "L") {
-    document.querySelectorAll("#matchLeftCol .match-btn").forEach(b => b.classList.remove("sel"));
-    btn.classList.add("sel");
-    matchLeftSel = { btn, idx };
-  } else {
-    document.querySelectorAll("#matchRightCol .match-btn").forEach(b => b.classList.remove("sel"));
-    btn.classList.add("sel");
-    matchRightSel = { btn, idx };
-  }
-  if (matchLeftSel && matchRightSel) {
-    const fb = document.getElementById("matchFeedback");
-    if (matchLeftSel.idx === matchRightSel.idx) {
-      matchDoneSet.add(matchLeftSel.idx);
-      matchLeftSel.btn.classList.remove("sel"); matchLeftSel.btn.classList.add("done");
-      matchRightSel.btn.classList.remove("sel"); matchRightSel.btn.classList.add("done");
-      document.getElementById("matchDoneCnt").textContent = String(matchDoneSet.size);
-      score += 10;
-      if (matchDoneSet.size === 4) {
-        score += 20;
-        fb.className = "feedback ok";
-        fb.innerHTML = "🏆 Round Complete! +20 Bonus Points!";
-        fb.style.display = "block";
-      }
-      document.getElementById("gScore").textContent = score;
-      saveState();
-      syncProgressToFirebase();
-    } else {
-      const lBtn = matchLeftSel.btn, rBtn = matchRightSel.btn;
-      lBtn.classList.add("bad"); rBtn.classList.add("bad");
-      fb.className = "feedback err";
-      fb.innerHTML = "❌ Jodi galat hai. Sahi Tense + Formula milayein.";
-      fb.style.display = "block";
-      setTimeout(() => {
-        lBtn.classList.remove("bad", "sel");
-        rBtn.classList.remove("bad", "sel");
-      }, 450);
-    }
-    matchLeftSel = null; matchRightSel = null;
-  }
-}
-
 saveState(); syncProgressToFirebase(); document.getElementById("progressModal").classList.remove("open"); }
 function clearMistakes() { mistakes=[]; 
-/* ================= GRAMMAR GAMES ENGINE ================= */
-const MATCH_PAIRS = [
-  { tense: "Present Indefinite", formula: "V1 (s/es) / do-does" },
-  { tense: "Present Continuous", formula: "is/am/are + V4 (ing)" },
-  { tense: "Present Perfect", formula: "has/have + V3" },
-  { tense: "Past Indefinite", formula: "V2 / did + V1" },
-  { tense: "Past Continuous", formula: "was/were + V4 (ing)" },
-  { tense: "Past Perfect", formula: "had + V3" },
-  { tense: "Future Indefinite", formula: "will/shall + V1" },
-  { tense: "Future Perfect", formula: "will/shall have + V3" }
-];
-let owlHp = 100, monsterHp = 100, bossCurrent = null, bossLocked = false;
-let matchLeftSel = null, matchRightSel = null, matchPairsRound = [], matchDoneSet = new Set();
-
-function openGamesHub() {
-  document.getElementById("homeHub").style.display = "none";
-  document.getElementById("gameScreen").style.display = "none";
-  document.getElementById("gamesScreen").style.display = "block";
-  document.getElementById("gScore").textContent = score;
-  switchGameTab("BOSS");
-}
-
-function switchGameTab(tab) {
-  const isBoss = tab === "BOSS";
-  document.getElementById("pickBossBtn").classList.toggle("active", isBoss);
-  document.getElementById("pickMatchBtn").classList.toggle("active", !isBoss);
-  document.getElementById("bossGamePanel").style.display = isBoss ? "block" : "none";
-  document.getElementById("matchGamePanel").style.display = isBoss ? "none" : "block";
-  if (isBoss) { if (!bossCurrent) resetBossBattle(); }
-  else { initMatchRound(); }
-}
-
-function syncBossHpUi() {
-  document.getElementById("owlHpTxt").textContent = owlHp;
-  document.getElementById("monsterHpTxt").textContent = monsterHp;
-  document.getElementById("owlHpBar").style.width = Math.max(0, owlHp) + "%";
-  document.getElementById("monsterHpBar").style.width = Math.max(0, monsterHp) + "%";
-  document.getElementById("gScore").textContent = score;
-}
-
-function resetBossBattle() {
-  owlHp = 100; monsterHp = 100;
-  syncBossHpUi();
-  nextBossRound();
-}
-
-function nextBossRound() {
-  if (owlHp <= 0 || monsterHp <= 0) {
-    owlHp = 100; monsterHp = 100;
-    syncBossHpUi();
-  }
-  bossLocked = false;
-  bossCurrent = BANK[Math.floor(Math.random() * BANK.length)];
-  document.getElementById("bossRule").textContent = `${bossCurrent.tag} (${STYPE_LABELS[bossCurrent.stype] || "AFF"})`;
-  document.getElementById("bossQ").textContent = bossCurrent.q;
-  document.getElementById("bossHi").textContent = bossCurrent.hi || "";
-  const fb = document.getElementById("bossFeedback");
-  fb.style.display = "none"; fb.className = "feedback";
-
-  const opts = [bossCurrent.a];
-  const pool = BANK.filter(x => x.cat === bossCurrent.cat && x.a !== bossCurrent.a);
-  while (opts.length < 4 && pool.length > 0) {
-    const p = pool[Math.floor(Math.random() * pool.length)].a;
-    if (!opts.includes(p)) opts.push(p);
-  }
-  opts.sort(() => Math.random() - 0.5);
-  const grid = document.getElementById("bossOptions");
-  grid.innerHTML = "";
-  opts.forEach(opt => {
-    const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "mcq-btn"; btn.textContent = opt;
-    btn.onclick = () => checkBossAnswer(btn, opt);
-    grid.appendChild(btn);
-  });
-}
-
-function checkBossAnswer(btn, opt) {
-  if (bossLocked || !bossCurrent) return;
-  bossLocked = true;
-  const ok = opt === bossCurrent.a;
-  const fb = document.getElementById("bossFeedback");
-  document.querySelectorAll("#bossOptions .mcq-btn").forEach(b => {
-    if (b.textContent === bossCurrent.a) b.classList.add("correct");
-    else if (b === btn && !ok) b.classList.add("wrong");
-    b.disabled = true;
-  });
-  if (ok) {
-    monsterHp = Math.max(0, monsterHp - 20);
-    score += 15;
-    if (monsterHp === 0) {
-      score += 25;
-      fb.className = "feedback ok";
-      fb.innerHTML = "🎉 Victory! Owl ne Monster ko hara diya! (+25 Bonus)";
-    } else {
-      fb.className = "feedback ok";
-      fb.innerHTML = `⚔️ Hit! Monster -20 HP (${escapeHtml(bossCurrent.a)})`;
-    }
-  } else {
-    owlHp = Math.max(0, owlHp - 20);
-    streak = 0;
-    fb.className = "feedback err";
-    fb.innerHTML = `💥 Monster Attack! Owl -20 HP. Sahi jawab: <strong>${escapeHtml(bossCurrent.a)}</strong>`;
-  }
-  fb.style.display = "block";
-  syncBossHpUi();
-  saveState();
-  syncProgressToFirebase();
-}
-
-function initMatchRound() {
-  matchLeftSel = null; matchRightSel = null; matchDoneSet = new Set();
-  const copy = [...MATCH_PAIRS].sort(() => Math.random() - 0.5);
-  matchPairsRound = copy.slice(0, 4);
-  document.getElementById("matchDoneCnt").textContent = "0";
-  const fb = document.getElementById("matchFeedback");
-  fb.style.display = "none"; fb.className = "feedback";
-
-  const leftCol = document.getElementById("matchLeftCol");
-  const rightCol = document.getElementById("matchRightCol");
-  leftCol.innerHTML = ""; rightCol.innerHTML = "";
-
-  const rightShuffled = [...matchPairsRound].sort(() => Math.random() - 0.5);
-  matchPairsRound.forEach((item, idx) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "match-btn"; b.dataset.key = String(idx);
-    b.textContent = item.tense;
-    b.onclick = () => pickMatchSide("L", b, idx);
-    leftCol.appendChild(b);
-  });
-  rightShuffled.forEach(item => {
-    const realIdx = matchPairsRound.indexOf(item);
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "match-btn"; b.dataset.key = String(realIdx);
-    b.textContent = item.formula;
-    b.onclick = () => pickMatchSide("R", b, realIdx);
-    rightCol.appendChild(b);
-  });
-}
-
-function pickMatchSide(side, btn, idx) {
-  if (matchDoneSet.has(idx)) return;
-  if (side === "L") {
-    document.querySelectorAll("#matchLeftCol .match-btn").forEach(b => b.classList.remove("sel"));
-    btn.classList.add("sel");
-    matchLeftSel = { btn, idx };
-  } else {
-    document.querySelectorAll("#matchRightCol .match-btn").forEach(b => b.classList.remove("sel"));
-    btn.classList.add("sel");
-    matchRightSel = { btn, idx };
-  }
-  if (matchLeftSel && matchRightSel) {
-    const fb = document.getElementById("matchFeedback");
-    if (matchLeftSel.idx === matchRightSel.idx) {
-      matchDoneSet.add(matchLeftSel.idx);
-      matchLeftSel.btn.classList.remove("sel"); matchLeftSel.btn.classList.add("done");
-      matchRightSel.btn.classList.remove("sel"); matchRightSel.btn.classList.add("done");
-      document.getElementById("matchDoneCnt").textContent = String(matchDoneSet.size);
-      score += 10;
-      if (matchDoneSet.size === 4) {
-        score += 20;
-        fb.className = "feedback ok";
-        fb.innerHTML = "🏆 Round Complete! +20 Bonus Points!";
-        fb.style.display = "block";
-      }
-      document.getElementById("gScore").textContent = score;
-      saveState();
-      syncProgressToFirebase();
-    } else {
-      const lBtn = matchLeftSel.btn, rBtn = matchRightSel.btn;
-      lBtn.classList.add("bad"); rBtn.classList.add("bad");
-      fb.className = "feedback err";
-      fb.innerHTML = "❌ Jodi galat hai. Sahi Tense + Formula milayein.";
-      fb.style.display = "block";
-      setTimeout(() => {
-        lBtn.classList.remove("bad", "sel");
-        rBtn.classList.remove("bad", "sel");
-      }, 450);
-    }
-    matchLeftSel = null; matchRightSel = null;
-  }
-}
-
 saveState(); syncProgressToFirebase(); }
 
 function renderMistakes() {
@@ -2947,7 +2298,8 @@ async function resetStudentDevice(code){ await fetch(`${getBaseUrl()}/allowed_st
 async function deleteStudent(code){ if(!confirm(`Delete ${code}?`))return; await fetch(`${getBaseUrl()}/allowed_students/${encodeURIComponent(code)}.json`,{method:"DELETE"}); loadAdminStudents(); }
 
 
-/* ================= GRAMMAR GAMES ENGINE ================= */
+
+/* ================= GRAMMAR GAMES ENGINE (CLEAN SINGLE COPY) ================= */
 const MATCH_PAIRS = [
   { tense: "Present Indefinite", formula: "V1 (s/es) / do-does" },
   { tense: "Present Continuous", formula: "is/am/are + V4 (ing)" },
@@ -2961,22 +2313,124 @@ const MATCH_PAIRS = [
 let owlHp = 100, monsterHp = 100, bossCurrent = null, bossLocked = false;
 let matchLeftSel = null, matchRightSel = null, matchPairsRound = [], matchDoneSet = new Set();
 
+/* ================= 200+ MAGIC VOICE REVEAL EXAMPLES ================= */
+const MAGIC_ACTORS = [
+  { s:"The pilot", p:"the pilot", e:"✈️" },
+  { s:"The chef", p:"the chef", e:"👨‍🍳" },
+  { s:"The doctor", p:"the doctor", e:"👨‍⚕️" },
+  { s:"The teacher", p:"the teacher", e:"👩‍🏫" },
+  { s:"The farmer", p:"the farmer", e:"👨‍🌾" },
+  { s:"The painter", p:"the painter", e:"🎨" },
+  { s:"The singer", p:"the singer", e:"🎤" },
+  { s:"The tailor", p:"the tailor", e:"🧵" },
+  { s:"The baker", p:"the baker", e:"🧁" },
+  { s:"The driver", p:"the driver", e:"🚗" }
+];
+const MAGIC_VERBS = [
+  { v1:"flies", v3:"flown", hv:"is", o:"the aeroplane", O:"The aeroplane", e:"✈️" },
+  { v1:"cooks", v3:"cooked", hv:"is", o:"the food", O:"The food", e:"🍛" },
+  { v1:"checks", v3:"checked", hv:"is", o:"the patient", O:"The patient", e:"🩺" },
+  { v1:"teaches", v3:"taught", hv:"is", o:"English grammar", O:"English grammar", e:"📚" },
+  { v1:"grows", v3:"grown", hv:"are", o:"fresh crops", O:"Fresh crops", e:"🌾" },
+  { v1:"paints", v3:"painted", hv:"is", o:"a picture", O:"A picture", e:"🖼️" },
+  { v1:"sings", v3:"sung", hv:"is", o:"a sweet song", O:"A sweet song", e:"🎵" },
+  { v1:"stitches", v3:"stitched", hv:"is", o:"a new shirt", O:"A new shirt", e:"👕" },
+  { v1:"bakes", v3:"baked", hv:"is", o:"a tasty cake", O:"A tasty cake", e:"🎂" },
+  { v1:"drives", v3:"driven", hv:"is", o:"the school bus", O:"The school bus", e:"🚌" },
+  { v1:"writes", v3:"written", hv:"is", o:"a letter", O:"A letter", e:"✉️" },
+  { v1:"reads", v3:"read", hv:"is", o:"a storybook", O:"A storybook", e:"📖" },
+  { v1:"opens", v3:"opened", hv:"is", o:"the classroom door", O:"The classroom door", e:"🚪" },
+  { v1:"cleans", v3:"cleaned", hv:"is", o:"the whiteboard", O:"The whiteboard", e:"🧽" },
+  { v1:"plays", v3:"played", hv:"is", o:"cricket", O:"Cricket", e:"🏏" },
+  { v1:"builds", v3:"built", hv:"is", o:"a strong house", O:"A strong house", e:"🏠" },
+  { v1:"repairs", v3:"repaired", hv:"is", o:"the bicycle", O:"The bicycle", e:"🚲" },
+  { v1:"catches", v3:"caught", hv:"is", o:"the ball", O:"The ball", e:"⚽" },
+  { v1:"watches", v3:"watched", hv:"is", o:"the match", O:"The match", e:"📺" },
+  { v1:"waters", v3:"watered", hv:"are", o:"the plants", O:"The plants", e:"🌱" }
+];
+const MAGIC_DECK = [];
+MAGIC_DECK.push({
+  e:"✈️",
+  active:"The pilot flies the aeroplane.",
+  passive:"The aeroplane is flown by the pilot.",
+  obj:"The aeroplane", hv:"is flown", sub:"by the pilot"
+});
+for (const a of MAGIC_ACTORS) {
+  for (const v of MAGIC_VERBS) {
+    const act = `${a.s} ${v.v1} ${v.o}.`;
+    if (act === MAGIC_DECK[0].active) continue;
+    MAGIC_DECK.push({
+      e: v.e || a.e,
+      active: act,
+      passive: `${v.O} ${v.hv} ${v.v3} by ${a.p}.`,
+      obj: v.O,
+      hv: `${v.hv} ${v.v3}`,
+      sub: `by ${a.p}`
+    });
+  }
+}
+let magicIdx = 0;
+
 function openGamesHub() {
   document.getElementById("homeHub").style.display = "none";
   document.getElementById("gameScreen").style.display = "none";
   document.getElementById("gamesScreen").style.display = "block";
   document.getElementById("gScore").textContent = score;
-  switchGameTab("BOSS");
+  showGamesMenu();
 }
 
-function switchGameTab(tab) {
-  const isBoss = tab === "BOSS";
-  document.getElementById("pickBossBtn").classList.toggle("active", isBoss);
-  document.getElementById("pickMatchBtn").classList.toggle("active", !isBoss);
-  document.getElementById("bossGamePanel").style.display = isBoss ? "block" : "none";
-  document.getElementById("matchGamePanel").style.display = isBoss ? "none" : "block";
-  if (isBoss) { if (!bossCurrent) resetBossBattle(); }
-  else { initMatchRound(); }
+function showGamesMenu() {
+  document.getElementById("gamesMenuPanel").style.display = "grid";
+  document.getElementById("magicGamePanel").style.display = "none";
+  document.getElementById("bossGamePanel").style.display = "none";
+  document.getElementById("matchGamePanel").style.display = "none";
+  document.getElementById("gamesBackBtn").style.display = "none";
+  document.getElementById("gamesSubTitle").textContent = "Select a game to start playing";
+}
+
+function startSelectedGame(tab) {
+  document.getElementById("gamesMenuPanel").style.display = "none";
+  document.getElementById("gamesBackBtn").style.display = "inline-flex";
+  document.getElementById("magicGamePanel").style.display = tab === "MAGIC" ? "block" : "none";
+  document.getElementById("bossGamePanel").style.display = tab === "BOSS" ? "block" : "none";
+  document.getElementById("matchGamePanel").style.display = tab === "MATCH" ? "block" : "none";
+  if (tab === "MAGIC") {
+    document.getElementById("gamesSubTitle").textContent = "Magic Voice Reveal • " + MAGIC_DECK.length + " Examples";
+    renderMagicCard();
+  } else if (tab === "BOSS") {
+    document.getElementById("gamesSubTitle").textContent = "Owl vs. Monster • Boss Battle";
+    resetBossBattle();
+  } else {
+    document.getElementById("gamesSubTitle").textContent = "Helping Verb Match • Jodi Milao";
+    initMatchRound();
+  }
+}
+
+function renderMagicCard() {
+  const item = MAGIC_DECK[magicIdx];
+  document.getElementById("magicTotal").textContent = MAGIC_DECK.length;
+  document.getElementById("magicNum").textContent = magicIdx + 1;
+  document.getElementById("magicEmoji").textContent = item.e;
+  document.getElementById("magicActiveText").textContent = item.active;
+  document.getElementById("magicPassiveText").textContent = item.passive;
+  document.getElementById("magicPassiveBox").classList.remove("show");
+  document.getElementById("magicSparkles").textContent = "⬇️ ✨ ⬇️";
+  document.getElementById("magicSwapTokens").innerHTML = "";
+}
+
+function revealMagicPassive() {
+  const item = MAGIC_DECK[magicIdx];
+  document.getElementById("magicSparkles").textContent = "✨🌟 Magic Swap! 🌟✨";
+  document.getElementById("magicPassiveBox").classList.add("show");
+  document.getElementById("magicSwapTokens").innerHTML =
+    `<span class="tok obj">${escapeHtml(item.obj)}</span>` +
+    `<span class="tok hv">${escapeHtml(item.hv)}</span>` +
+    `<span class="tok sub">${escapeHtml(item.sub)}</span>`;
+}
+
+function nextMagicCard() {
+  magicIdx = (magicIdx + 1) % MAGIC_DECK.length;
+  renderMagicCard();
 }
 
 function syncBossHpUi() {
