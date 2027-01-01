@@ -863,6 +863,172 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+
+    /* ================= 10-STAIRS VERB CLIMB GAME (HD ANIMATION) ================= */
+    .game-pick-grid { grid-template-columns: 1fr; }
+    @media (min-width: 560px) { .game-pick-grid { grid-template-columns: repeat(2, 1fr); } }
+    .game-menu-card.stairs {
+      border-color: #f472b6;
+      background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%);
+      box-shadow: 0 6px 0 #db2777;
+    }
+    .part-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;
+    }
+    .part-btn {
+      padding: 6px 12px; border-radius: 999px; border: 2px solid #cbd5e1;
+      background: #f8fafc; color: #0f172a; font-size: 0.78rem; font-weight: 800;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .part-btn.active {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #ffffff; border-color: #fde047;
+      box-shadow: 0 3px 10px rgba(37,99,235,0.35);
+    }
+    .stairs-stage {
+      position: relative;
+      height: 250px;
+      border-radius: 22px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(253,224,71,0.32), transparent 40%),
+        radial-gradient(circle at 80% 15%, rgba(56,189,248,0.35), transparent 45%),
+        linear-gradient(180deg, #0f172a 0%, #1e3a5f 55%, #0f766e 100%);
+      border: 2px solid rgba(255,255,255,0.45);
+      box-shadow: inset 0 0 30px rgba(255,255,255,0.08), 0 12px 28px rgba(15,23,42,0.28);
+      margin-bottom: 12px;
+    }
+    .stairs-trophy {
+      position: absolute;
+      right: 12px; top: 14px;
+      font-size: 1.9rem;
+      filter: drop-shadow(0 0 12px rgba(253,224,71,0.85));
+      animation: trophyPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes trophyPulse {
+      0%, 100% { transform: scale(1) rotate(-4deg); }
+      50% { transform: scale(1.14) rotate(4deg); }
+    }
+    .stair-step {
+      position: absolute;
+      height: 16px;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: 0 3px 0 #b45309, 0 0 10px rgba(251,191,36,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.62rem; font-weight: 900; color: #451a03;
+    }
+    .stair-step.top-step {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      box-shadow: 0 3px 0 #15803d, 0 0 14px rgba(74,222,128,0.65);
+      color: #ffffff;
+    }
+    /* Animated Climber Character */
+    .climber-wrap {
+      position: absolute;
+      width: 48px; height: 64px;
+      z-index: 10;
+      transition: left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), bottom 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+    .climber-svg { width: 48px; height: 64px; overflow: visible; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.45)); }
+    .arm-l, .arm-r { transform-box: fill-box; transform-origin: top center; transition: transform 0.25s ease; }
+
+    /* Win / Climb Up: one hand raised high in victory */
+    .climber-wrap.win-pose .arm-r {
+      animation: winWave 0.38s ease-in-out 3;
+      transform: rotate(-145deg);
+    }
+    .climber-wrap.win-pose {
+      animation: hopUp 0.45s ease;
+    }
+    @keyframes winWave {
+      0%, 100% { transform: rotate(-135deg); }
+      50% { transform: rotate(-165deg); }
+    }
+    @keyframes hopUp {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Angry / Wrong Answer: both hands waving up and down in anger */
+    .climber-wrap.angry-pose .arm-l {
+      animation: angryShakeL 0.18s ease-in-out 6;
+    }
+    .climber-wrap.angry-pose .arm-r {
+      animation: angryShakeR 0.18s ease-in-out 6;
+    }
+    .climber-wrap.angry-pose {
+      animation: bodyShake 0.18s ease-in-out 5;
+    }
+    @keyframes angryShakeL {
+      0%, 100% { transform: rotate(125deg); }
+      50% { transform: rotate(165deg); }
+    }
+    @keyframes angryShakeR {
+      0%, 100% { transform: rotate(-125deg); }
+      50% { transform: rotate(-165deg); }
+    }
+    @keyframes bodyShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .verb-prompt-card {
+      background: rgba(255,255,255,0.92);
+      border: 2.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 12px 14px;
+      text-align: center;
+      margin-bottom: 10px;
+      box-shadow: 0 5px 0 #cbd5e1;
+    }
+    .verb-emoji {
+      font-size: 2.5rem;
+      display: inline-block;
+      animation: sceneFly 2.2s ease-in-out infinite;
+    }
+    .verb-hindi {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #1e3a5f;
+      margin-top: 2px;
+    }
+    .verb-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .verb-inp-box label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #475569;
+      margin-bottom: 3px;
+    }
+    .verb-inp-box input {
+      width: 100%;
+      padding: 9px 8px;
+      border-radius: 12px;
+      border: 2px solid #94a3b8;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .verb-inp-box input:focus { border-color: #2563eb; background: #eff6ff; }
+    .stairs-status-badge {
+      position: absolute; top: 10px; left: 12px;
+      background: rgba(15,23,42,0.75); color: #fde047;
+      border: 1px solid rgba(253,224,71,0.5);
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 900;
+    }
+
     /* ================= MODALS ================= */
     .modal-ov {
       position: fixed; inset: 0; z-index: 10050; display: none;
@@ -1190,6 +1356,11 @@
           <div class="gm-title">Helping Verb Match</div>
           <div class="gm-sub">Jodi Milao • Tense + Formula</div>
         </button>
+        <button type="button" class="game-menu-card stairs" onclick="startSelectedGame('STAIRS')">
+          <div class="gm-icon">🪜🏃🏆</div>
+          <div class="gm-title">Stairs Verb Climb (500 Verbs)</div>
+          <div class="gm-sub">10 Stairs • Hindi → V1, V2, V3 (Part A–E)</div>
+        </button>
       </div>
 
       <!-- GAME 1: MAGIC VOICE REVEAL (1000+ EXAMPLES + REWARD COLLECTOR) -->
@@ -1254,6 +1425,75 @@
         <div class="action-row">
           <button class="btn next-btn" onclick="nextBossRound()">Next Attack &rarr;</button>
           <button class="btn sec" onclick="resetBossBattle()">↺ Restart Battle</button>
+        </div>
+      </div>
+
+
+      <!-- GAME 4: 10-STAIRS VERB CLIMB (500 VERBS, PART A–E) -->
+      <div id="stairsGamePanel" style="display:none;">
+        <div class="part-bar">
+          <button type="button" class="part-btn active" id="vPartA" onclick="selectVerbPart('A')">Part A (Easy 1–100)</button>
+          <button type="button" class="part-btn" id="vPartB" onclick="selectVerbPart('B')">Part B (101–200)</button>
+          <button type="button" class="part-btn" id="vPartC" onclick="selectVerbPart('C')">Part C (201–300)</button>
+          <button type="button" class="part-btn" id="vPartD" onclick="selectVerbPart('D')">Part D (301–400)</button>
+          <button type="button" class="part-btn" id="vPartE" onclick="selectVerbPart('E')">Part E (Hard 401–500)</button>
+        </div>
+
+        <div class="stairs-stage" id="stairsStage">
+          <div class="stairs-status-badge">Stair: <span id="currentStairNum">0</span> / 10 &bull; <span id="verbPartLabel">Part A</span></div>
+          <div class="stairs-trophy" title="Goal: Stair 10">🏆</div>
+          <div id="stairsStepsLayer"></div>
+          <div class="climber-wrap" id="climberChar" style="left:4%; bottom:10px;">
+            <svg class="climber-svg" viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
+              <!-- Head -->
+              <circle cx="30" cy="16" r="11" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+              <circle cx="26" cy="14" r="1.8" fill="#0f172a"/>
+              <circle cx="34" cy="14" r="1.8" fill="#0f172a"/>
+              <path id="climberMouth" d="M25 20 Q30 24 35 20" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <!-- Body -->
+              <rect x="20" y="27" width="20" height="26" rx="7" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+              <!-- Left Arm -->
+              <g class="arm-l">
+                <line x1="20" y1="31" x2="8" y2="48" stroke="#fde68a" stroke-width="5.5" stroke-linecap="round"/>
+              </g>
+              <!-- Right Arm -->
+              <g class="arm-r">
+                <line x1="40" y1="31" x2="52" y2="48" stroke="#fde68a" stroke-width="5.5" stroke-linecap="round"/>
+              </g>
+              <!-- Legs -->
+              <line x1="25" y1="53" x2="22" y2="72" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+              <line x1="35" y1="53" x2="38" y2="72" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="verb-prompt-card">
+          <div class="verb-emoji" id="vEmoji">🍽️</div>
+          <div class="verb-hindi" id="vHindi">खाना</div>
+          <div style="font-size:0.78rem;color:#64748b;font-weight:700;">Teeno verb forms (V1, V2, V3) bharein:</div>
+          <div class="verb-inputs">
+            <div class="verb-inp-box">
+              <label for="inpV1">V1 (1st Form)</label>
+              <input type="text" id="inpV1" placeholder="eat" autocomplete="off" onkeydown="if(event.key==='Enter') checkStairsVerb()" />
+            </div>
+            <div class="verb-inp-box">
+              <label for="inpV2">V2 (2nd Form)</label>
+              <input type="text" id="inpV2" placeholder="ate" autocomplete="off" onkeydown="if(event.key==='Enter') checkStairsVerb()" />
+            </div>
+            <div class="verb-inp-box">
+              <label for="inpV3">V3 (3rd Form)</label>
+              <input type="text" id="inpV3" placeholder="eaten" autocomplete="off" onkeydown="if(event.key==='Enter') checkStairsVerb()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback" id="stairsFeedback"></div>
+
+        <div class="action-row" style="justify-content:center;">
+          <button type="button" class="btn" onclick="checkStairsVerb()">✓ Check Answer</button>
+          <button type="button" class="btn hint-btn" onclick="hintStairsVerb()">💡 Hint</button>
+          <button type="button" class="btn next-btn" onclick="nextStairsVerb()">Next Verb &rarr;</button>
+          <button type="button" class="btn sec" onclick="resetStairsGame()">↺ Restart</button>
         </div>
       </div>
 
@@ -2741,6 +2981,7 @@ function showGamesMenu() {
   document.getElementById("magicGamePanel").style.display = "none";
   document.getElementById("bossGamePanel").style.display = "none";
   document.getElementById("matchGamePanel").style.display = "none";
+  const sp = document.getElementById("stairsGamePanel"); if (sp) sp.style.display = "none";
   document.getElementById("gamesBackBtn").style.display = "none";
   document.getElementById("gamesSubTitle").textContent = "Select a game to start playing";
 }
@@ -2751,6 +2992,7 @@ function startSelectedGame(tab) {
   document.getElementById("magicGamePanel").style.display = tab === "MAGIC" ? "block" : "none";
   document.getElementById("bossGamePanel").style.display = tab === "BOSS" ? "block" : "none";
   document.getElementById("matchGamePanel").style.display = tab === "MATCH" ? "block" : "none";
+  document.getElementById("stairsGamePanel").style.display = tab === "STAIRS" ? "block" : "none";
   if (tab === "MAGIC") {
     shuffleMagicDeckOrder();
     document.getElementById("gamesSubTitle").textContent = "Magic Voice Reveal • " + MAGIC_DECK.length + " Examples";
@@ -2758,9 +3000,12 @@ function startSelectedGame(tab) {
   } else if (tab === "BOSS") {
     document.getElementById("gamesSubTitle").textContent = "Owl vs. Monster • Boss Battle";
     resetBossBattle();
-  } else {
+  } else if (tab === "MATCH") {
     document.getElementById("gamesSubTitle").textContent = "Helping Verb Match • Jodi Milao";
     initMatchRound();
+  } else if (tab === "STAIRS") {
+    document.getElementById("gamesSubTitle").textContent = "Stairs Verb Climb • 500 Verbs (Part A–E)";
+    initStairsGame();
   }
 }
 
@@ -3017,6 +3262,142 @@ function pickMatchSide(side, btn, idx) {
     }
     matchLeftSel = null; matchRightSel = null;
   }
+}
+
+
+/* ================= 10-STAIRS VERB CLIMB ENGINE (500 VERBS) ================= */
+const VERBS_500 = {"A": [["खाना", "eat", "ate", "eaten", "🍽️"], ["पीना", "drink", "drank", "drunk", "🥤"], ["जाना", "go", "went", "gone", "🚶"], ["आना", "come", "came", "come", "🏃"], ["देखना", "see", "saw", "seen", "👀"], ["लिखना", "write", "wrote", "written", "✍️"], ["पढ़ना", "read", "read", "read", "📖"], ["सोना", "sleep", "slept", "slept", "😴"], ["उठना/जागना", "wake", "woke", "woken", "⏰"], ["दौड़ना", "run", "ran", "run", "🏃‍♂️"], ["चलना", "walk", "walked", "walked", "🚶‍♂️"], ["खेलना", "play", "played", "played", "⚽"], ["कूदना", "jump", "jumped", "jumped", "🦘"], ["बैठना", "sit", "sat", "sat", "🪑"], ["खड़ा होना", "stand", "stood", "stood", "🧍"], ["देना", "give", "gave", "given", "🎁"], ["लेना", "take", "took", "taken", "🤲"], ["करना", "do", "did", "done", "✅"], ["बनाना", "make", "made", "made", "🛠️"], ["कहना", "say", "said", "said", "🗣️"], ["बताना", "tell", "told", "told", "💬"], ["पूछना", "ask", "asked", "asked", "❓"], ["बोलना", "speak", "spoke", "spoken", "🎙️"], ["सुनना", "hear", "heard", "heard", "👂"], ["सुनना (ध्यान से)", "listen", "listened", "listened", "🎧"], ["गाना", "sing", "sang", "sung", "🎤"], ["नाचना", "dance", "danced", "danced", "💃"], ["हँसना", "laugh", "laughed", "laughed", "😂"], ["रोना", "cry", "cried", "cried", "😭"], ["मुस्कुराना", "smile", "smiled", "smiled", "😊"], ["खरीदना", "buy", "bought", "bought", "🛍️"], ["बेचना", "sell", "sold", "sold", "💰"], ["लाना", "bring", "brought", "brought", "📦"], ["पकड़ना", "catch", "caught", "caught", "🧤"], ["फेंकना", "throw", "threw", "thrown", "⚾"], ["रखना", "keep", "kept", "kept", "📥"], ["डालना/रखना", "put", "put", "put", "📌"], ["खोलना", "open", "opened", "opened", "📂"], ["बंद करना", "close", "closed", "closed", "🔒"], ["धोना", "wash", "washed", "washed", "🧼"], ["साफ़ करना", "clean", "cleaned", "cleaned", "🧹"], ["पकाना", "cook", "cooked", "cooked", "🍳"], ["काटना", "cut", "cut", "cut", "✂️"], ["धकेलना", "push", "pushed", "pushed", "🫸"], ["खींचना", "pull", "pulled", "pulled", "🫷"], ["मदद करना", "help", "helped", "helped", "🤝"], ["प्यार करना", "love", "loved", "loved", "❤️"], ["पसंद करना", "like", "liked", "liked", "👍"], ["चाहना", "want", "wanted", "wanted", "🌟"], ["जानना", "know", "knew", "known", "🧠"], ["सोचना", "think", "thought", "thought", "🤔"], ["सीखना", "learn", "learned", "learned", "📚"], ["पढ़ाना", "teach", "taught", "taught", "👩‍🏫"], ["काम करना", "work", "worked", "worked", "💼"], ["रहना", "live", "lived", "lived", "🏠"], ["मिलना", "meet", "met", "met", "🤗"], ["खोज़ना/पाना", "find", "found", "found", "🔍"], ["खोना", "lose", "lost", "lost", "😞"], ["जीतना", "win", "won", "won", "🏆"], ["हारना", "fail", "failed", "failed", "📉"], ["भेजना", "send", "sent", "sent", "✉️"], ["पहनना", "wear", "wore", "worn", "👕"], ["चलाना (गाड़ी)", "drive", "drove", "driven", "🚗"], ["सवारी करना", "ride", "rode", "ridden", "🚲"], ["उड़ना/उड़ाना", "fly", "flew", "flown", "✈️"], ["तैरना", "swim", "swam", "swum", "🏊"], ["चढ़ना", "climb", "climbed", "climbed", "🧗"], ["गिरना", "fall", "fell", "fallen", "🍂"], ["शुरू करना", "start", "started", "started", "▶️"], ["रोकना", "stop", "stopped", "stopped", "🛑"], ["खत्म करना", "finish", "finished", "finished", "🏁"], ["पहुँचना", "reach", "reached", "reached", "🎯"], ["बढ़ना/उगाना", "grow", "grew", "grown", "🌱"], ["पानी देना", "water", "watered", "watered", "💧"], ["रंगना/चित्र बनाना", "paint", "painted", "painted", "🎨"], ["चित्र बनाना", "draw", "drew", "drawn", "✏️"], ["बनाना (निर्माण)", "build", "built", "built", "🏗️"], ["तोड़ना", "break", "broke", "broken", "💔"], ["बचत करना/बचाना", "save", "saved", "saved", "💾"], ["दिखाना", "show", "showed", "shown", "🖼️"], ["इंतज़ार करना", "wait", "waited", "waited", "⏳"], ["बुलाना/कॉल करना", "call", "called", "called", "📞"], ["बात करना", "talk", "talked", "talked", "🗨️"], ["देखना (टीवी)", "watch", "watched", "watched", "📺"], ["याद करना", "remember", "remembered", "remembered", "🧩"], ["भूलना", "forget", "forgot", "forgotten", "🤷"], ["चुनना", "choose", "chose", "chosen", "☑️"], ["छोड़ना", "leave", "left", "left", "🚪"], ["रुकना/ठहरना", "stay", "stayed", "stayed", "🏨"], ["उपयोग करना", "use", "used", "used", "🔧"], ["कोशिश करना", "try", "tried", "tried", "💪"], ["लड़ना", "fight", "fought", "fought", "🥊"], ["मारना (प्रहार)", "hit", "hit", "hit", "🏏"], ["लात मारना", "kick", "kicked", "kicked", "🦵"], ["छूना", "touch", "touched", "touched", "👆"], ["महसूस करना", "feel", "felt", "felt", "💓"], ["बदलना", "change", "changed", "changed", "🔄"], ["मोड़ना", "turn", "turned", "turned", "↩️"], ["भरना", "fill", "filled", "filled", "🪣"], ["पहुँचना/उठना", "get", "got", "got", "✨"]], "B": [["शुरू करना", "begin", "began", "begun", "🚀"], ["झुकना/मोड़ना", "bend", "bent", "bent", "↩️"], ["काटना (दाँत से)", "bite", "bit", "bitten", "🦷"], ["बहना/फूँकना", "blow", "blew", "blown", "💨"], ["जलना/जलाना", "burn", "burnt", "burnt", "🔥"], ["लागत होना", "cost", "cost", "cost", "🏷️"], ["सपना देखना", "dream", "dreamt", "dreamt", "💭"], ["खिलाना", "feed", "fed", "fed", "🥣"], ["जमना/जमाना", "freeze", "froze", "frozen", "❄️"], ["लटकाना", "hang", "hung", "hung", "🪝"], ["छिपाना/छिपना", "hide", "hid", "hidden", "🙈"], ["पकड़े रखना", "hold", "held", "held", "✊"], ["चोट पहुँचाना", "hurt", "hurt", "hurt", "🩹"], ["नेतृत्व करना", "lead", "led", "led", "🧭"], ["उधार देना", "lend", "lent", "lent", "🤲"], ["जलाना/रोशन करना", "light", "lit", "lit", "💡"], ["अर्थ होना", "mean", "meant", "meant", "📖"], ["चुकता करना/देना", "pay", "paid", "paid", "💳"], ["छोड़ना/त्यागना", "quit", "quit", "quit", "🚪"], ["बजना/बजाना", "ring", "rang", "rung", "🔔"], ["उगना/उठना", "rise", "rose", "risen", "🌅"], ["हिलाना", "shake", "shook", "shaken", "🤝"], ["चमकना", "shine", "shone", "shone", "✨"], ["गोली मारना", "shoot", "shot", "shot", "🎯"], ["बंद करना", "shut", "shut", "shut", "🚪"], ["खर्च करना", "spend", "spent", "spent", "💸"], ["फैलाना/फैलना", "spread", "spread", "spread", "🌐"], ["चुराना", "steal", "stole", "stolen", "🦹"], ["चिपकना/चिपकाना", "stick", "stuck", "stuck", "🩹"], ["फाड़ना", "tear", "tore", "torn", "📄"], ["स्वीकार करना", "accept", "accepted", "accepted", "🤝"], ["जोड़ना", "add", "added", "added", "➕"], ["सहमत होना", "agree", "agreed", "agreed", "👌"], ["अनुमति देना", "allow", "allowed", "allowed", "✅"], ["उत्तर देना", "answer", "answered", "answered", "💬"], ["आना/पहुँचना", "arrive", "arrived", "arrived", "🛬"], ["विश्वास करना", "believe", "believed", "believed", "🙏"], ["उधार लेना", "borrow", "borrowed", "borrowed", "🤝"], ["उठाना/ले जाना", "carry", "carried", "carried", "🧳"], ["जाँच करना", "check", "checked", "checked", "🔎"], ["इकट्ठा करना", "collect", "collected", "collected", "🧺"], ["तुलना करना", "compare", "compared", "compared", "⚖️"], ["पूरा करना", "complete", "completed", "completed", "✔️"], ["जारी रखना", "continue", "continued", "continued", "⏩"], ["नकल करना", "copy", "copied", "copied", "📋"], ["गिनना", "count", "counted", "counted", "🔢"], ["ढकना", "cover", "covered", "covered", "🛏️"], ["बनाना (सृजन)", "create", "created", "created", "✨"], ["पार करना", "cross", "crossed", "crossed", "🚶"], ["तय करना", "decide", "decided", "decided", "🧠"], ["सजाना", "decorate", "decorated", "decorated", "🎉"], ["हटाना/मिटाना", "delete", "deleted", "deleted", "🗑️"], ["निर्भर रहना", "depend", "depended", "depended", "🔗"], ["वर्णन करना", "describe", "described", "described", "📝"], ["मरना", "die", "died", "died", "🥀"], ["चर्चा करना", "discuss", "discussed", "discussed", "🗣️"], ["विभाजित करना", "divide", "divided", "divided", "➗"], ["गिराना", "drop", "dropped", "dropped", "💧"], ["कमाना", "earn", "earned", "earned", "💰"], ["आनंद लेना", "enjoy", "enjoyed", "enjoyed", "😄"], ["प्रवेश करना", "enter", "entered", "entered", "🚪"], ["समझाना", "explain", "explained", "explained", "💡"], ["पालन करना", "follow", "followed", "followed", "👣"], ["अनुमान लगाना", "guess", "guessed", "guessed", "🎲"], ["होना/घटित होना", "happen", "happened", "happened", "⚡"], ["नफरत करना", "hate", "hated", "hated", "😠"], ["आशा करना", "hope", "hoped", "hoped", "🌈"], ["सुधारना", "improve", "improved", "improved", "📈"], ["शामिल करना", "include", "included", "included", "➕"], ["आमंत्रित करना", "invite", "invited", "invited", "💌"], ["शामिल होना", "join", "joined", "joined", "🤝"], ["सीखना/अध्ययन करना", "study", "studied", "studied", "📚"], ["देखना/नजर रखना", "notice", "noticed", "noticed", "👁️"], ["आदेश देना", "order", "ordered", "ordered", "📋"], ["पैक करना", "pack", "packed", "packed", "🎒"], ["पार्क करना", "park", "parked", "parked", "🅿️"], ["पास करना", "pass", "passed", "passed", "🎓"], ["चुनना/उठाना", "pick", "picked", "picked", "🤏"], ["योजना बनाना", "plan", "planned", "planned", "🗺️"], ["रोपना/लगाना", "plant", "planted", "planted", "🌱"], ["अभ्यास करना", "practice", "practiced", "practiced", "🏋️"], ["प्रार्थना करना", "pray", "prayed", "prayed", "🙏"], ["तैयार करना", "prepare", "prepared", "prepared", "📝"], ["छापना", "print", "printed", "printed", "🖨️"], ["वादा करना", "promise", "promised", "promised", "🤞"], ["रक्षा करना", "protect", "protected", "protected", "🛡️"], ["साबित करना", "prove", "proved", "proved", "📜"], ["बढ़ाना/उठाना", "raise", "raised", "raised", "✋"], ["प्राप्त करना", "receive", "received", "received", "📩"], ["कम करना", "reduce", "reduced", "reduced", "📉"], ["मना करना", "refuse", "refused", "refused", "🙅"], ["दोहराना", "repeat", "repeated", "repeated", "🔁"], ["जवाब देना", "reply", "replied", "replied", "↩️"], ["आराम करना", "rest", "rested", "rested", "🛋️"], ["वापस लौटना", "return", "returned", "returned", "🔙"], ["खोजना", "search", "searched", "searched", "🔍"], ["सेवा करना", "serve", "served", "served", "🍽️"], ["बाँटना/साझा करना", "share", "shared", "shared", "🤝"], ["हल करना", "solve", "solved", "solved", "🧩"], ["यात्रा करना", "travel", "traveled", "traveled", "🧳"]], "C": [["जागना/उठना", "arise", "arose", "arisen", "🌅"], ["जगाना", "awake", "awoke", "awoken", "⏰"], ["सहन करना", "bear", "bore", "borne", "🏋️"], ["पीटना/हराना", "beat", "beat", "beaten", "🥁"], ["बनना/होना", "become", "became", "become", "🦋"], ["होना/घटित होना", "befall", "befell", "befallen", "⚡"], ["शर्त लगाना", "bet", "bet", "bet", "🎲"], ["बोली लगाना", "bid", "bid", "bid", "🔨"], ["बाँधना", "bind", "bound", "bound", "🪢"], ["खून बहना", "bleed", "bled", "bled", "🩸"], ["पैदा करना", "breed", "bred", "bred", "🐾"], ["फटना/फोड़ना", "burst", "burst", "burst", "💥"], ["फेंकना/ढालना", "cast", "cast", "cast", "🎣"], ["चिपकना", "cling", "clung", "clung", "🧲"], ["रेंगना", "creep", "crept", "crept", "🐛"], ["सौदा करना", "deal", "dealt", "dealt", "🤝"], ["खोदना", "dig", "dug", "dug", "⛏️"], ["गोता लगाना", "dive", "dove", "dived", "🤿"], ["भाग जाना", "flee", "fled", "fled", "🏃"], ["फेंकना", "fling", "flung", "flung", "💨"], ["मना करना", "forbid", "forbade", "forbidden", "🚫"], ["माफ़ करना", "forgive", "forgave", "forgiven", "🙏"], ["पीसना", "grind", "ground", "ground", "⚙️"], ["घुटने टेकना", "kneel", "knelt", "knelt", "🧎"], ["बुनना", "knit", "knit", "knit", "🧶"], ["रखना/बिछाना", "lay", "laid", "laid", "🛏️"], ["छलांग लगाना", "leap", "leapt", "leapt", "🦘"], ["लेटना", "lie", "lay", "lain", "🛌"], ["उतरना/उतारना", "alight", "alit", "alit", "🚶"], ["भविष्यवाणी करना", "foretell", "foretold", "foretold", "🔮"], ["त्यागना", "forsake", "forsook", "forsaken", "🚶‍♂️"], ["पीछे हटना/डगमगाना", "waver", "wavered", "wavered", "〰️"], ["खोज निकालना", "discover", "discovered", "discovered", "🔭"], ["नष्ट करना", "destroy", "destroyed", "destroyed", "💣"], ["विकास करना", "develop", "developed", "developed", "🏗️"], ["प्रोत्साहित करना", "encourage", "encouraged", "encouraged", "📣"], ["स्थापित करना", "establish", "established", "established", "🏛️"], ["अनुमान लगाना", "estimate", "estimated", "estimated", "📐"], ["जाँच करना", "examine", "examined", "examined", "🔬"], ["मौजूद होना", "exist", "existed", "existed", "🌍"], ["उम्मीद करना", "expect", "expected", "expected", "⏳"], ["अनुभव करना", "experience", "experienced", "experienced", "🌟"], ["प्रकट करना", "express", "expressed", "expressed", "💬"], ["तेज़ करना", "accelerate", "accelerated", "accelerated", "🏎️"], ["हासिल करना", "achieve", "achieved", "achieved", "🏆"], ["सलाह देना", "advise", "advised", "advised", "🗣️"], ["बर्दाश्त करना", "afford", "afforded", "afforded", "💰"], ["घोषणा करना", "announce", "announced", "announced", "📢"], ["माफ़ी माँगना", "apologize", "apologized", "apologized", "🙏"], ["प्रकट होना", "appear", "appeared", "appeared", "✨"], ["प्रशंसा करना", "appreciate", "appreciated", "appreciated", "👏"], ["व्यवस्थित करना", "arrange", "arranged", "arranged", "🗂️"], ["गिरफ्तार करना", "arrest", "arrested", "arrested", "👮"], ["आक्रमण करना", "attack", "attacked", "attacked", "⚔️"], ["प्रयास करना", "attempt", "attempted", "attempted", "🎯"], ["आकर्षित करना", "attract", "attracted", "attracted", "🧲"], ["बचना/टालना", "avoid", "avoided", "avoided", "🚧"], ["संतुलन बनाना", "balance", "balanced", "balanced", "⚖️"], ["व्यवहार करना", "behave", "behaved", "behaved", "😊"], ["दोष देना", "blame", "blamed", "blamed", "👉"], ["उधार लेना", "borrow", "borrowed", "borrowed", "🤝"], ["साँस लेना", "breathe", "breathed", "breathed", "🌬️"], ["गणना करना", "calculate", "calculated", "calculated", "🧮"], ["रद्द करना", "cancel", "canceled", "canceled", "❌"], ["कब्ज़ा करना", "capture", "captured", "captured", "📸"], ["जश्न मनाना", "celebrate", "celebrated", "celebrated", "🥳"], ["चुनौती देना", "challenge", "challenged", "challenged", "🥊"], ["पीछा करना", "chase", "chased", "chased", "🏃"], ["धोखा देना", "cheat", "cheated", "cheated", "🎭"], ["चबाना", "chew", "chewed", "chewed", "🍎"], ["दावा करना", "claim", "claimed", "claimed", "📜"], ["ताली बजाना", "clap", "clapped", "clapped", "👏"], ["मिलाना/संयोजन", "combine", "combined", "combined", "🔗"], ["आदेश देना", "command", "commanded", "commanded", "🎖️"], ["शिकायत करना", "complain", "complained", "complained", "😤"], ["ध्यान केंद्रित करना", "concentrate", "concentrated", "concentrated", "🧠"], ["भ्रमित करना", "confuse", "confused", "confused", "😵"], ["बधाई देना", "congratulate", "congratulated", "congratulated", "🎊"], ["जोड़ना", "connect", "connected", "connected", "🔌"], ["विचार करना", "consider", "considered", "considered", "🤔"], ["नियंत्रण करना", "control", "controlled", "controlled", "🎮"], ["समझाना/मनाना", "convince", "convinced", "convinced", "🗣️"], ["खत्म करना", "destroy", "destroyed", "destroyed", "💥"], ["तय करना", "determine", "determined", "determined", "🧭"], ["खोजना", "discover", "discovered", "discovered", "🗺️"], ["बांटना", "distribute", "distributed", "distributed", "📦"], ["संदेह करना", "doubt", "doubted", "doubted", "🤨"], ["घसीटना", "drag", "dragged", "dragged", "🪢"], ["डूबना", "drown", "drowned", "drowned", "🌊"], ["शिक्षित करना", "educate", "educated", "educated", "🎓"], ["चुनना (मतदान)", "elect", "elected", "elected", "🗳️"], ["शर्मिंदा करना", "embarrass", "embarrassed", "embarrassed", "😳"], ["ज़ोर देना", "emphasize", "emphasized", "emphasized", "❗"], ["नियुक्त करना", "employ", "employed", "employed", "💼"], ["बढ़ाना", "expand", "expanded", "expanded", "📈"], ["खोजबीन करना", "explore", "explored", "explored", "🧭"], ["डरना", "fear", "feared", "feared", "😨"], ["डांटना/दंड देना", "punish", "punished", "punished", "⚖️"], ["बचाना (खतरे से)", "rescue", "rescued", "rescued", "🛟"], ["मरम्मत करना", "repair", "repaired", "repaired", "🔧"]], "D": [["शपथ लेना", "swear", "swore", "sworn", "✋"], ["झाड़ू लगाना", "sweep", "swept", "swept", "🧹"], ["सूजना", "swell", "swelled", "swollen", "🎈"], ["झूलना", "swing", "swung", "swung", "🪁"], ["पहुँचना/उभारना", "thrust", "thrust", "thrust", "⚡"], ["कदम रखना", "tread", "trod", "trodden", "👣"], ["बुनाई करना", "weave", "wove", "woven", "🧵"], ["रोना (सिसकना)", "weep", "wept", "wept", "😢"], ["लपेटना", "wind", "wound", "wound", "🌀"], ["मरोड़ना/निचोड़ना", "wring", "wrung", "wrung", "🧽"], ["पछाड़ना", "outdo", "outdid", "outdone", "🥇"], ["उखाड़ना", "uproot", "uprooted", "uprooted", "🌳"], ["उत्पन्न करना", "generate", "generated", "generated", "⚡"], ["निरीक्षण करना", "inspect", "inspected", "inspected", "🔍"], ["बातचीत करना", "negotiate", "negotiated", "negotiated", "🤝"], ["आलोचना करना", "criticize", "criticized", "criticized", "🗣️"], ["क्षमा करना", "pardon", "pardoned", "pardoned", "🙏"], ["निषेध करना", "prohibit", "prohibited", "prohibited", "🚫"], ["स्वीकृति देना", "approve", "approved", "approved", "✅"], ["संशोधन करना", "amend", "amended", "amended", "📝"], ["प्रदर्शन करना", "demonstrate", "demonstrated", "demonstrated", "📊"], ["विस्तार करना", "elaborate", "elaborated", "elaborated", "📖"], ["प्रस्तुत करना", "present", "presented", "presented", "🎁"], ["आभार व्यक्त करना", "acknowledge", "acknowledged", "acknowledged", "🙇"], ["उल्लेख करना", "mention", "mentioned", "mentioned", "💬"], ["प्रभावित करना", "influence", "influenced", "influenced", "🌟"], ["असहमति जताना", "disagree", "disagreed", "disagreed", "🙅"], ["सहयोग करना", "cooperate", "cooperated", "cooperated", "🤝"], ["समर्पित करना", "dedicate", "dedicated", "dedicated", "❤️"], ["निष्कर्ष निकालना", "conclude", "concluded", "concluded", "🏁"], ["विश्लेषण करना", "analyze", "analyzed", "analyzed", "🔬"], ["समाधान करना", "resolve", "resolved", "resolved", "🧩"], ["बदलना (रूपांतरण)", "transform", "transformed", "transformed", "🦋"], ["अनुमानित करना", "predict", "predicted", "predicted", "🔮"], ["प्रबंध करना", "manage", "managed", "managed", "🗂️"], ["आमंत्रण देना", "invite", "invited", "invited", "✉️"], ["निर्णय लेना", "judge", "judged", "judged", "⚖️"], ["सुरक्षित करना", "secure", "secured", "secured", "🔐"], ["संचालन करना", "operate", "operated", "operated", "⚙️"], ["निवेश करना", "invest", "invested", "invested", "📈"], ["उधार चुकता करना", "repay", "repaid", "repaid", "💵"], ["प्रसारित करना", "broadcast", "broadcast", "broadcast", "📡"], ["अवलोकन करना", "observe", "observed", "observed", "👁️"], ["निर्देश देना", "instruct", "instructed", "instructed", "📋"], ["प्रशंसा करना", "praise", "praised", "praised", "🏅"], ["सजा देना", "penalize", "penalized", "penalized", "🚨"], ["त्याग देना", "abandon", "abandoned", "abandoned", "🚪"], ["सहानुभूति रखना", "sympathize", "sympathized", "sympathized", "💗"], ["चेतावनी देना", "warn", "warned", "warned", "⚠️"], ["आमंत्रित करना", "summon", "summoned", "summoned", "📯"], ["घबरा जाना", "panic", "panicked", "panicked", "😱"], ["लक्षित करना", "target", "targeted", "targeted", "🎯"], ["अन्वेषण करना", "investigate", "investigated", "investigated", "🕵️"], ["नकल उतारना", "imitate", "imitated", "imitated", "🎭"], ["अनुवाद करना", "translate", "translated", "translated", "🌐"], ["पुनर्निर्माण करना", "rebuild", "rebuilt", "rebuilt", "🏗️"], ["गलत समझना", "misunderstand", "misunderstood", "misunderstood", "❓"], ["समझना", "understand", "understood", "understood", "💡"], ["सामना करना", "confront", "confronted", "confronted", "🛡️"], ["हस्तक्षेप करना", "interfere", "interfered", "interfered", "✋"], ["व्याख्या करना", "interpret", "interpreted", "interpreted", "🗣️"], ["मजबूत करना", "strengthen", "strengthened", "strengthened", "💪"], ["कमजोर करना", "weaken", "weakened", "weakened", "📉"], ["सरल बनाना", "simplify", "simplified", "simplified", "✨"], ["पहचानना", "identify", "identified", "identified", "🆔"], ["सत्यापित करना", "verify", "verified", "verified", "✔️"], ["स्पष्ट करना", "clarify", "clarified", "clarified", "🔍"], ["संशोधित करना", "modify", "modified", "modified", "🔧"], ["लागू करना", "implement", "implemented", "implemented", "⚙️"], ["उजागर करना", "highlight", "highlighted", "highlighted", "🖍️"], ["सुविधा देना", "facilitate", "facilitated", "facilitated", "🤝"], ["प्रेरित करना", "motivate", "motivated", "motivated", "🔥"], ["नेविगेट करना", "navigate", "navigated", "navigated", "🧭"], ["प्राथमिकता देना", "prioritize", "prioritized", "prioritized", "📌"], ["पुनर्प्राप्त करना", "recover", "recovered", "recovered", "🩹"], ["बनाए रखना", "maintain", "maintained", "maintained", "🛠️"], ["बदलना (स्थानापन्न)", "replace", "replaced", "replaced", "🔄"], ["समीक्षा करना", "review", "reviewed", "reviewed", "👀"], ["समन्वय करना", "coordinate", "coordinated", "coordinated", "🔗"], ["अनुकूलित करना", "adapt", "adapted", "adapted", "🦎"], ["तर्क करना", "argue", "argued", "argued", "🗣️"], ["आश्वासन देना", "assure", "assured", "assured", "🤝"], ["इकट्ठा होना", "assemble", "assembled", "assembled", "👥"], ["सहायता करना", "assist", "assisted", "assisted", "🙋"], ["मान लेना", "assume", "assumed", "assumed", "🤔"], ["सावधानी बरतना", "caution", "cautioned", "cautioned", "⚠️"], ["उत्पन्न करना", "produce", "produced", "produced", "🏭"], ["पहुँचाना", "deliver", "delivered", "delivered", "🚚"], ["प्रभाव डालना", "affect", "affected", "affected", "🌊"], ["समावेश करना", "incorporate", "incorporated", "incorporated", "➕"], ["प्रतिक्रिया देना", "respond", "responded", "responded", "↩️"], ["संरक्षित करना", "preserve", "preserved", "preserved", "🫙"], ["सुनिश्चित करना", "ensure", "ensured", "ensured", "🔒"], ["प्रवेश दिलाना", "admit", "admitted", "admitted", "🎟️"], ["आकर्षित करना", "appeal", "appealed", "appealed", "✨"], ["सौंपा जाना/देना", "assign", "assigned", "assigned", "📋"], ["संबद्ध करना", "associate", "associated", "associated", "🔗"], ["आनंदित होना", "delight", "delighted", "delighted", "😄"], ["नियोजित करना", "schedule", "scheduled", "scheduled", "📅"], ["पुनरावृत्ति करना", "reiterate", "reiterated", "reiterated", "🔁"]], "E": [["समाप्त करना", "abolish", "abolished", "abolished", "🚫"], ["तेज़ी लाना", "expedite", "expedited", "expedited", "⚡"], ["जब्त करना", "confiscate", "confiscated", "confiscated", "👮"], ["विरोध करना", "contradict", "contradicted", "contradicted", "⚔️"], ["समाप्त करना (संधि)", "terminate", "terminated", "terminated", "🛑"], ["प्रदर्शन करना", "exhibit", "exhibited", "exhibited", "🖼️"], ["अनुकरण करना", "emulate", "emulated", "emulated", "🌟"], ["विलंब करना", "postpone", "postponed", "postponed", "⏳"], ["नियंत्रित करना", "regulate", "regulated", "regulated", "🎛️"], ["बढ़ा-चढ़ाकर कहना", "exaggerate", "exaggerated", "exaggerated", "📢"], ["संतुलन बिगाड़ना", "disrupt", "disrupted", "disrupted", "💥"], ["एकीकृत करना", "integrate", "integrated", "integrated", "🧩"], ["पुनर्गठन करना", "reorganize", "reorganized", "reorganized", "🔄"], ["मूल्यांकन करना", "evaluate", "evaluated", "evaluated", "📊"], ["पृथक करना", "isolate", "isolated", "isolated", "🏝️"], ["दमन करना", "suppress", "suppressed", "suppressed", "🤫"], ["बदल देना", "substitute", "substituted", "substituted", "🔁"], ["क्षतिपूर्ति करना", "compensate", "compensated", "compensated", "💰"], ["अनुमति देना", "authorize", "authorized", "authorized", "📜"], ["संकलन करना", "compile", "compiled", "compiled", "📚"], ["प्रतिनिधित्व करना", "represent", "represented", "represented", "🏛️"], ["उत्तेजित करना", "stimulate", "stimulated", "stimulated", "⚡"], ["सत्यापन करना", "authenticate", "authenticated", "authenticated", "🔐"], ["अनुपात में रखना", "proportion", "proportioned", "proportioned", "⚖️"], ["विभाजन करना", "segregate", "segregated", "segregated", "🚧"], ["नवीनीकरण करना", "renovate", "renovated", "renovated", "🏠"], ["प्रबल करना", "reinforce", "reinforced", "reinforced", "🛡️"], ["नष्ट करना", "eradicate", "eradicated", "eradicated", "🧹"], ["निर्धारित करना", "prescribe", "prescribed", "prescribed", "💊"], ["पुनर्जीवित करना", "revive", "revived", "revived", "🌱"], ["घोषणा करना", "proclaim", "proclaimed", "proclaimed", "📣"], ["संकट में डालना", "endanger", "endangered", "endangered", "⚠️"], ["छानबीन करना", "scrutinize", "scrutinized", "scrutinized", "🔬"], ["कम करना (तीव्रता)", "alleviate", "alleviated", "alleviated", "😌"], ["हस्तांतरित करना", "delegate", "delegated", "delegated", "📤"], ["उल्लंघन करना", "violate", "violated", "violated", "🚨"], ["सराहना करना", "commend", "commended", "commended", "👏"], ["हतोत्साहित करना", "discourage", "discouraged", "discouraged", "🙅"], ["सशक्त बनाना", "empower", "empowered", "empowered", "💪"], ["चमकाना", "polish", "polished", "polished", "✨"], ["समर्पण करना", "surrender", "surrendered", "surrendered", "🏳️"], ["संदेह दूर करना", "reassure", "reassured", "reassured", "🤗"], ["उत्तराधिकार पाना", "inherit", "inherited", "inherited", "👑"], ["संसद में रखना", "propose", "proposed", "proposed", "💡"], ["प्रभाव बढ़ाना", "amplify", "amplified", "amplified", "🔊"], ["गठबंधन करना", "collaborate", "collaborated", "collaborated", "🤝"], ["संक्षिप्त करना", "summarize", "summarized", "summarized", "📝"], ["व्यापक बनाना", "broaden", "broadened", "broadened", "🌐"], ["उम्मीद जगाना", "inspire", "inspired", "inspired", "🌟"], ["स्थिर करना", "stabilize", "stabilized", "stabilized", "⚖️"], ["प्रसार करना", "propagate", "propagated", "propagated", "📡"], ["पुनः प्राप्त करना", "retrieve", "retrieved", "retrieved", "📥"], ["निराश करना", "disappoint", "disappointed", "disappointed", "😔"], ["प्रोत्साहन देना", "foster", "fostered", "fostered", "🌱"], ["हस्तगत करना", "acquire", "acquired", "acquired", "🏆"], ["समायोजित करना", "accommodate", "accommodated", "accommodated", "🏨"], ["परिभाषित करना", "define", "defined", "defined", "📖"], ["विस्तार से बताना", "illustrate", "illustrated", "illustrated", "🎨"], ["समाधान देना", "remedy", "remedied", "remedied", "🩹"], ["अनुमोदन करना", "endorse", "endorsed", "endorsed", "✅"], ["हटा देना", "eliminate", "eliminated", "eliminated", "🗑️"], ["समेकित करना", "consolidate", "consolidated", "consolidated", "🧱"], ["नियंत्रण रखना", "restrain", "restrained", "restrained", "🔒"], ["प्रकट करना", "disclose", "disclosed", "disclosed", "🔓"], ["तैयार करना (मसौदा)", "draft", "drafted", "drafted", "📄"], ["पृथक करना", "detach", "detached", "detached", "✂️"], ["मजबूरी डालना", "compel", "compelled", "compelled", "⚡"], ["संकेत देना", "indicate", "indicated", "indicated", "👉"], ["जारी करना", "issue", "issued", "issued", "📢"], ["न्यायोचित ठहराना", "justify", "justified", "justified", "⚖️"], ["आवंटित करना", "allocate", "allocated", "allocated", "📊"], ["संशोधन करना", "revise", "revised", "revised", "🔁"], ["परिवर्तन करना", "alter", "altered", "altered", "🔄"], ["अनुमान लगाना", "anticipate", "anticipated", "anticipated", "🔮"], ["सुधार करना", "rectify", "rectified", "rectified", "🛠️"], ["पुनः आरंभ करना", "resume", "resumed", "resumed", "▶️"], ["बढ़ावा देना", "promote", "promoted", "promoted", "📈"], ["विरोध प्रकट करना", "protest", "protested", "protested", "✊"], ["प्रारंभ करना", "initiate", "initiated", "initiated", "🚀"], ["प्रदान करना", "render", "rendered", "rendered", "🎁"], ["घटाना", "diminish", "diminished", "diminished", "📉"], ["निरस्त करना", "repeal", "repealed", "repealed", "🛑"], ["समर्पित होना", "devote", "devoted", "devoted", "❤️"], ["संकलन करना", "accumulate", "accumulated", "accumulated", "🧺"], ["सुनिश्चित करना", "ascertain", "ascertained", "ascertained", "🔎"], ["विजय पाना", "conquer", "conquered", "conquered", "🏆"], ["संरक्षण करना", "conserve", "conserved", "conserved", "🌿"], ["उल्लेख करना", "cite", "cited", "cited", "📌"], ["नियुक्त करना", "appoint", "appointed", "appointed", "👔"], ["हटाना (पद से)", "dismiss", "dismissed", "dismissed", "🚪"], ["संपन्न करना", "accomplish", "accomplished", "accomplished", "🎉"], ["आकर्षित करना", "captivate", "captivated", "captivated", "😍"], ["समाप्त करना", "cease", "ceased", "ceased", "⏹️"], ["बढ़ाना (गति)", "hasten", "hastened", "hastened", "💨"], ["उत्पन्न करना", "derive", "derived", "derived", "🧪"], ["संतुलित करना", "offset", "offset", "offset", "⚖️"], ["तर्कसंगत बनाना", "rationalize", "rationalized", "rationalized", "🧠"], ["पुनर्वास करना", "rehabilitate", "rehabilitated", "rehabilitated", "🏡"], ["अतिक्रमण करना", "encroach", "encroached", "encroached", "🚧"], ["संक्षिप्त रूप देना", "abbreviate", "abbreviated", "abbreviated", "🔤"]]};
+let currentVerbPart = "A";
+let currentStair = 0; // 0 = ground, 10 = WIN
+let currentVerbItem = null;
+let stairsAnswered = false;
+
+function buildStairsSteps() {
+  const layer = document.getElementById("stairsStepsLayer");
+  if (!layer) return;
+  let htmlSteps = "";
+  for (let i = 1; i <= 10; i++) {
+    const leftPct = 4 + (i - 1) * 9.1;
+    const bottomPx = 12 + (i - 1) * 19;
+    const cls = i === 10 ? "stair-step top-step" : "stair-step";
+    htmlSteps += `<div class="${cls}" style="left:${leftPct}%; bottom:${bottomPx}px; width:8.6%;">${i}</div>`;
+  }
+  layer.innerHTML = htmlSteps;
+}
+
+function positionClimber(stair, poseClass = "") {
+  const ch = document.getElementById("climberChar");
+  const mouth = document.getElementById("climberMouth");
+  const numEl = document.getElementById("currentStairNum");
+  if (!ch) return;
+  if (numEl) numEl.textContent = stair;
+
+  let leftPct = 1;
+  let bottomPx = 10;
+  if (stair > 0) {
+    leftPct = 3.5 + (stair - 1) * 9.1;
+    bottomPx = 28 + (stair - 1) * 19;
+  }
+  ch.style.left = leftPct + "%";
+  ch.style.bottom = bottomPx + "px";
+
+  ch.classList.remove("win-pose", "angry-pose");
+  void ch.offsetWidth;
+  if (poseClass) ch.classList.add(poseClass);
+
+  if (mouth) {
+    if (poseClass === "angry-pose") {
+      mouth.setAttribute("d", "M25 23 Q30 18 35 23"); // angry frown
+    } else {
+      mouth.setAttribute("d", "M25 20 Q30 24 35 20"); // happy smile
+    }
+  }
+}
+
+function selectVerbPart(part) {
+  currentVerbPart = part;
+  document.querySelectorAll(".part-btn").forEach(b => b.classList.remove("active"));
+  const btn = document.getElementById("vPart" + part);
+  if (btn) btn.classList.add("active");
+  const lbl = document.getElementById("verbPartLabel");
+  if (lbl) lbl.textContent = "Part " + part;
+  resetStairsGame();
+}
+
+function initStairsGame() {
+  buildStairsSteps();
+  resetStairsGame();
+}
+
+function resetStairsGame() {
+  currentStair = 0;
+  positionClimber(0, "");
+  nextStairsVerb();
+}
+
+function nextStairsVerb() {
+  const list = VERBS_500[currentVerbPart] || VERBS_500.A;
+  currentVerbItem = list[Math.floor(Math.random() * list.length)];
+  stairsAnswered = false;
+  document.getElementById("vEmoji").textContent = currentVerbItem[4] || "📘";
+  document.getElementById("vHindi").textContent = currentVerbItem[0];
+  document.getElementById("inpV1").value = "";
+  document.getElementById("inpV2").value = "";
+  document.getElementById("inpV3").value = "";
+  const fb = document.getElementById("stairsFeedback");
+  fb.style.display = "none"; fb.className = "feedback";
+  document.getElementById("inpV1").focus();
+}
+
+function hintStairsVerb() {
+  if (!currentVerbItem) return;
+  const fb = document.getElementById("stairsFeedback");
+  fb.className = "feedback hint";
+  fb.innerHTML = `💡 Hint: <strong>${escapeHtml(currentVerbItem[1][0].toUpperCase())}...</strong> / <strong>${escapeHtml(currentVerbItem[2][0].toUpperCase())}...</strong> / <strong>${escapeHtml(currentVerbItem[3][0].toUpperCase())}...</strong>`;
+  fb.style.display = "block";
+}
+
+function checkStairsVerb() {
+  if (!currentVerbItem || stairsAnswered) return;
+  const u1 = document.getElementById("inpV1").value.trim().toLowerCase();
+  const u2 = document.getElementById("inpV2").value.trim().toLowerCase();
+  const u3 = document.getElementById("inpV3").value.trim().toLowerCase();
+  const [hi, v1, v2, v3] = currentVerbItem;
+  const fb = document.getElementById("stairsFeedback");
+
+  if (!u1 || !u2 || !u3) {
+    fb.className = "feedback hint";
+    fb.innerHTML = "Teeno boxes (V1, V2, V3) bharein!";
+    fb.style.display = "block";
+    return;
+  }
+
+  stairsAnswered = true;
+  const ok = (u1 === v1.toLowerCase() && u2 === v2.toLowerCase() && u3 === v3.toLowerCase());
+  if (ok) {
+    score += 15;
+    streak++;
+    currentStair = Math.min(10, currentStair + 1);
+    positionClimber(currentStair, "win-pose");
+    if (currentStair === 10) {
+      score += 50;
+      fb.className = "feedback ok";
+      fb.innerHTML = `🎉🏆 YOU WIN! Aap 10th seedhi par pahunch gaye! (+50 Bonus)<br/><strong>${escapeHtml(hi)}</strong>: ${v1} &bull; ${v2} &bull; ${v3}`;
+    } else {
+      fb.className = "feedback ok";
+      fb.innerHTML = `✅ Shabaash! Stair ${currentStair}/10 (+15 Score)<br/><strong>${escapeHtml(hi)}</strong>: ${v1} &bull; ${v2} &bull; ${v3}`;
+    }
+  } else {
+    streak = 0;
+    currentStair = Math.max(0, currentStair - 1);
+    positionClimber(currentStair, "angry-pose");
+    fb.className = "feedback err";
+    fb.innerHTML = `😠 Galat! ${currentStair === 0 ? "Aap starting par hi hain." : "Aap ek seedhi neeche aa gaye!"}<br/>Sahi jawab: <strong>${v1} &bull; ${v2} &bull; ${v3}</strong>`;
+  }
+  fb.style.display = "block";
+  document.getElementById("gScore").textContent = score;
+  saveState();
+  syncProgressToFirebase();
 }
 
 saveState();
