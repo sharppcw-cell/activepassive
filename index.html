@@ -577,6 +577,14 @@
     .cls-badge { background: #dcfce7; color: #166534; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
     .prompt-label { font-size: 0.86rem; color: var(--muted); font-weight: 700; }
     .sentence { font-size: 1.32rem; font-weight: 900; margin: 6px 0 4px; color: var(--navy); }
+    .gender-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-left: 8px; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; vertical-align: middle;
+    }
+    .gender-pill.boy { background: #dbeafe; color: #1d4ed8; border: 1.5px solid #60a5fa; }
+    .gender-pill.girl { background: #fce7f3; color: #be185d; border: 1.5px solid #f472b6; }
+
     .sentence-hi { font-size: 1rem; font-weight: 700; color: #334155; margin: 2px 0 0; padding-left: 10px; border-left: 3.5px solid #60a5fa; }
     .answer-area input[type="text"] {
       width: 100%; padding: 12px 14px; border: 2.5px solid #cbd5e1; border-radius: 16px; font-size: 1rem; font-weight: 700;
@@ -2089,6 +2097,15 @@ function explainMistake(userRaw, expectedRaw, item, isMcq = false) {
   if (missing.includes("did") && item && item.tag && item.tag.includes("Past Indefinite")) {
     return `Past Indefinite के Negative/Interrogative में 'did' के साथ हमेशा V1 (पहली फॉर्म) लगती है।`;
   }
+  if ((extra.includes("will") && missing.includes("shall")) || (extra.includes("shall") && missing.includes("will"))) {
+    return `Future Tense में 'I' और 'We' के साथ 'shall' और बाकी सभी subjects के साथ 'will' लगता है।`;
+  }
+  if (extra.includes("he") && missing.includes("she")) {
+    return `यहाँ संकेत (👧 लड़की) के अनुसार 'she' लगना था, 'he' नहीं।`;
+  }
+  if (extra.includes("she") && missing.includes("he")) {
+    return `यहाँ संकेत (👦 लड़का) के अनुसार 'he' लगना था, 'she' नहीं।`;
+  }
   return `वाक्य के शब्द या क्रिया (verb form) फॉर्मूले से मैच नहीं हो रहे। ऊपर दिया गया फॉर्मूला देखकर मिलाएँ।`;
 }
 
@@ -2212,6 +2229,7 @@ for (const s of SUBS) {
       const preHv = hvPre(s.n);
       const pastHv = hvPast(s.n);
       const hasHv = hvHas(s.n);
+      const futHv = (s.a === "I" || s.a === "We") ? "shall" : "will";
       const ls = lowSub(s.a);
       const lvl = (v.lvl==="9-10"||s.lvl==="9-10") ? "9-10" : (v.lvl==="6-8"||s.lvl==="6-8") ? "6-8" : "1-5";
 
@@ -2281,31 +2299,31 @@ for (const s of SUBS) {
         false
       );
       addTenseSet(s, v, o, lvl, "Future Indefinite",
-        { AFF:`${s.a} will ${v.base} ${o.o}.`, NEG:`${s.a} will not ${v.base} ${o.o}.`, INT:`Will ${ls} ${v.base} ${o.o}?`, INTNEG:`Will ${ls} not ${v.base} ${o.o}?` },
+        { AFF:`${s.a} ${futHv} ${v.base} ${o.o}.`, NEG:`${s.a} ${futHv} not ${v.base} ${o.o}.`, INT:`${cap(futHv)} ${ls} ${v.base} ${o.o}?`, INTNEG:`${cap(futHv)} ${ls} not ${v.base} ${o.o}?` },
         { AFF:`${s.hi} ${objB} ${v.hiR}${hiGa(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR}${hiGa(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR}${hiGa(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR}${hiGa(s.g)}?` },
-        { AFF:"Sub + will + V1 + Obj", NEG:"Sub + will not + V1 + Obj", INT:"Will + Sub + V1 + Obj?", INTNEG:"Will + Sub + not + V1 + Obj?" },
+        { AFF:"Sub + will/shall + V1 + Obj", NEG:"Sub + will/shall not + V1 + Obj", INT:"Will/Shall + Sub + V1 + Obj?", INTNEG:"Will/Shall + Sub + not + V1 + Obj?" },
         true,
         { AFF:`${o.cap} will be ${v.v3} by ${s.p}.`, NEG:`${o.cap} will not be ${v.v3} by ${s.p}.`, INT:`Will ${o.o} be ${v.v3} by ${s.p}?`, INTNEG:`Will ${o.o} not be ${v.v3} by ${s.p}?` },
-        { AFF:"Obj + will be + V3 + by + Sub", NEG:"Obj + will not be + V3 + by + Sub", INT:"Will + Obj + be + V3 + by + Sub?", INTNEG:"Will + Obj + not be + V3 + by + Sub?" }
+        { AFF:"Obj + will/shall be + V3 + by + Sub", NEG:"Obj + will/shall not be + V3 + by + Sub", INT:"Will/Shall + Obj + be + V3 + by + Sub?", INTNEG:"Will/Shall + Obj + not be + V3 + by + Sub?" }
       );
       addTenseSet(s, v, o, "9-10", "Future Continuous",
-        { AFF:`${s.a} will be ${v.ing} ${o.o}.`, NEG:`${s.a} will not be ${v.ing} ${o.o}.`, INT:`Will ${ls} be ${v.ing} ${o.o}?`, INTNEG:`Will ${ls} not be ${v.ing} ${o.o}?` },
+        { AFF:`${s.a} ${futHv} be ${v.ing} ${o.o}.`, NEG:`${s.a} ${futHv} not be ${v.ing} ${o.o}.`, INT:`${cap(futHv)} ${ls} be ${v.ing} ${o.o}?`, INTNEG:`${cap(futHv)} ${ls} not be ${v.ing} ${o.o}?` },
         { AFF:`${s.hi} ${objB} ${v.hiR} ${hiRahaHoga(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR} ${hiRahaHoga(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR} ${hiRahaHoga(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR} ${hiRahaHoga(s.g)}?` },
-        { AFF:"Sub + will be + V4 + Obj", NEG:"Sub + will not be + V4 + Obj", INT:"Will + Sub + be + V4 + Obj?", INTNEG:"Will + Sub + not be + V4 + Obj?" },
+        { AFF:"Sub + will/shall be + V4 + Obj", NEG:"Sub + will/shall not be + V4 + Obj", INT:"Will/Shall + Sub + be + V4 + Obj?", INTNEG:"Will/Shall + Sub + not be + V4 + Obj?" },
         false
       );
       addTenseSet(s, v, o, "11-12", "Future Perfect",
-        { AFF:`${s.a} will have ${v.v3} ${o.o}.`, NEG:`${s.a} will not have ${v.v3} ${o.o}.`, INT:`Will ${ls} have ${v.v3} ${o.o}?`, INTNEG:`Will ${ls} not have ${v.v3} ${o.o}?` },
+        { AFF:`${s.a} ${futHv} have ${v.v3} ${o.o}.`, NEG:`${s.a} ${futHv} not have ${v.v3} ${o.o}.`, INT:`${cap(futHv)} ${ls} have ${v.v3} ${o.o}?`, INTNEG:`${cap(futHv)} ${ls} not have ${v.v3} ${o.o}?` },
         { AFF:`${s.hi} ${objB} ${v.hiR} ${hiChukaHoga(s.g)}।`, NEG:`${s.hi} ${objB} नहीं ${v.hiR} ${hiChukaHoga(s.g)}।`, INT:`क्या ${s.hi} ${objB} ${v.hiR} ${hiChukaHoga(s.g)}?`, INTNEG:`क्या ${s.hi} ${objB} नहीं ${v.hiR} ${hiChukaHoga(s.g)}?` },
-        { AFF:"Sub + will have + V3 + Obj", NEG:"Sub + will not have + V3 + Obj", INT:"Will + Sub + have + V3 + Obj?", INTNEG:"Will + Sub + not have + V3 + Obj?" },
+        { AFF:"Sub + will/shall have + V3 + Obj", NEG:"Sub + will/shall not have + V3 + Obj", INT:"Will/Shall + Sub + have + V3 + Obj?", INTNEG:"Will/Shall + Sub + not have + V3 + Obj?" },
         true,
         { AFF:`${o.cap} will have been ${v.v3} by ${s.p}.`, NEG:`${o.cap} will not have been ${v.v3} by ${s.p}.`, INT:`Will ${o.o} have been ${v.v3} by ${s.p}?`, INTNEG:`Will ${o.o} not have been ${v.v3} by ${s.p}?` },
-        { AFF:"Obj + will have been + V3 + by + Sub", NEG:"Obj + will not have been + V3 + by + Sub", INT:"Will + Obj + have been + V3 + by + Sub?", INTNEG:"Will + Obj + not have been + V3 + by + Sub?" }
+        { AFF:"Obj + will/shall have been + V3 + by + Sub", NEG:"Obj + will/shall not have been + V3 + by + Sub", INT:"Will/Shall + Obj + have been + V3 + by + Sub?", INTNEG:"Will/Shall + Obj + not have been + V3 + by + Sub?" }
       );
       addTenseSet(s, v, o, "11-12", "Future Perfect Continuous",
-        { AFF:`${s.a} will have been ${v.ing} ${o.o} for two hours.`, NEG:`${s.a} will not have been ${v.ing} ${o.o} for two hours.`, INT:`Will ${ls} have been ${v.ing} ${o.o} for two hours?`, INTNEG:`Will ${ls} not have been ${v.ing} ${o.o} for two hours?` },
+        { AFF:`${s.a} ${futHv} have been ${v.ing} ${o.o} for two hours.`, NEG:`${s.a} ${futHv} not have been ${v.ing} ${o.o} for two hours.`, INT:`${cap(futHv)} ${ls} have been ${v.ing} ${o.o} for two hours?`, INTNEG:`${cap(futHv)} ${ls} not have been ${v.ing} ${o.o} for two hours?` },
         { AFF:`${s.hi} दो घंटे से ${objB} ${v.hiR} ${hiRahaHoga(s.g)}।`, NEG:`${s.hi} दो घंटे से ${objB} नहीं ${v.hiR} ${hiRahaHoga(s.g)}।`, INT:`क्या ${s.hi} दो घंटे से ${objB} ${v.hiR} ${hiRahaHoga(s.g)}?`, INTNEG:`क्या ${s.hi} दो घंटे से ${objB} नहीं ${v.hiR} ${hiRahaHoga(s.g)}?` },
-        { AFF:"Sub + will have been + V4 + Obj + since/for + time", NEG:"Sub + will not have been + V4 + Obj + since/for + time", INT:"Will + Sub + have been + V4 + Obj + since/for + time?", INTNEG:"Will + Sub + not have been + V4 + Obj + since/for + time?" },
+        { AFF:"Sub + will/shall have been + V4 + Obj + since/for + time", NEG:"Sub + will/shall not have been + V4 + Obj + since/for + time", INT:"Will/Shall + Sub + have been + V4 + Obj + since/for + time?", INTNEG:"Will/Shall + Sub + not have been + V4 + Obj + since/for + time?" },
         false
       );
     }
@@ -4042,6 +4060,38 @@ getPool = function() {
   return _prevGetPoolArt();
 };
 
+function applyQuestionDecorations() {
+  const qTagEl = document.getElementById("qTag");
+  const qTextEl = document.getElementById("qText");
+  const qStypeEl = document.getElementById("qStypeBadge");
+  if (!current) return;
+
+  // Fix 1: Articles — hide spoiler badges BEFORE answering (both in ART mode and ALL Mixed)
+  if (current.cat === "ART") {
+    if (qTagEl) {
+      qTagEl.style.display = "none";
+      qTagEl.textContent = `Rule: ${current.tag}`;
+    }
+    if (qStypeEl) {
+      qStypeEl.textContent = STYPE_LABELS[current.stype] || "Articles";
+    }
+  } else {
+    if (qTagEl) qTagEl.style.display = "inline-block";
+  }
+
+  // Fix 2: H2E "उसने" gender clarity — show 👦 लड़का or 👧 लड़की icon next to sentence
+  if (current.cat === "H2E" && current.q && current.q.includes("उसने") && qTextEl) {
+    const ansLower = " " + String(current.a || "").toLowerCase() + " ";
+    const isFemale = /\bshe\b/.test(ansLower);
+    const isMale = /\bhe\b/.test(ansLower);
+    if (isFemale) {
+      qTextEl.innerHTML = `${escapeHtml(current.q)} <span class="gender-pill girl" title="Use She">👧 लड़की</span>`;
+    } else if (isMale) {
+      qTextEl.innerHTML = `${escapeHtml(current.q)} <span class="gender-pill boy" title="Use He">👦 लड़का</span>`;
+    }
+  }
+}
+
 const _prevNextQuestionArt = nextQuestion;
 nextQuestion = function() {
   const catSel = document.getElementById("categorySelect");
@@ -4060,8 +4110,7 @@ nextQuestion = function() {
     document.getElementById("qCounter").textContent = `Question #${qCounter}`;
     document.getElementById("qTag").textContent = `Rule: ${current.tag}`;
     document.getElementById("qClassBadge").textContent = `Class ${current.lvl}`;
-    const subLabels = { A_AN: "A / An", THE: "The", ZERO: "No Article", TRAP: "Exam Trap" };
-    document.getElementById("qStypeBadge").textContent = subLabels[current.subcat] || "Articles";
+    document.getElementById("qStypeBadge").textContent = STYPE_LABELS[current.stype] || "Articles";
     document.getElementById("qPyqBadge").style.display = "none";
     document.getElementById("qPromptLabel").textContent = current.prompt;
     document.getElementById("qText").textContent = current.q;
@@ -4071,10 +4120,12 @@ nextQuestion = function() {
     document.getElementById("userInput").value = "";
     const fb = document.getElementById("feedback");
     fb.style.display = "none"; fb.className = "feedback";
+    applyQuestionDecorations();
     renderCurrent();
     return;
   }
   _prevNextQuestionArt();
+  applyQuestionDecorations();
 };
 
 const _prevBuildMcqArt = buildMCQ;
@@ -4117,9 +4168,33 @@ explainMistake = function(userRaw, expectedRaw, item, isMcq = false) {
   return _prevExplainMistakeArt(userRaw, expectedRaw, item, isMcq);
 };
 
+const _prevShowHintArt = showHint;
+showHint = function() {
+  if (current && current.cat === "ART") {
+    const w = current.word || "शब्द";
+    const snd = current.sound || "प्रकार";
+    showFeedbackHtml(`💡 Hint: खाली स्थान के बाद वाले शब्द <strong>'${escapeHtml(w)}'</strong> की ध्वनि/प्रकार पर ध्यान दें &rarr; <strong>${escapeHtml(snd)}</strong>`, "hint");
+    return;
+  }
+  _prevShowHintArt();
+};
+
+const _prevRevealAnswerArt = revealAnswer;
+revealAnswer = function() {
+  if (current && current.cat === "ART") {
+    const qTagEl = document.getElementById("qTag");
+    if (qTagEl) qTagEl.style.display = "inline-block";
+  }
+  _prevRevealAnswerArt();
+};
+
 const _prevRecordResultArt = recordResult;
 recordResult = function(isOk, userText, isMcq = false) {
   _prevRecordResultArt(isOk, userText, isMcq);
+  if (current && current.cat === "ART") {
+    const qTagEl = document.getElementById("qTag");
+    if (qTagEl) qTagEl.style.display = "inline-block";
+  }
   if (isOk && current && current.cat === "ART" && current.rule) {
     const fullSent = current.a === "No Article (✕)"
       ? current.q.replace("___ ", "").replace("___", "")
