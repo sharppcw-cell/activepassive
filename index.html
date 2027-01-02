@@ -568,6 +568,531 @@
     }
     .nar-chip.active { background: #7c3aed; color: #ffffff; }
 
+
+    /* ================= JUNIOR WORLD: CLASSROOM NOTEBOOK & CHALKBOARD THEME ================= */
+    .jw-home-slot { display: none; }
+    .jw-doodles { display: none; }
+    .jw-dot {
+      display: inline-block; width: 0.62em; height: 0.62em; border-radius: 50%;
+      margin-right: 3px; vertical-align: middle; flex-shrink: 0;
+    }
+    .jw-dot.easy { background: #4cb047; box-shadow: inset 0 1px 1px rgba(255,255,255,0.45); }
+    .jw-dot.med { background: #f2be22; box-shadow: inset 0 1px 1px rgba(255,255,255,0.45); }
+    .jw-dot.hard { background: #e3483b; box-shadow: inset 0 1px 1px rgba(255,255,255,0.45); }
+    .jw-star {
+      color: #e6ae18; font-size: 0.92em; margin-right: 2px; line-height: 1;
+      vertical-align: middle; display: inline-block;
+    }
+    .jw-chip.active .jw-dot { box-shadow: 0 0 0 1px rgba(255,255,255,0.55); }
+    .jw-chip.active .jw-star { color: #fff4b8; }
+
+    body.jw-active,
+    body[data-theme].jw-active {
+      background: #f8f3e3 !important;
+      background-image:
+        linear-gradient(#eae1ca 1px, transparent 1px),
+        linear-gradient(90deg, #eae1ca 1px, transparent 1px) !important;
+      background-size: 16px 16px !important;
+      color: #1f1b15 !important;
+    }
+    #gameScreen.jw-theme {
+      position: relative;
+      padding: 12px 6px 36px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    #gameScreen.jw-theme .jw-doodles {
+      display: block;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    #gameScreen.jw-theme .jw-doodle {
+      position: absolute;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    #gameScreen.jw-theme .app {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 4px 2px 18px;
+    }
+    /* Header */
+    #gameScreen.jw-theme .game-header {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      border-bottom: none;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    #gameScreen.jw-theme .game-header > div:first-child {
+      text-align: center;
+      padding: 2px 34px 0;
+    }
+    #gameScreen.jw-theme .game-header h1 {
+      margin: 0 0 2px;
+      font-size: clamp(1.24rem, 5.2vw, 1.56rem);
+      font-weight: 900;
+      line-height: 1.18;
+      color: #1b1814;
+      letter-spacing: -0.015em;
+    }
+    #gameScreen.jw-theme .game-header small {
+      color: #463e32;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    #gameScreen.jw-theme .jw-home-slot {
+      display: flex;
+      justify-content: flex-start;
+      padding: 0 4px;
+    }
+    #gameScreen.jw-theme .home-btn {
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #ffffff;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #4b8ec2 0%, #2a6aa5 100%);
+      border: 4px solid #ad7a48;
+      box-shadow: 0 0 0 1px #7c5128, inset 0 1px 0 rgba(255,255,255,0.4), 0 4px 8px rgba(55,35,15,0.22);
+    }
+    #gameScreen.jw-theme .home-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 1px #7c5128, 0 2px 4px rgba(55,35,15,0.22);
+    }
+
+    /* Pastel Stats Pills */
+    #gameScreen.jw-theme .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 4px;
+    }
+    #gameScreen.jw-theme .pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #c9c3b3;
+      box-shadow: 0 2px 0 rgba(120,105,85,0.14), inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    #gameScreen.jw-theme .pill.user-pill { background: #eef6fd; border-color: #8ab8e2; color: #1b466f; }
+    #gameScreen.jw-theme .pill.score-pill { background: #fcf3d4; border-color: #e2c15d; color: #6e4e0a; }
+    #gameScreen.jw-theme .pill.streak-pill { background: #fdece2; border-color: #e6ab83; color: #8c3d15; }
+    #gameScreen.jw-theme .pill.correct-pill { background: #ebf7ed; border-color: #8bc490; color: #1e5f25; }
+
+    /* Compact Cream Dropdowns Row */
+    #gameScreen.jw-theme .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 6px;
+      align-items: center;
+      padding: 2px 4px 10px;
+      margin-bottom: 6px;
+      border-bottom: none;
+    }
+    #gameScreen.jw-theme .controls .ctrl-lbl {
+      display: none;
+    }
+    #gameScreen.jw-theme .controls label {
+      display: inline-flex;
+      margin: 0;
+      color: #2b251c;
+    }
+    #gameScreen.jw-theme .controls label:nth-of-type(2) {
+      flex: 1 1 56%;
+      min-width: 175px;
+    }
+    #gameScreen.jw-theme .controls label:nth-of-type(2) select {
+      width: 100%;
+    }
+    #gameScreen.jw-theme .controls label:nth-of-type(3) {
+      flex: 0 0 auto;
+      max-width: 100%;
+    }
+    #gameScreen.jw-theme .controls select,
+    #gameScreen.jw-theme .controls .btn.sec {
+      padding: 6px 10px;
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: #241f18;
+      background: linear-gradient(180deg, #fffefb 0%, #f5efe0 100%);
+      border: 1.5px solid #c9c0a8;
+      border-radius: 10px;
+      box-shadow: 0 2px 0 #d8cfba, 0 3px 6px rgba(60,45,25,0.08);
+    }
+    #gameScreen.jw-theme .controls .btn.sec:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #d8cfba;
+    }
+
+    /* Spiral Notebook Card (Junior World 4-Row Selector) */
+    #gameScreen.jw-theme .junior-dir-bar {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 6px 4px 18px 8px;
+      padding: 15px 7px 13px 22px;
+      border-radius: 6px 14px 14px 6px;
+      background-color: #fffef9;
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 28px,
+          #ece5d2 28px,
+          #ece5d2 29px
+        );
+      border: 1.5px solid #c9bfa9;
+      box-shadow:
+        3px 3px 0 #f6efe0,
+        4px 4px 0 #9f7954,
+        7px 8px 0 rgba(120,86,52,0.18),
+        0 12px 22px rgba(60,40,20,0.13);
+    }
+    #gameScreen.jw-theme .junior-dir-bar::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 10px;
+      bottom: 10px;
+      width: 24px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2219%22 viewBox=%220 0 24 19%22%3E%0A  %3Ccircle cx=%2217%22 cy=%229.5%22 r=%223.1%22 fill=%22%23dcd4c2%22 stroke=%22%238a7f6d%22 stroke-width=%220.9%22/%3E%0A  %3Cpath d=%22M2 7.5 C5 4.2, 13.5 4.2, 17 7.8 C18.2 9.0, 17.8 10.6, 16.5 11.2%22 fill=%22none%22 stroke=%22%239b9a96%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%0A  %3Cpath d=%22M2.2 6.8 C5 3.9, 13.2 3.9, 16.6 7.3%22 fill=%22none%22 stroke=%22%23e4e4e0%22 stroke-width=%221.0%22 stroke-linecap=%22round%22/%3E%0A  %3Cpath d=%22M2 10.8 C5.5 13.8, 12.5 13.8, 15.8 10.6%22 fill=%22none%22 stroke=%22%236d6b66%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 opacity=%220.55%22/%3E%0A%3C/svg%3E");
+      background-repeat: repeat-y;
+      background-size: 24px 19px;
+      pointer-events: none;
+    }
+    /* Strictly 1 SINGLE LINE for all 4 rows on mobile & desktop */
+    #gameScreen.jw-theme .jw-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: clamp(2.5px, 0.8vw, 5px);
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2px 0;
+    }
+    #gameScreen.jw-theme .jw-row::-webkit-scrollbar { display: none; }
+    #gameScreen.jw-theme .jw-lbl {
+      flex: 0 0 auto;
+      min-width: 0;
+      white-space: nowrap;
+      font-size: clamp(8.4px, 2.4vw, 12px);
+      font-weight: 800;
+      color: #201c16;
+      letter-spacing: -0.015em;
+      margin-right: 1px;
+    }
+    #gameScreen.jw-theme .jw-chip {
+      position: relative;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px clamp(3.6px, calc(1.3vw - 0.9px), 10px);
+      font-size: clamp(8.2px, 2.34vw, 11.6px);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      border-radius: 999px;
+      border: 1.4px solid #2d7a73;
+      background: #ffffff;
+      color: #164f4b;
+      box-shadow: 0 1.5px 0 rgba(45,122,115,0.18);
+      touch-action: manipulation;
+    }
+    #gameScreen.jw-theme .jw-chip:active { transform: translateY(1px); }
+    #gameScreen.jw-theme .jw-chip.active {
+      background: linear-gradient(180deg, #2ca497 0%, #197c74 100%);
+      border-color: #13625b;
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 2px 4px rgba(19,98,91,0.28);
+    }
+    #gameScreen.jw-theme .jw-chip.hard-easy.active {
+      background: linear-gradient(180deg, #63b959 0%, #3d9236 100%);
+      border-color: #2e7329;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 2px 4px rgba(46,115,41,0.28);
+    }
+    #gameScreen.jw-theme .jw-chip.hard-easy.active::after {
+      content: "";
+      position: absolute;
+      top: -5px;
+      right: -3px;
+      width: 11px;
+      height: 11px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22%3E%0A  %3Cpath d=%22M12 2.5 L14.8 8.8 L21.6 9.5 L16.4 14.1 L17.9 20.8 L12 17.3 L6.1 20.8 L7.6 14.1 L2.4 9.5 L9.2 8.8 Z%22 fill=%22%23f9d55a%22 stroke=%22%2399761c%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/%3E%0A%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+    #gameScreen.jw-theme .jw-chip.hard-med.active {
+      background: linear-gradient(180deg, #f3be3f 0%, #d49212 100%);
+      border-color: #aa7208;
+      color: #3f2802;
+    }
+    #gameScreen.jw-theme .jw-chip.hard-hard.active {
+      background: linear-gradient(180deg, #e86254 0%, #c6382b 100%);
+      border-color: #9e271c;
+    }
+    #gameScreen.jw-theme .jw-summary {
+      justify-content: center;
+      gap: 8px;
+      margin-top: 3px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #f9f2df;
+      border: 1.5px dashed #c8ac82;
+      font-size: clamp(9.5px, 2.7vw, 12px);
+      font-weight: 800;
+      color: #2e261a;
+      text-align: center;
+    }
+    #gameScreen.jw-theme #jwCountBadge {
+      color: #167a63 !important;
+      font-weight: 900;
+    }
+
+    /* Green Wooden-Framed Chalkboard Question Card */
+    #gameScreen.jw-theme .q-box {
+      position: relative;
+      margin: 0 2px 14px;
+      padding: 18px 14px 24px;
+      border-radius: 11px;
+      border: 7px solid #b47e49;
+      border-left-width: 7px;
+      background-color: #2f5a3e;
+      background-image:
+        radial-gradient(ellipse at 30% 25%, rgba(255,255,255,0.08), transparent 55%),
+        radial-gradient(ellipse at 72% 70%, rgba(255,255,255,0.06), transparent 50%),
+        linear-gradient(180deg, #3c694a 0%, #2f563c 65%, #284b34 100%);
+      box-shadow:
+        0 0 0 1.5px #7c5025,
+        inset 0 2px 10px rgba(0,0,0,0.40),
+        0 9px 18px rgba(45,30,15,0.22);
+      text-align: center;
+      color: #ffffff;
+    }
+    #gameScreen.jw-theme .q-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22340%22 height=%22180%22 viewBox=%220 0 340 180%22 preserveAspectRatio=%22none%22%3E%0A  %3Cg fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%220.28%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%0A    %3Cpath d=%22M22 18 L24 24 L30 24 L25 28 L27 34 L22 30 L17 34 L19 28 L14 24 L20 24 Z%22/%3E%0A    %3Cpath d=%22M40 24 C45 20, 48 27, 44 29 C41 30, 41 25, 47 22%22/%3E%0A    %3Ccircle cx=%2252%22 cy=%2218%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%220.25%22 stroke=%22none%22/%3E%0A    %3Cpath d=%22M278 24 C284 12, 298 12, 295 22 C292 31, 304 34, 310 24 C315 16, 323 21, 320 29%22/%3E%0A    %3Cpath d=%22M312 46 L313.5 50 L318 50 L314.3 52.5 L315.8 57 L312 54 L308.2 57 L309.7 52.5 L306 50 L310.5 50 Z%22/%3E%0A    %3Cpath d=%22M18 148 C24 138, 38 140, 34 150 C31 157, 22 156, 26 148 C30 140, 45 145, 42 156%22/%3E%0A    %3Cpath d=%22M302 142 L304 148 L310 148 L305 152 L307 158 L302 154 L297 158 L299 152 L294 148 L300 148 Z%22/%3E%0A  %3C/g%3E%0A%3C/svg%3E");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+    #gameScreen.jw-theme .q-box::after {
+      content: "";
+      position: absolute;
+      right: 12px;
+      bottom: -8px;
+      width: 68px;
+      height: 16px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2276%22 height=%2218%22 viewBox=%220 0 76 18%22%3E%0A  %3Cg stroke=%22%23d2d7d2%22 stroke-width=%220.9%22%3E%0A    %3Crect x=%224%22 y=%226%22 width=%2238%22 height=%226.2%22 rx=%222.8%22 fill=%22%23f7f9f7%22/%3E%0A    %3Crect x=%2241%22 y=%226%22 width=%223%22 height=%226.2%22 rx=%221.2%22 fill=%22%23e2e6e2%22/%3E%0A    %3Cg transform=%22rotate(-11 54 10)%22%3E%0A      %3Crect x=%2234%22 y=%227%22 width=%2236%22 height=%226.0%22 rx=%222.8%22 fill=%22%23ffffff%22/%3E%0A      %3Crect x=%2266%22 y=%227%22 width=%223.5%22 height=%226.0%22 rx=%221.2%22 fill=%22%23dfe4df%22/%3E%0A    %3C/g%3E%0A  %3C/g%3E%0A%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+    #gameScreen.jw-theme .tag-row {
+      position: relative;
+      z-index: 1;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    #gameScreen.jw-theme #qCounter {
+      color: #fae17c;
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+    #gameScreen.jw-theme .badge-group {
+      justify-content: center;
+      gap: 7px;
+    }
+    #gameScreen.jw-theme .cls-badge {
+      background: #619b63;
+      color: #f4fff4;
+      border: 1px solid rgba(255,255,255,0.25);
+      font-size: 0.78rem;
+    }
+    #gameScreen.jw-theme .stype-badge {
+      background: #ebd096;
+      color: #46320e;
+      font-size: 0.78rem;
+    }
+    #gameScreen.jw-theme .rule-badge {
+      background: #d8c7ee;
+      color: #362254;
+      font-size: 0.78rem;
+    }
+    #gameScreen.jw-theme .prompt-label {
+      position: relative;
+      z-index: 1;
+      color: #ecf4ed;
+      font-size: 0.90rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    #gameScreen.jw-theme .sentence {
+      position: relative;
+      z-index: 1;
+      color: #ffffff;
+      font-size: clamp(1.30rem, 5.4vw, 1.72rem);
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 4px 0 2px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.32);
+    }
+    #gameScreen.jw-theme .sentence-hi {
+      position: relative;
+      z-index: 1;
+      color: #eaf3ec;
+      border-left: none;
+      padding-left: 0;
+    }
+
+    /* Clean Grid Paper Input Box + Pencil Icon */
+    #gameScreen.jw-theme .answer-area input[type="text"] {
+      background-color: #fffef9;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2222%22 height=%2222%22 viewBox=%220 0 24 24%22%3E%0A  %3Cg transform=%22rotate(-45 12 12)%22%3E%0A    %3Crect x=%229.5%22 y=%224%22 width=%225%22 height=%2212%22 rx=%220.8%22 fill=%22%23f2b830%22 stroke=%22%236c5222%22 stroke-width=%221.3%22/%3E%0A    %3Crect x=%229.5%22 y=%222%22 width=%225%22 height=%222.8%22 rx=%220.8%22 fill=%22%23e59792%22 stroke=%22%236c5222%22 stroke-width=%221.2%22/%3E%0A    %3Cpolygon points=%229.5,16 14.5,16 12,21.5%22 fill=%22%23f0d9ad%22 stroke=%22%236c5222%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/%3E%0A    %3Cpolygon points=%2211.2,19.6 12.8,19.6 12,21.5%22 fill=%22%23463e34%22/%3E%0A  %3C/g%3E%0A%3C/svg%3E"),
+        linear-gradient(#ede6d4 1px, transparent 1px),
+        linear-gradient(90deg, #ede6d4 1px, transparent 1px);
+      background-repeat: no-repeat, repeat, repeat;
+      background-position: 10px center, 0 0, 0 0;
+      background-size: 22px 22px, 14px 14px, 14px 14px;
+      border: 2px solid #d4cab2;
+      border-radius: 13px;
+      padding: 13px 14px 13px 38px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #211d16;
+      box-shadow: inset 0 2px 4px rgba(80,65,40,0.06), 0 3px 0 #e6dec8;
+    }
+    #gameScreen.jw-theme .answer-area input[type="text"]::placeholder {
+      color: #777063;
+      font-weight: 600;
+    }
+    #gameScreen.jw-theme .answer-area input[type="text"]:focus {
+      border-color: #2ca497;
+      box-shadow: 0 0 0 3px rgba(44,164,151,0.18), inset 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    /* Glossy 3D 2x2 Action Buttons */
+    #gameScreen.jw-theme .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 13px;
+    }
+    #gameScreen.jw-theme .action-row .btn {
+      width: 100%;
+      padding: 11px 10px;
+      font-size: clamp(0.86rem, 3.6vw, 0.98rem);
+      font-weight: 800;
+      border-radius: 11px;
+      border: 1.5px solid rgba(0,0,0,0.12);
+    }
+    #gameScreen.jw-theme #typeArea .action-row .btn:nth-child(1) {
+      background: linear-gradient(180deg, #549ee0 0%, #2a73b8 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 0 #1f558a, 0 6px 10px rgba(31,85,138,0.22);
+    }
+    #gameScreen.jw-theme .action-row .btn.hint-btn {
+      background: linear-gradient(180deg, #fce37d 0%, #e7b12f 100%);
+      color: #4f3802;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 4px 0 #b88412, 0 6px 10px rgba(184,132,18,0.22);
+    }
+    #gameScreen.jw-theme #typeArea .action-row .btn.sec {
+      background: linear-gradient(180deg, #f3ecdc 0%, #d8ccb3 100%);
+      color: #362e20;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 4px 0 #b0a184, 0 6px 10px rgba(90,75,55,0.16);
+    }
+    #gameScreen.jw-theme .action-row .btn.next-btn {
+      background: linear-gradient(180deg, #55bb5b 0%, #2f8d36 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 0 #216627, 0 6px 10px rgba(33,102,39,0.22);
+    }
+    #gameScreen.jw-theme .action-row .btn:active {
+      transform: translateY(3px);
+    }
+
+    /* MCQ & Feedback & Mistakes in Junior World */
+    #gameScreen.jw-theme .mcq-btn {
+      background: #fffef9;
+      border: 2px solid #cdc3ac;
+      color: #201c16;
+      box-shadow: 0 3px 0 #dcd3bc;
+    }
+    #gameScreen.jw-theme .feedback {
+      border-radius: 14px;
+      margin-top: 14px;
+    }
+    #gameScreen.jw-theme .mistakes-panel {
+      background: rgba(255,254,249,0.88);
+      border: 1.5px dashed #c8b694;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 16px;
+      color: #2b2419;
+    }
+    #gameScreen.jw-theme .mistake-item {
+      background: #fffdf6;
+      border-color: #dfd3ba;
+      color: #262017;
+    }
+
+    /* B&W toggle respect inside Junior World */
+    body.bw.jw-active,
+    body.bw[data-theme].jw-active {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #000000 !important;
+    }
+    body.bw #gameScreen.jw-theme .jw-doodles { display: none !important; }
+    body.bw #gameScreen.jw-theme .junior-dir-bar,
+    body.bw #gameScreen.jw-theme .q-box,
+    body.bw #gameScreen.jw-theme .answer-area input[type="text"],
+    body.bw #gameScreen.jw-theme .btn,
+    body.bw #gameScreen.jw-theme .jw-chip {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #000000 !important;
+      border-color: #000000 !important;
+      box-shadow: none !important;
+    }
+    body.bw #gameScreen.jw-theme .jw-chip.active {
+      background: #000000 !important;
+      color: #ffffff !important;
+    }
+    body.bw #gameScreen.jw-theme #qCounter,
+    body.bw #gameScreen.jw-theme .prompt-label,
+    body.bw #gameScreen.jw-theme .sentence {
+      color: #000000 !important;
+      text-shadow: none !important;
+    }
+    body.bw #gameScreen.jw-theme .q-box::before,
+    body.bw #gameScreen.jw-theme .q-box::after,
+    body.bw #gameScreen.jw-theme .junior-dir-bar::before {
+      display: none !important;
+    }
+
     /* ================= PRACTICE GAME SCREEN ================= */
     #gameScreen { display: none; padding: 14px 12px 44px; }
     .app {
@@ -1436,12 +1961,55 @@
 
   <!-- ================= PRACTICE GAME SCREEN ================= -->
   <div id="gameScreen">
+    <div class="jw-doodles" aria-hidden="true">
+      <!-- Top-left pencil -->
+      <svg class="jw-doodle" style="top:14px;left:8px;width:36px;height:36px;" viewBox="0 0 40 40">
+        <g transform="rotate(42 20 20)">
+          <rect x="16" y="7" width="8" height="20" rx="1" fill="#d9cbb0" stroke="#5f5748" stroke-width="1.4"/>
+          <rect x="16" y="4" width="8" height="4" rx="1" fill="#c9d3dc" stroke="#5f5748" stroke-width="1.3"/>
+          <polygon points="16,27 24,27 20,35" fill="#f0dfb8" stroke="#5f5748" stroke-width="1.3" stroke-linejoin="round"/>
+          <polygon points="18.7,32.5 21.3,32.5 20,35" fill="#463f35"/>
+        </g>
+      </svg>
+      <!-- Top-left swirl -->
+      <svg class="jw-doodle" style="top:58px;left:10px;width:44px;height:28px;" viewBox="0 0 50 30">
+        <path d="M4 12 C12 4, 24 6, 20 16 C17 23, 10 21, 13 14 C16 8, 30 16, 44 22" fill="none" stroke="#8b8270" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <!-- Top-right star -->
+      <svg class="jw-doodle" style="top:16px;right:12px;width:28px;height:28px;" viewBox="0 0 28 28">
+        <path d="M14 2.5 L17.3 9.7 L25.2 10.6 L19.2 16 L20.9 23.7 L14 19.7 L7.1 23.7 L8.8 16 L2.8 10.6 L10.7 9.7 Z" fill="#f9d65d" stroke="#7d6624" stroke-width="1.3" stroke-linejoin="round"/>
+      </svg>
+      <!-- Top-right eraser -->
+      <svg class="jw-doodle" style="top:64px;right:8px;width:30px;height:26px;" viewBox="0 0 34 30">
+        <g transform="rotate(-20 17 15)">
+          <rect x="6" y="7" width="22" height="15" rx="3" fill="#ffffff" stroke="#5f584c" stroke-width="1.4"/>
+          <rect x="6" y="7" width="9" height="15" rx="2" fill="#e6e1d6" stroke="#5f584c" stroke-width="1.4"/>
+        </g>
+      </svg>
+      <!-- Mid-right paperclip -->
+      <svg class="jw-doodle" style="top:210px;right:4px;width:26px;height:36px;" viewBox="0 0 28 40">
+        <path d="M9 12 L9 28 C9 34, 19 34, 19 28 L19 9 C19 4, 12 4, 12 9 L12 26 C12 29, 16 29, 16 26 L16 12" fill="none" stroke="#857d6e" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <!-- Bottom-left small paperclip -->
+      <svg class="jw-doodle" style="bottom:14px;left:8px;width:20px;height:30px;" viewBox="0 0 24 36">
+        <path d="M7 10 L7 26 C7 31, 16 31, 16 26 L16 8 C16 4, 10 4, 10 8 L10 24" fill="none" stroke="#888072" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <!-- Bottom-right green crayon -->
+      <svg class="jw-doodle" style="bottom:10px;right:12px;width:30px;height:30px;" viewBox="0 0 32 32">
+        <g transform="rotate(30 16 16)">
+          <rect x="12" y="8" width="8" height="16" rx="1" fill="#8fa883" stroke="#4f5f47" stroke-width="1.3"/>
+          <polygon points="12,8 20,8 16,2" fill="#8fa883" stroke="#4f5f47" stroke-width="1.2" stroke-linejoin="round"/>
+          <rect x="12" y="13" width="8" height="6" fill="#d9e4d3" stroke="#4f5f47" stroke-width="1"/>
+        </g>
+      </svg>
+    </div>
     <div class="app">
       <div class="game-header">
         <div>
           <h1 id="gameTitle">JD Coaching — Practice</h1>
           <small><span id="poolCountBadge">0</span> Questions in this Mode</small>
         </div>
+        <div class="jw-home-slot" id="jwHomeSlot"></div>
         <div class="stats">
           <span class="pill user-pill" id="userBadge">👤 <span id="studentNameBadge">Student</span></span>
           <span class="pill score-pill">🏆 <span id="score">0</span></span>
@@ -1454,7 +2022,7 @@
       <div class="controls">
         <button class="btn home-btn" onclick="goHomeHub()">&larr; Home Menu</button>
         <label>
-          Level:
+          <span class="ctrl-lbl">Level:</span>
           <select id="gameLevelSelect" onchange="syncLevelFromGame()">
             <option value="ALL">Class 1–12 All</option>
             <option value="1-5">Class 1–5</option>
@@ -1464,7 +2032,7 @@
           </select>
         </label>
         <label>
-          Topic:
+          <span class="ctrl-lbl">Topic:</span>
           <select id="categorySelect" onchange="onCategoryChange()">
             <option value="ALL">All Mixed</option>
             <option value="H2E">Hindi → English Tense</option>
@@ -1477,7 +2045,7 @@
           </select>
         </label>
         <label>
-          Type:
+          <span class="ctrl-lbl">Type:</span>
           <select id="stypeSelect" onchange="qCounter=0;nextQuestion();">
             <option value="ALL">All (Aff/Neg/Int/Int-Neg)</option>
             <option value="AFF">Affirmative</option>
@@ -1487,7 +2055,7 @@
           </select>
         </label>
         <label>
-          Style:
+          <span class="ctrl-lbl">Style:</span>
           <select id="styleSelect" onchange="renderCurrent()">
             <option value="TYPE">Type Answer</option>
             <option value="MCQ">MCQ (4 Options)</option>
@@ -1541,10 +2109,10 @@
         </div>
         <div class="jw-row">
           <span class="jw-lbl">4. Hardness:</span>
-          <button type="button" class="jw-chip hard-easy active" id="jwHardEASY" onclick="setJwHard('EASY')">🟢 Easy</button>
-          <button type="button" class="jw-chip hard-med" id="jwHardMEDIUM" onclick="setJwHard('MEDIUM')">🟡 Medium</button>
-          <button type="button" class="jw-chip hard-hard" id="jwHardHARD" onclick="setJwHard('HARD')">🔴 Hard</button>
-          <button type="button" class="jw-chip" id="jwHardALL" onclick="setJwHard('ALL')">⭐ All Mix</button>
+          <button type="button" class="jw-chip hard-easy active" id="jwHardEASY" onclick="setJwHard('EASY')"><span class="jw-dot easy"></span>Easy</button>
+          <button type="button" class="jw-chip hard-med" id="jwHardMEDIUM" onclick="setJwHard('MEDIUM')"><span class="jw-dot med"></span>Medium</button>
+          <button type="button" class="jw-chip hard-hard" id="jwHardHARD" onclick="setJwHard('HARD')"><span class="jw-dot hard"></span>Hard</button>
+          <button type="button" class="jw-chip" id="jwHardALL" onclick="setJwHard('ALL')"><span class="jw-star">★</span>All Mix</button>
         </div>
         <div class="jw-summary">
           <span id="jwSummaryText">🎯 Present Indefinite &bull; All 4 Types &bull; Easy</span>
@@ -4362,6 +4930,23 @@ function syncJwChips() {
   if (sumEl) sumEl.textContent = `🎯 ${jwMain} ${jwSub} • ${typeNames[jwType] || jwType} • ${hardNames[jwHard] || jwHard}`;
 }
 
+
+function setJwThemeActive(isOn) {
+  document.body.classList.toggle("jw-active", !!isOn);
+  const gs = document.getElementById("gameScreen");
+  if (gs) gs.classList.toggle("jw-theme", !!isOn);
+  const homeBtn = document.querySelector("#gameScreen .home-btn");
+  const slot = document.getElementById("jwHomeSlot");
+  const ctrl = document.querySelector("#gameScreen .controls");
+  if (homeBtn && slot && ctrl) {
+    if (isOn) {
+      if (homeBtn.parentElement !== slot) slot.appendChild(homeBtn);
+    } else {
+      if (homeBtn.parentElement !== ctrl) ctrl.insertBefore(homeBtn, ctrl.firstChild);
+    }
+  }
+}
+
 function openJuniorWorld() {
   JUNIOR_MODE = true;
   NAR_MODE = false;
@@ -4376,6 +4961,7 @@ function openJuniorWorld() {
   document.getElementById("narDirBar").classList.remove("show");
   document.getElementById("artDirBar").classList.remove("show");
   document.getElementById("juniorDirBar").classList.add("show");
+  setJwThemeActive(true);
   document.getElementById("gameTitle").textContent = "JD Coaching — Junior World (Step-by-Step)";
   syncJwChips();
   qCounter = 0;
@@ -4404,6 +4990,7 @@ onCategoryChange = function() {
     document.getElementById("narDirBar").classList.remove("show");
     document.getElementById("artDirBar").classList.remove("show");
     if (jBar) jBar.classList.add("show");
+    setJwThemeActive(true);
     document.getElementById("gameTitle").textContent = "JD Coaching — Junior World (Step-by-Step)";
     syncJwChips();
     qCounter = 0;
@@ -4412,6 +4999,7 @@ onCategoryChange = function() {
   }
   JUNIOR_MODE = false;
   if (jBar) jBar.classList.remove("show");
+  setJwThemeActive(false);
   _prevOnCatChangeJw();
 };
 
@@ -4420,6 +5008,7 @@ openCategory = function(cat, style) {
   JUNIOR_MODE = false;
   const jBar = document.getElementById("juniorDirBar");
   if (jBar) jBar.classList.remove("show");
+  setJwThemeActive(false);
   _prevOpenCatJw(cat, style);
 };
 
@@ -4451,6 +5040,43 @@ getPool = function() {
   const el = document.getElementById("cntJW");
   if (el) el.textContent = `${h2eCount.toLocaleString("en-IN")} Questions • 12 Tenses`;
 })();
+
+
+const _prevGoHomeHubJw = goHomeHub;
+goHomeHub = function() {
+  if (typeof setJwThemeActive === "function") setJwThemeActive(false);
+  _prevGoHomeHubJw();
+};
+const _prevOpenGamesHubJw = openGamesHub;
+openGamesHub = function() {
+  if (typeof setJwThemeActive === "function") setJwThemeActive(false);
+  _prevOpenGamesHubJw();
+};
+const _prevReplayIntroJw = replayIntro;
+replayIntro = function() {
+  if (typeof setJwThemeActive === "function") setJwThemeActive(false);
+  _prevReplayIntroJw();
+};
+if (typeof openNarration === "function") {
+  const _prevOpenNarrationJw = openNarration;
+  openNarration = function(dir = "ALL") {
+    JUNIOR_MODE = false;
+    const jBar = document.getElementById("juniorDirBar");
+    if (jBar) jBar.classList.remove("show");
+    if (typeof setJwThemeActive === "function") setJwThemeActive(false);
+    _prevOpenNarrationJw(dir);
+  };
+}
+if (typeof openArticles === "function") {
+  const _prevOpenArticlesJw = openArticles;
+  openArticles = function(sub = "ALL") {
+    JUNIOR_MODE = false;
+    const jBar = document.getElementById("juniorDirBar");
+    if (jBar) jBar.classList.remove("show");
+    if (typeof setJwThemeActive === "function") setJwThemeActive(false);
+    _prevOpenArticlesJw(sub);
+  };
+}
 
 saveState();
 </script>
