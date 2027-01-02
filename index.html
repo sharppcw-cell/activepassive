@@ -1093,6 +1093,643 @@
       display: none !important;
     }
 
+
+    /* ================= SHARED PREVIOUS QUESTION BUTTON ================= */
+    .btn.prev-btn {
+      background: linear-gradient(180deg, #64748b 0%, #475569 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #334155;
+    }
+    .btn.prev-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    #gameScreen.jw-theme .action-row .btn.prev-btn {
+      grid-column: 1 / -1;
+      background: linear-gradient(180deg, #eef6fd 0%, #d3e5f8 100%);
+      color: #1b466f;
+      border: 1.5px solid #8ab8e2;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 3px 0 #7aa6cf, 0 5px 8px rgba(30,60,95,0.14);
+      padding: 9px 12px;
+    }
+    #gameScreen.jw-theme .action-row .btn.prev-btn:disabled {
+      opacity: 0.48;
+      box-shadow: 0 2px 0 #b8c7d8;
+    }
+
+    /* H2E-only elements hidden everywhere else */
+    .h2e-hero-art,
+    .h2e-progress-wrap,
+    .h2e-row-break,
+    .h2e-speak-btn,
+    .h2e-pencil-art,
+    .h2e-mic-btn {
+      display: none;
+    }
+    .h2e-input-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    /* ================= HINDI TO ENGLISH (12 TENSES): SKY KIDS THEME (DEMO #1) ================= */
+    body.h2e-active,
+    body[data-theme].h2e-active {
+      background: linear-gradient(180deg, #e7f3ff 0%, #d9ecff 50%, #eef6ff 100%) !important;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255,255,255,0.85), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(186,230,253,0.65), transparent 38%),
+        linear-gradient(180deg, #e7f3ff 0%, #dbeeff 52%, #f1f7ff 100%) !important;
+      color: #0f294a !important;
+    }
+    #gameScreen.h2e-theme {
+      padding: 10px 8px 36px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    #gameScreen.h2e-theme .app {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 0 14px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    #gameScreen.h2e-theme .game-header {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 10px;
+    }
+    #gameScreen.h2e-theme .game-header > div:first-child {
+      position: relative;
+      overflow: hidden;
+      min-height: 122px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 134px 16px 16px;
+      border-radius: 22px;
+      background-color: #1677e8;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22380%22 height=%2244%22 viewBox=%220 0 380 44%22 preserveAspectRatio=%22none%22%3E%0A  %3Cpath d=%22M0 44 L0 26 Q35 12 72 28 Q112 10 158 26 Q205 8 250 26 Q295 6 338 24 Q362 16 380 24 L380 44 Z%22 fill=%22%23ffffff%22 fill-opacity=%220.16%22/%3E%0A  %3Cpath d=%22M0 44 L0 34 Q48 22 96 34 Q148 20 198 34 Q246 18 296 34 Q340 22 380 34 L380 44 Z%22 fill=%22%23ffffff%22 fill-opacity=%220.12%22/%3E%0A%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22380%22 height=%22140%22 viewBox=%220 0 380 140%22 preserveAspectRatio=%22none%22%3E%0A  %3Cg stroke=%22none%22%3E%0A    %3Ccircle cx=%22195%22 cy=%2218%22 r=%222.6%22 fill=%22%23fde047%22 opacity=%220.85%22/%3E%0A    %3Ccircle cx=%22235%22 cy=%2236%22 r=%222.2%22 fill=%22%23f472b6%22 opacity=%220.8%22/%3E%0A    %3Ccircle cx=%2232%22 cy=%2218%22 r=%222.0%22 fill=%22%23bae6fd%22 opacity=%220.5%22/%3E%0A    %3Ccircle cx=%22155%22 cy=%22120%22 r=%222.2%22 fill=%22%23f9a8d4%22 opacity=%220.7%22/%3E%0A    %3Cpath d=%22M210 10 L218 18 L213 22 L205 14 Z%22 fill=%22%23a78bfa%22 opacity=%220.85%22/%3E%0A    %3Cpath d=%22M352 16 L360 12 L363 18 L355 22 Z%22 fill=%22%23fb7185%22 opacity=%220.9%22/%3E%0A    %3Cpath d=%22M242 98 L250 104 L246 109 L238 103 Z%22 fill=%22%23fb923c%22 opacity=%220.85%22/%3E%0A    %3Cpath d=%22M342 84 L350 90 L346 95 L338 89 Z%22 fill=%22%23fde047%22 opacity=%220.9%22/%3E%0A    %3Cpath d=%22M180 62 L183 69 L190 70 L185 75 L186 82 L180 78 L174 82 L175 75 L170 70 L177 69 Z%22 fill=%22%23fde047%22 opacity=%220.85%22/%3E%0A    %3Cpath d=%22M240 16 L243 23 L250 24 L245 29 L246 36 L240 32 L234 36 L235 29 L230 24 L237 23 Z%22 fill=%22%23fef08a%22 opacity=%220.95%22/%3E%0A    %3Cpath d=%22M358 46 L360.5 52 L367 52.5 L362 56.5 L363.5 63 L358 59.5 L352.5 63 L354 56.5 L349 52.5 L355.5 52 Z%22 fill=%22%23fde047%22 opacity=%220.95%22/%3E%0A    %3Cpath d=%22M202 108 L204 113 L209 113.5 L205 116.5 L206 121.5 L202 119 L198 121.5 L199 116.5 L195 113.5 L200 113 Z%22 fill=%22%23fef08a%22 opacity=%220.9%22/%3E%0A  %3C/g%3E%0A%3C/svg%3E"),
+        linear-gradient(125deg, #0b5cb5 0%, #1d8cf8 54%, #44b5f9 100%);
+      background-repeat: no-repeat, no-repeat, no-repeat;
+      background-position: bottom center, center center, center center;
+      background-size: 100% 42px, 100% 100%, 100% 100%;
+      box-shadow: 0 10px 22px rgba(15, 92, 181, 0.28), inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    #gameScreen.h2e-theme .game-header h1 {
+      position: relative;
+      z-index: 2;
+      margin: 0 0 8px;
+      color: #ffffff;
+      font-size: clamp(1.14rem, 4.6vw, 1.54rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      text-shadow: 0 2px 6px rgba(8, 42, 92, 0.35);
+    }
+    #gameScreen.h2e-theme .game-header small {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(11, 66, 138, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #f0f8ff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      backdrop-filter: blur(4px);
+    }
+    #gameScreen.h2e-theme .h2e-hero-art {
+      display: block;
+      position: absolute;
+      right: 4px;
+      bottom: -2px;
+      width: clamp(128px, 34vw, 152px);
+      height: auto;
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(8, 42, 92, 0.28));
+    }
+    #gameScreen.h2e-theme .h2e-hero-art svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    #gameScreen.h2e-theme .stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 12px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1.5px solid #dbe7f5;
+      box-shadow: 0 5px 14px rgba(15, 41, 74, 0.08);
+    }
+    #gameScreen.h2e-theme .pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+    }
+    #gameScreen.h2e-theme .pill.user-pill {
+      background: #e8f3ff;
+      border-color: #bfdafe;
+      color: #0b5394;
+    }
+    #gameScreen.h2e-theme .pill.score-pill {
+      background: #fff6d6;
+      border-color: #f8da78;
+      color: #8a5600;
+    }
+    #gameScreen.h2e-theme .pill.score-pill::after {
+      content: " XP";
+      font-weight: 800;
+    }
+    #gameScreen.h2e-theme .pill.streak-pill {
+      background: #fff0e2;
+      border-color: #fdc89a;
+      color: #a33f00;
+    }
+    #gameScreen.h2e-theme .pill.streak-pill::after {
+      content: " Streak";
+      font-weight: 800;
+    }
+    #gameScreen.h2e-theme .pill.correct-pill {
+      background: #e8faee;
+      border-color: #9de5b6;
+      color: #136c33;
+      order: 4;
+    }
+    #gameScreen.h2e-theme #timerWrap {
+      order: 6;
+      background: #f3e8ff;
+      border-color: #c4b5fd;
+      color: #5b21b6;
+    }
+    #gameScreen.h2e-theme .h2e-progress-wrap {
+      display: flex;
+      align-items: center;
+      flex: 1 1 140px;
+      min-width: 120px;
+      order: 5;
+      padding: 2px 6px 2px 4px;
+    }
+    #gameScreen.h2e-theme .h2e-progress-track {
+      position: relative;
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: #e6eef7;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+    #gameScreen.h2e-theme .h2e-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9 0%, #22c55e 40%, #facc15 74%, #fb923c 100%);
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.28);
+    }
+    #gameScreen.h2e-theme .h2e-prog-star {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 16px;
+      line-height: 1;
+      color: #cbd5e1;
+      text-shadow: 0 1px 1px rgba(255,255,255,0.9), 0 0 0 1px #94a3b8;
+      transition: color 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+      pointer-events: none;
+    }
+    #gameScreen.h2e-theme .h2e-prog-star.s1 { left: 33%; }
+    #gameScreen.h2e-theme .h2e-prog-star.s2 { left: 66%; }
+    #gameScreen.h2e-theme .h2e-prog-star.s3 { left: 97%; }
+    #gameScreen.h2e-theme .h2e-prog-star.lit {
+      color: #fbbf24;
+      transform: translate(-50%, -50%) scale(1.18);
+      filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.75));
+      text-shadow: 0 1px 0 #b45309;
+    }
+    #gameScreen.h2e-theme .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px 5px;
+      padding: 10px 9px;
+      margin-bottom: 12px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1.5px solid #dbe7f5;
+      box-shadow: 0 5px 14px rgba(15, 41, 74, 0.07);
+    }
+    #gameScreen.h2e-theme .controls .ctrl-lbl,
+    #gameScreen.h2e-theme .h2e-hide {
+      display: none;
+    }
+    #gameScreen.h2e-theme .h2e-row-break {
+      display: block;
+      flex-basis: 100%;
+      height: 0;
+    }
+    #gameScreen.h2e-theme .controls label {
+      display: inline-flex;
+      margin: 0;
+      min-width: 0;
+    }
+    #gameScreen.h2e-theme .controls .home-btn {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+      font-size: clamp(9.5px, 2.9vw, 12px);
+      font-weight: 800;
+      border-radius: 999px;
+      background: #f8fbff;
+      color: #1e3a5f;
+      border: 1.6px solid #cbd5e1;
+      box-shadow: 0 2px 0 #cbd5e1;
+      white-space: nowrap;
+    }
+    #gameScreen.h2e-theme .controls .home-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+    #gameScreen.h2e-theme .controls select {
+      width: 100%;
+      min-width: 0;
+      padding: 7px 6px;
+      font-size: clamp(9.5px, 2.8vw, 11.8px);
+      font-weight: 800;
+      border-radius: 999px;
+      color: #1e293b;
+      text-overflow: ellipsis;
+      outline: none;
+    }
+    #gameScreen.h2e-theme .controls label:nth-of-type(1) { flex: 0.95 1 0; }
+    #gameScreen.h2e-theme .controls label:nth-of-type(1) select {
+      background: #eff7ff;
+      border: 1.6px solid #60a5fa;
+      color: #1d4ed8;
+    }
+    #gameScreen.h2e-theme .controls label:nth-of-type(2) { flex: 1.6 1 0; }
+    #gameScreen.h2e-theme .controls label:nth-of-type(2) select {
+      background: #fff1f2;
+      border: 1.6px solid #fb7185;
+      color: #be123c;
+    }
+    #gameScreen.h2e-theme .controls label:nth-of-type(3) { flex: 1.32 1 0; }
+    #gameScreen.h2e-theme .controls label:nth-of-type(3) select {
+      background: #f0fdf4;
+      border: 1.6px solid #4ade80;
+      color: #15803d;
+    }
+    #gameScreen.h2e-theme .controls label:nth-of-type(4) { flex: 1.08 1 0; }
+    #gameScreen.h2e-theme .controls label:nth-of-type(4) select {
+      background: #fffbeb;
+      border: 1.6px solid #fbbf24;
+      color: #b45309;
+    }
+    #gameScreen.h2e-theme #speedBtn {
+      flex: 0 0 auto;
+      padding: 7px 8px;
+      font-size: clamp(9.5px, 2.75vw, 11.5px);
+      font-weight: 800;
+      border-radius: 999px;
+      background: #f5f3ff;
+      border: 1.6px solid #a78bfa;
+      color: #6d28d9;
+      box-shadow: 0 2px 0 #ddd6fe;
+      white-space: nowrap;
+    }
+    #gameScreen.h2e-theme .controls button:last-of-type {
+      flex: 0 0 auto;
+      padding: 7px 8px;
+      font-size: clamp(9.5px, 2.75vw, 11.5px);
+      font-weight: 800;
+      border-radius: 999px;
+      background: #f8fafc;
+      border: 1.6px solid #cbd5e1;
+      color: #334155;
+      box-shadow: 0 2px 0 #e2e8f0;
+      white-space: nowrap;
+    }
+    #gameScreen.h2e-theme .q-box {
+      position: relative;
+      padding: 18px 14px 20px 16px;
+      margin-bottom: 12px;
+      border-radius: 22px;
+      border: 2px solid #f5d896;
+      border-left: 2px solid #f5d896;
+      background-color: #fffaf0;
+      background-image: linear-gradient(180deg, #fffdf4 0%, #fff4dc 100%);
+      box-shadow:
+        0 0 0 3px #ffffff,
+        0 8px 20px rgba(217, 154, 42, 0.16),
+        inset 0 2px 0 rgba(255,255,255,0.9);
+      overflow: visible;
+    }
+    #gameScreen.h2e-theme .q-box::before {
+      content: "";
+      position: absolute;
+      inset: -10px -4px -8px -4px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22170%22 viewBox=%220 0 360 170%22 preserveAspectRatio=%22none%22%3E%0A  %3Cg stroke=%22none%22%3E%0A    %3Cpath d=%22M18 6 L21.5 14 L30 14.8 L23.6 20.4 L25.5 29 L18 24.4 L10.5 29 L12.4 20.4 L6 14.8 L14.5 14 Z%22 fill=%22%23fbbf24%22 stroke=%22%23d97706%22 stroke-width=%221%22/%3E%0A    %3Cpath d=%22M340 8 L343.5 16 L352 16.8 L345.6 22.4 L347.5 31 L340 26.4 L332.5 31 L334.4 22.4 L328 16.8 L336.5 16 Z%22 fill=%22%23facc15%22 stroke=%22%23d97706%22 stroke-width=%221%22/%3E%0A    %3Cpath d=%22M16 140 L19 146 L25.5 146.6 L20.7 150.8 L22.2 157 L16 153.6 L9.8 157 L11.3 150.8 L6.5 146.6 L13 146 Z%22 fill=%22%23fbbf24%22 stroke=%22%23d97706%22 stroke-width=%220.9%22/%3E%0A    %3Cpath d=%22M62 8 Q68 2 74 10%22 fill=%22none%22 stroke=%22%23f43f5e%22 stroke-width=%223%22 stroke-linecap=%22round%22 opacity=%220.75%22/%3E%0A    %3Cpath d=%22M292 8 Q299 16 306 6%22 fill=%22none%22 stroke=%22%23a855f7%22 stroke-width=%223%22 stroke-linecap=%22round%22 opacity=%220.7%22/%3E%0A    %3Ccircle cx=%2230%22 cy=%2240%22 r=%222.2%22 fill=%22%2338bdf8%22 opacity=%220.75%22/%3E%0A    %3Ccircle cx=%22326%22 cy=%2244%22 r=%222.4%22 fill=%22%23fb7185%22 opacity=%220.75%22/%3E%0A    %3Ccircle cx=%22282%22 cy=%2224%22 r=%222.0%22 fill=%22%2334d399%22 opacity=%220.75%22/%3E%0A    %3Ccircle cx=%2248%22 cy=%22152%22 r=%222.2%22 fill=%22%2360a5fa%22 opacity=%220.65%22/%3E%0A    %3Cpath d=%22M3 72 Q9 66 11 76%22 fill=%22none%22 stroke=%22%23a855f7%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 opacity=%220.65%22/%3E%0A    %3Cpath d=%22M348 80 Q355 74 357 84%22 fill=%22none%22 stroke=%22%23fb7185%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 opacity=%220.65%22/%3E%0A  %3C/g%3E%0A%3C/svg%3E");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      z-index: 2;
+    }
+    #gameScreen.h2e-theme .tag-row {
+      position: relative;
+      z-index: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    #gameScreen.h2e-theme #qCounter {
+      color: #1e293b;
+      font-size: 0.94rem;
+      font-weight: 900;
+    }
+    #gameScreen.h2e-theme .badge-group {
+      gap: 6px;
+    }
+    #gameScreen.h2e-theme .cls-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #e3f8eb;
+      color: #166534;
+      border: 1px solid #a7f3c1;
+    }
+    #gameScreen.h2e-theme .cls-badge::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+    #gameScreen.h2e-theme .stype-badge {
+      background: #fff0d1;
+      color: #9a4b00;
+      border: 1px solid #fcd591;
+    }
+    #gameScreen.h2e-theme .rule-badge {
+      background: #e8eefe;
+      color: #3730a3;
+      border: 1px solid #c7d6fe;
+    }
+    #gameScreen.h2e-theme .prompt-label {
+      position: relative;
+      z-index: 1;
+      color: #334155;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    #gameScreen.h2e-theme .sentence {
+      position: relative;
+      z-index: 1;
+      color: #0f294a;
+      font-size: clamp(1.28rem, 5.2vw, 1.62rem);
+      font-weight: 900;
+      line-height: 1.38;
+      margin: 6px 0 4px;
+      padding-right: 76px;
+    }
+    #gameScreen.h2e-theme .h2e-speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 3;
+      margin-top: 4px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e3a5f;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.12);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    #gameScreen.h2e-theme .h2e-speak-btn:active {
+      transform: scale(0.92);
+    }
+    #gameScreen.h2e-theme .h2e-speak-btn.speaking {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      animation: h2ePulse 0.7s ease-in-out infinite alternate;
+    }
+    @keyframes h2ePulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.12); }
+    }
+    #gameScreen.h2e-theme .h2e-pencil-art {
+      display: block;
+      position: absolute;
+      right: 4px;
+      bottom: -4px;
+      width: 72px;
+      height: auto;
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 5px rgba(120, 74, 10, 0.18));
+    }
+    #gameScreen.h2e-theme .h2e-pencil-art svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    #gameScreen.h2e-theme .answer-area input[type="text"] {
+      width: 100%;
+      padding: 13px 46px 13px 15px;
+      border-radius: 16px;
+      border: 2px solid #d5e3f4;
+      background: #ffffff;
+      color: #0f294a;
+      font-size: 0.98rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.06), inset 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    #gameScreen.h2e-theme .answer-area input[type="text"]:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+    #gameScreen.h2e-theme .h2e-mic-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    #gameScreen.h2e-theme .h2e-mic-btn.listening {
+      background: #fee2e2;
+      color: #dc2626;
+      animation: h2ePulse 0.6s ease-in-out infinite alternate;
+    }
+    #gameScreen.h2e-theme .action-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 9px 7px;
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1.5px solid #dbe7f5;
+      box-shadow: 0 6px 16px rgba(15, 41, 74, 0.08);
+    }
+    #gameScreen.h2e-theme .action-row .btn {
+      width: 100%;
+      padding: 10px 6px;
+      font-size: clamp(11px, 3.1vw, 13.5px);
+      font-weight: 900;
+      line-height: 1.22;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.45);
+      text-align: center;
+    }
+    #gameScreen.h2e-theme #typeArea .action-row .check-btn {
+      grid-column: span 2;
+      background: linear-gradient(180deg, #4ba3ff 0%, #1d75e8 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.48), 0 4px 0 #1454a8, 0 7px 12px rgba(29,117,232,0.24);
+    }
+    #gameScreen.h2e-theme #typeArea .action-row .hint-btn {
+      grid-column: span 2;
+      background: linear-gradient(180deg, #fde065 0%, #f5b316 100%);
+      color: #5c3a00;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.58), 0 4px 0 #c48406, 0 7px 12px rgba(245,179,22,0.24);
+    }
+    #gameScreen.h2e-theme #typeArea .action-row .show-btn {
+      grid-column: span 2;
+      background: linear-gradient(180deg, #b685ff 0%, #8b5cf6 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.48), 0 4px 0 #6432c4, 0 7px 12px rgba(139,92,246,0.24);
+    }
+    #gameScreen.h2e-theme #typeArea .action-row .prev-btn {
+      grid-column: span 3;
+      background: linear-gradient(180deg, #818cf8 0%, #4f46e5 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 4px 0 #3730a3, 0 7px 12px rgba(79,70,229,0.22);
+    }
+    #gameScreen.h2e-theme #typeArea .action-row .next-btn {
+      grid-column: span 3;
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.48), 0 4px 0 #15803d, 0 7px 12px rgba(22,163,74,0.24);
+    }
+    #gameScreen.h2e-theme #mcqArea .action-row {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    #gameScreen.h2e-theme #mcqArea .action-row .prev-btn {
+      background: linear-gradient(180deg, #818cf8 0%, #4f46e5 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 4px 0 #3730a3;
+    }
+    #gameScreen.h2e-theme #mcqArea .action-row .hint-btn {
+      background: linear-gradient(180deg, #fde065 0%, #f5b316 100%);
+      color: #5c3a00;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.58), 0 4px 0 #c48406;
+    }
+    #gameScreen.h2e-theme #mcqArea .action-row .next-btn {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.48), 0 4px 0 #15803d;
+    }
+    #gameScreen.h2e-theme .action-row .btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+    #gameScreen.h2e-theme .mcq-btn {
+      background: #ffffff;
+      border: 2px solid #d7e4f5;
+      color: #0f294a;
+      box-shadow: 0 4px 0 #dbe7f5;
+    }
+    #gameScreen.h2e-theme .feedback {
+      border-radius: 16px;
+      margin-top: 12px;
+    }
+    #gameScreen.h2e-theme .mistakes-panel {
+      background: #ffffff;
+      border: 1.5px dashed #bfdafe;
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 14px;
+      color: #0f294a;
+    }
+
+    /* B&W toggle respect inside H2E */
+    body.bw.h2e-active,
+    body.bw[data-theme].h2e-active {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #000000 !important;
+    }
+    body.bw #gameScreen.h2e-theme .h2e-hero-art,
+    body.bw #gameScreen.h2e-theme .h2e-pencil-art,
+    body.bw #gameScreen.h2e-theme .q-box::before,
+    body.bw #gameScreen.h2e-theme .h2e-progress-wrap {
+      display: none !important;
+    }
+    body.bw #gameScreen.h2e-theme .game-header > div:first-child {
+      padding: 14px;
+      background: #ffffff !important;
+      background-image: none !important;
+      border: 2px solid #000000 !important;
+      box-shadow: none !important;
+    }
+    body.bw #gameScreen.h2e-theme .game-header h1,
+    body.bw #gameScreen.h2e-theme .game-header small {
+      color: #000000 !important;
+      text-shadow: none !important;
+      background: #ffffff !important;
+      border-color: #000000 !important;
+    }
+    body.bw #gameScreen.h2e-theme .stats,
+    body.bw #gameScreen.h2e-theme .controls,
+    body.bw #gameScreen.h2e-theme .q-box,
+    body.bw #gameScreen.h2e-theme .action-row,
+    body.bw #gameScreen.h2e-theme .btn,
+    body.bw #gameScreen.h2e-theme .controls select,
+    body.bw #gameScreen.h2e-theme .pill,
+    body.bw #gameScreen.h2e-theme .answer-area input[type="text"] {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #000000 !important;
+      border-color: #000000 !important;
+      box-shadow: none !important;
+    }
+    body.bw #gameScreen.h2e-theme .sentence {
+      padding-right: 0 !important;
+      color: #000000 !important;
+    }
+    body.bw #gameScreen.h2e-theme .pill.score-pill::after,
+    body.bw #gameScreen.h2e-theme .pill.streak-pill::after {
+      color: #000000 !important;
+    }
+
     /* ================= PRACTICE GAME SCREEN ================= */
     #gameScreen { display: none; padding: 14px 12px 44px; }
     .app {
@@ -2008,6 +2645,84 @@
         <div>
           <h1 id="gameTitle">JD Coaching — Practice</h1>
           <small><span id="poolCountBadge">0</span> Questions in this Mode</small>
+          <div class="h2e-hero-art" aria-hidden="true">
+  <svg viewBox="0 0 156 124" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="h2eSkin" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffd5b5"/>
+        <stop offset="100%" stop-color="#eba97d"/>
+      </linearGradient>
+      <linearGradient id="h2eHair" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#6e4124"/>
+        <stop offset="100%" stop-color="#3c2110"/>
+      </linearGradient>
+      <linearGradient id="h2eBag" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#38a1f3"/>
+        <stop offset="100%" stop-color="#1966b8"/>
+      </linearGradient>
+      <linearGradient id="h2eOwl" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#b87644"/>
+        <stop offset="100%" stop-color="#7c4720"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="42" cy="116" rx="22" ry="4.5" fill="#0b3c75" opacity="0.28"/>
+    <ellipse cx="106" cy="116" rx="34" ry="5" fill="#0b3c75" opacity="0.28"/>
+    <rect x="78" y="64" width="54" height="44" rx="14" fill="url(#h2eBag)" stroke="#154c8a" stroke-width="1.5"/>
+    <path d="M84 74 C70 68, 62 56, 62 46" fill="none" stroke="#f8fafc" stroke-width="13" stroke-linecap="round"/>
+    <path d="M84 74 C70 68, 62 56, 62 46" fill="none" stroke="#d9e6f5" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+    <circle cx="62" cy="43" r="7.5" fill="url(#h2eSkin)" stroke="#c78358" stroke-width="1"/>
+    <path d="M56 39 C54 34, 57 32, 59 37 M60 36 C60 31, 63 31, 63 36 M64 36 C66 32, 69 33, 67 38" fill="none" stroke="#c78358" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M84 68 L128 68 L131 114 L81 114 Z" fill="#ffffff" stroke="#d2e2f2" stroke-width="1.6"/>
+    <path d="M87 68 L87 104" stroke="#2580e0" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M125 68 L125 104" stroke="#2580e0" stroke-width="6.5" stroke-linecap="round"/>
+    <polygon points="94,68 106,78 99,83 91,71" fill="#edf4fc" stroke="#cbdcf0" stroke-width="1"/>
+    <polygon points="118,68 106,78 113,83 121,71" fill="#edf4fc" stroke="#cbdcf0" stroke-width="1"/>
+    <polygon points="103,74 109,74 108,82 104,82" fill="#1d6fd6"/>
+    <polygon points="104,81 108,81 111,101 106,108 101,101" fill="#1966c4" stroke="#11488f" stroke-width="0.9"/>
+    <path d="M126 76 C138 80, 144 90, 140 97" fill="none" stroke="#f8fafc" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="137" cy="96" r="7" fill="url(#h2eSkin)" stroke="#c78358" stroke-width="1"/>
+    <path d="M137 90 L137 83" stroke="url(#h2eSkin)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M137 90 L137 83" stroke="#c78358" stroke-width="0.9" stroke-linecap="round" opacity="0.5"/>
+    <rect x="99" y="58" width="14" height="12" rx="4" fill="#e59e70"/>
+    <circle cx="77" cy="40" r="6.5" fill="url(#h2eSkin)" stroke="#c78358" stroke-width="1"/>
+    <circle cx="135" cy="40" r="6.5" fill="url(#h2eSkin)" stroke="#c78358" stroke-width="1"/>
+    <ellipse cx="106" cy="40" rx="28" ry="26" fill="url(#h2eSkin)" stroke="#c78358" stroke-width="1.2"/>
+    <path d="M77 36 C75 16, 94 4, 114 7 C129 9, 138 22, 135 37 C129 24, 120 19, 108 21 C96 23, 88 20, 77 36 Z" fill="url(#h2eHair)"/>
+    <path d="M90 13 C100 8, 112 9, 120 14" stroke="#8b5a38" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.65"/>
+    <path d="M89 31 Q95 27 101 31" stroke="#3c2110" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M111 31 Q117 27 123 31" stroke="#3c2110" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="95" cy="40" rx="5.6" ry="6.4" fill="#ffffff"/>
+    <ellipse cx="117" cy="40" rx="5.6" ry="6.4" fill="#ffffff"/>
+    <circle cx="95.8" cy="40.5" r="3.9" fill="#2d1a0f"/>
+    <circle cx="116.2" cy="40.5" r="3.9" fill="#2d1a0f"/>
+    <circle cx="97.3" cy="38.7" r="1.5" fill="#ffffff"/>
+    <circle cx="117.7" cy="38.7" r="1.5" fill="#ffffff"/>
+    <ellipse cx="87" cy="48" rx="4.5" ry="2.6" fill="#ff8f8f" opacity="0.45"/>
+    <ellipse cx="125" cy="48" rx="4.5" ry="2.6" fill="#ff8f8f" opacity="0.45"/>
+    <path d="M97 51 Q106 60 115 51 Z" fill="#ffffff" stroke="#a64b3b" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M99 54.5 Q106 58.5 113 54.5" stroke="#ef6b6b" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="42" cy="90" rx="22" ry="23" fill="url(#h2eOwl)" stroke="#5f3416" stroke-width="1.2"/>
+    <ellipse cx="42" cy="96" rx="14" ry="14" fill="#f7e6c4"/>
+    <path d="M35 93 Q38 96 41 93 M43 93 Q46 96 49 93 M39 101 Q42 104 45 101" stroke="#cf9f68" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M21 82 C13 88, 12 100, 21 104 C25 101, 25 90, 23 82 Z" fill="#76421d" stroke="#532d12" stroke-width="1"/>
+    <path d="M63 82 C71 80, 72 72, 65 69 C61 73, 60 80, 61 88 Z" fill="#8f5429" stroke="#532d12" stroke-width="1"/>
+    <ellipse cx="42" cy="70" rx="20" ry="17" fill="url(#h2eOwl)" stroke="#5f3416" stroke-width="1.2"/>
+    <circle cx="34" cy="70" r="8.2" fill="#fff9e6" stroke="#6f3f1d" stroke-width="1.2"/>
+    <circle cx="50" cy="70" r="8.2" fill="#fff9e6" stroke="#6f3f1d" stroke-width="1.2"/>
+    <circle cx="34.8" cy="70.5" r="4.5" fill="#1e293b"/>
+    <circle cx="49.2" cy="70.5" r="4.5" fill="#1e293b"/>
+    <circle cx="36.2" cy="68.8" r="1.6" fill="#ffffff"/>
+    <circle cx="50.6" cy="68.8" r="1.6" fill="#ffffff"/>
+    <polygon points="38.5,75 45.5,75 42,81" fill="#f59e0b" stroke="#b45309" stroke-width="0.9" stroke-linejoin="round"/>
+    <ellipse cx="35" cy="113" rx="5.5" ry="2.8" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
+    <ellipse cx="49" cy="113" rx="5.5" ry="2.8" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
+    <rect x="31" y="50" width="22" height="7" rx="2" fill="#2c3e58" stroke="#182334" stroke-width="0.9"/>
+    <polygon points="42,40 64,48 42,56 20,48" fill="#3a4f6e" stroke="#1b293d" stroke-width="1" stroke-linejoin="round"/>
+    <circle cx="42" cy="48" r="2" fill="#fbbf24"/>
+    <path d="M42 48 L56 54 L56 62" stroke="#fbbf24" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="56" cy="63" r="2.2" fill="#fbbf24"/>
+  </svg>
+</div>
         </div>
         <div class="jw-home-slot" id="jwHomeSlot"></div>
         <div class="stats">
@@ -2016,11 +2731,19 @@
           <span class="pill streak-pill">🔥 <span id="streak">0</span></span>
           <span class="pill correct-pill">✅ <span id="correctCount">0</span>/<span id="attemptCount">0</span></span>
           <span class="pill" id="timerWrap" style="display:none;">⏱️ <span id="timer">60</span>s</span>
+          <div class="h2e-progress-wrap" id="h2eProgressWrap" aria-hidden="true">
+            <div class="h2e-progress-track">
+              <div class="h2e-progress-fill" id="h2eProgressFill" style="width:0%;"></div>
+              <span class="h2e-prog-star s1" id="h2eStar1">★</span>
+              <span class="h2e-prog-star s2" id="h2eStar2">★</span>
+              <span class="h2e-prog-star s3" id="h2eStar3">★</span>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="controls">
-        <button class="btn home-btn" onclick="goHomeHub()">&larr; Home Menu</button>
+        <button class="btn home-btn" onclick="goHomeHub()">&larr; Home<span class="h2e-hide"> Menu</span></button>
         <label>
           <span class="ctrl-lbl">Level:</span>
           <select id="gameLevelSelect" onchange="syncLevelFromGame()">
@@ -2044,6 +2767,7 @@
             <option value="JUNIOR">Junior World (Step-by-Step H→E)</option>
           </select>
         </label>
+        <span class="h2e-row-break"></span>
         <label>
           <span class="ctrl-lbl">Type:</span>
           <select id="stypeSelect" onchange="qCounter=0;nextQuestion();">
@@ -2133,14 +2857,54 @@
         <div class="prompt-label" id="qPromptLabel">Convert:</div>
         <div class="sentence" id="qText">Loading...</div>
         <div class="sentence-hi" id="qHindi"></div>
+        <button type="button" class="h2e-speak-btn" id="h2eSpeakBtn" onclick="speakQuestionHindi()" title="Listen in Hindi">🔊</button>
+        <div class="h2e-pencil-art" aria-hidden="true">
+  <svg viewBox="0 0 88 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="h2ePBody" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fde047"/>
+        <stop offset="55%" stop-color="#facc15"/>
+        <stop offset="100%" stop-color="#eab308"/>
+      </linearGradient>
+    </defs>
+    <path d="M12 16 L18 22 M74 14 L68 20 M78 32 L72 34" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+    <path d="M26 58 C14 50, 11 40, 14 31" fill="none" stroke="#92400e" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="14" cy="28" r="4.5" fill="#fef3c7" stroke="#92400e" stroke-width="1.4"/>
+    <path d="M62 58 C74 50, 77 40, 74 31" fill="none" stroke="#92400e" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="74" cy="28" r="4.5" fill="#fef3c7" stroke="#92400e" stroke-width="1.4"/>
+    <path d="M36 86 L34 95" stroke="#92400e" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M52 86 L54 95" stroke="#92400e" stroke-width="3.2" stroke-linecap="round"/>
+    <rect x="26" y="10" width="36" height="15" rx="7" fill="#fb7185" stroke="#be123c" stroke-width="1.4"/>
+    <path d="M32 14 Q44 12 52 14" stroke="#fecdd3" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+    <rect x="26" y="22" width="36" height="9" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3"/>
+    <line x1="27" y1="26.5" x2="61" y2="26.5" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="26" y="31" width="36" height="40" rx="2" fill="url(#h2ePBody)" stroke="#ca8a04" stroke-width="1.4"/>
+    <line x1="38" y1="31" x2="38" y2="71" stroke="#eab308" stroke-width="1" opacity="0.5"/>
+    <line x1="50" y1="31" x2="50" y2="71" stroke="#ca8a04" stroke-width="1" opacity="0.4"/>
+    <polygon points="26,71 62,71 44,91" fill="#f8d8a8" stroke="#b47e49" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon points="39,85.5 49,85.5 44,91.5" fill="#334155"/>
+    <ellipse cx="36" cy="48" rx="4.2" ry="5" fill="#1e293b"/>
+    <ellipse cx="52" cy="48" rx="4.2" ry="5" fill="#1e293b"/>
+    <circle cx="37.4" cy="46.2" r="1.5" fill="#ffffff"/>
+    <circle cx="53.4" cy="46.2" r="1.5" fill="#ffffff"/>
+    <ellipse cx="31" cy="54" rx="3.4" ry="2" fill="#fb7185" opacity="0.55"/>
+    <ellipse cx="57" cy="54" rx="3.4" ry="2" fill="#fb7185" opacity="0.55"/>
+    <path d="M36 55 Q44 65 52 55 Z" fill="#9f1239" stroke="#881337" stroke-width="1"/>
+    <path d="M39 59 Q44 62.5 49 59" stroke="#fda4af" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  </svg>
+</div>
       </div>
 
       <div class="answer-area" id="typeArea">
-        <input type="text" id="userInput" placeholder="Type your answer here and press Enter..." onkeydown="if(event.key==='Enter') checkTyped()" />
+        <div class="h2e-input-wrap">
+          <input type="text" id="userInput" placeholder="Type your answer here and press Enter..." onkeydown="if(event.key==='Enter') checkTyped()" />
+          <button type="button" class="h2e-mic-btn" id="h2eMicBtn" onclick="startVoiceInput()" title="Speak Answer">🎙️</button>
+        </div>
         <div class="action-row">
-          <button class="btn" onclick="checkTyped()">✓ Check Answer</button>
+          <button class="btn check-btn" onclick="checkTyped()">✓ Check Answer</button>
           <button class="btn hint-btn" onclick="showHint()">💡 Hint (Formula)</button>
-          <button class="btn sec" onclick="revealAnswer()">👁 Show Answer</button>
+          <button class="btn sec show-btn" onclick="revealAnswer()">👁 Show Answer</button>
+          <button class="btn prev-btn" onclick="prevQuestion()" disabled>&larr; Previous Question</button>
           <button class="btn next-btn" onclick="nextQuestion()">Next Question &rarr;</button>
         </div>
       </div>
@@ -2148,6 +2912,7 @@
       <div id="mcqArea" style="display:none;">
         <div class="mcq-grid" id="mcqGrid"></div>
         <div class="action-row">
+          <button class="btn prev-btn" onclick="prevQuestion()" disabled>&larr; Previous</button>
           <button class="btn hint-btn" onclick="showHint()">💡 Hint (Formula)</button>
           <button class="btn next-btn" onclick="nextQuestion()">Next Question &rarr;</button>
         </div>
@@ -5075,6 +5840,299 @@ if (typeof openArticles === "function") {
     if (jBar) jBar.classList.remove("show");
     if (typeof setJwThemeActive === "function") setJwThemeActive(false);
     _prevOpenArticlesJw(sub);
+  };
+}
+
+
+/* ================= H2E SKY THEME + PROGRESS BAR + AUDIO + QUESTION HISTORY ================= */
+let qHistory = [];
+let qHistIdx = -1;
+const MAX_Q_HISTORY = 100;
+let _restoringHistory = false;
+
+function updateH2eProgress() {
+  const fill = document.getElementById("h2eProgressFill");
+  if (!fill) return;
+  const pct = attemptCount > 0 ? Math.min(100, Math.round((correctCount / attemptCount) * 100)) : 0;
+  fill.style.width = pct + "%";
+  const s1 = document.getElementById("h2eStar1");
+  const s2 = document.getElementById("h2eStar2");
+  const s3 = document.getElementById("h2eStar3");
+  if (s1) s1.classList.toggle("lit", attemptCount >= 1 && pct >= 33);
+  if (s2) s2.classList.toggle("lit", attemptCount >= 2 && pct >= 66);
+  if (s3) s3.classList.toggle("lit", attemptCount >= 3 && pct >= 95);
+}
+
+function setH2eThemeActive(isOn) {
+  document.body.classList.toggle("h2e-active", !!isOn);
+  const gs = document.getElementById("gameScreen");
+  if (gs) gs.classList.toggle("h2e-theme", !!isOn);
+  if (isOn) updateH2eProgress();
+}
+
+function speakQuestionHindi() {
+  const btn = document.getElementById("h2eSpeakBtn");
+  if (!current || !current.q) return;
+  if (!("speechSynthesis" in window)) {
+    showFeedbackHtml("🔊 Is browser mein audio read feature supported nahi hai.", "hint");
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(String(current.q));
+    utter.lang = "hi-IN";
+    utter.rate = 0.9;
+    utter.onstart = () => { if (btn) btn.classList.add("speaking"); };
+    utter.onend = () => { if (btn) btn.classList.remove("speaking"); };
+    utter.onerror = () => { if (btn) btn.classList.remove("speaking"); };
+    window.speechSynthesis.speak(utter);
+  } catch (e) {
+    if (btn) btn.classList.remove("speaking");
+  }
+}
+
+function startVoiceInput() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById("h2eMicBtn");
+  if (!SR) {
+    showFeedbackHtml("🎙️ Voice typing is browser mein supported nahi hai — kripya keyboard se type karein.", "hint");
+    return;
+  }
+  try {
+    const rec = new SR();
+    rec.lang = "en-IN";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onstart = () => { if (btn) btn.classList.add("listening"); };
+    rec.onend = () => { if (btn) btn.classList.remove("listening"); };
+    rec.onerror = () => { if (btn) btn.classList.remove("listening"); };
+    rec.onresult = (ev) => {
+      const text = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+      if (text) {
+        const inp = document.getElementById("userInput");
+        if (inp) { inp.value = text; inp.focus(); }
+      }
+    };
+    rec.start();
+  } catch (e) {
+    if (btn) btn.classList.remove("listening");
+  }
+}
+
+function updatePrevButtons() {
+  const canGoPrev = qHistIdx > 0;
+  document.querySelectorAll(".prev-btn").forEach(btn => {
+    btn.disabled = !canGoPrev;
+  });
+}
+
+function captureQuestionSnapshot() {
+  if (!current) return null;
+  const qTagEl = document.getElementById("qTag");
+  const qPyqEl = document.getElementById("qPyqBadge");
+  const qTextEl = document.getElementById("qText");
+  const qHiEl = document.getElementById("qHindi");
+  const fbEl = document.getElementById("feedback");
+  const inpEl = document.getElementById("userInput");
+  const mcqBtns = Array.from(document.querySelectorAll("#mcqGrid .mcq-btn")).map(b => ({
+    text: b.textContent,
+    cls: b.className,
+    disabled: !!b.disabled
+  }));
+  return {
+    item: Object.assign({}, current),
+    qCounter: qCounter,
+    qCounterText: document.getElementById("qCounter").textContent,
+    qTagText: qTagEl ? qTagEl.textContent : "",
+    qTagDisplay: qTagEl ? qTagEl.style.display : "inline-block",
+    qClassText: document.getElementById("qClassBadge").textContent,
+    qStypeText: document.getElementById("qStypeBadge").textContent,
+    qPyqText: qPyqEl ? qPyqEl.textContent : "",
+    qPyqDisplay: qPyqEl ? qPyqEl.style.display : "none",
+    qPromptText: document.getElementById("qPromptLabel").textContent,
+    qTextHtml: qTextEl ? qTextEl.innerHTML : "",
+    qHiText: qHiEl ? qHiEl.textContent : "",
+    qHiDisplay: qHiEl ? qHiEl.style.display : "none",
+    userInput: inpEl ? inpEl.value : "",
+    answered: !!answeredCurrent,
+    fbHtml: fbEl ? fbEl.innerHTML : "",
+    fbClass: fbEl ? fbEl.className : "feedback",
+    fbDisplay: fbEl ? fbEl.style.display : "none",
+    mcqBtns: mcqBtns
+  };
+}
+
+function restoreQuestionSnapshot(snap) {
+  if (!snap) return;
+  _restoringHistory = true;
+  try {
+    current = Object.assign({}, snap.item);
+    qCounter = snap.qCounter;
+    answeredCurrent = snap.answered;
+    document.getElementById("qCounter").textContent = snap.qCounterText;
+    const qTagEl = document.getElementById("qTag");
+    if (qTagEl) {
+      qTagEl.textContent = snap.qTagText;
+      qTagEl.style.display = snap.qTagDisplay;
+    }
+    document.getElementById("qClassBadge").textContent = snap.qClassText;
+    document.getElementById("qStypeBadge").textContent = snap.qStypeText;
+    const qPyqEl = document.getElementById("qPyqBadge");
+    if (qPyqEl) {
+      qPyqEl.textContent = snap.qPyqText;
+      qPyqEl.style.display = snap.qPyqDisplay;
+    }
+    document.getElementById("qPromptLabel").textContent = snap.qPromptText;
+    document.getElementById("qText").innerHTML = snap.qTextHtml;
+    const qHiEl = document.getElementById("qHindi");
+    if (qHiEl) {
+      qHiEl.textContent = snap.qHiText;
+      qHiEl.style.display = snap.qHiDisplay;
+    }
+    const inpEl = document.getElementById("userInput");
+    if (inpEl) inpEl.value = snap.userInput;
+    const fbEl = document.getElementById("feedback");
+    if (fbEl) {
+      fbEl.innerHTML = snap.fbHtml;
+      fbEl.className = snap.fbClass;
+      fbEl.style.display = snap.fbDisplay;
+    }
+    const style = document.getElementById("styleSelect").value;
+    document.getElementById("typeArea").style.display = style === "TYPE" ? "block" : "none";
+    document.getElementById("mcqArea").style.display = style === "MCQ" ? "block" : "none";
+    if (style === "MCQ") {
+      if (snap.mcqBtns && snap.mcqBtns.length > 0) {
+        const grid = document.getElementById("mcqGrid");
+        grid.innerHTML = "";
+        snap.mcqBtns.forEach(mb => {
+          const b = document.createElement("button");
+          b.className = mb.cls;
+          b.textContent = mb.text;
+          b.disabled = mb.disabled;
+          b.onclick = () => checkMCQ(b, mb.text);
+          grid.appendChild(b);
+        });
+      } else {
+        buildMCQ();
+      }
+    }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  } finally {
+    _restoringHistory = false;
+    updatePrevButtons();
+  }
+}
+
+function prevQuestion() {
+  if (qHistIdx <= 0) return;
+  const curSnap = captureQuestionSnapshot();
+  if (curSnap) qHistory[qHistIdx] = curSnap;
+  qHistIdx--;
+  restoreQuestionSnapshot(qHistory[qHistIdx]);
+}
+
+const _prevUpdateUIStatsH2e = updateUIStats;
+updateUIStats = function() {
+  _prevUpdateUIStatsH2e();
+  updateH2eProgress();
+};
+
+const _prevNextQuestionHist = nextQuestion;
+nextQuestion = function() {
+  if (_restoringHistory) return _prevNextQuestionHist();
+  if (qCounter === 0) {
+    qHistory = [];
+    qHistIdx = -1;
+  } else {
+    if (qHistIdx >= 0 && qHistIdx < qHistory.length) {
+      const curSnap = captureQuestionSnapshot();
+      if (curSnap) qHistory[qHistIdx] = curSnap;
+    }
+    if (qHistIdx < qHistory.length - 1) {
+      qHistIdx++;
+      restoreQuestionSnapshot(qHistory[qHistIdx]);
+      return;
+    }
+    if (qHistIdx >= 0 && qHistory[qHistIdx]) {
+      qCounter = qHistory[qHistIdx].qCounter;
+    }
+  }
+  _prevNextQuestionHist();
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  const newSnap = captureQuestionSnapshot();
+  if (newSnap) {
+    qHistory.push(newSnap);
+    if (qHistory.length > MAX_Q_HISTORY) {
+      qHistory.shift();
+    }
+    qHistIdx = qHistory.length - 1;
+  }
+  updatePrevButtons();
+};
+
+const _prevOpenCatH2e = openCategory;
+openCategory = function(cat, style) {
+  NAR_MODE = false;
+  ART_MODE = false;
+  const nBar = document.getElementById("narDirBar");
+  const aBar = document.getElementById("artDirBar");
+  const vBar = document.getElementById("voiceDirBar");
+  if (nBar) nBar.classList.remove("show");
+  if (aBar) aBar.classList.remove("show");
+  if (vBar) vBar.classList.toggle("show", cat === "AP");
+  setH2eThemeActive(cat === "H2E");
+  _prevOpenCatH2e(cat, style);
+};
+
+const _prevOnCatChangeH2e = onCategoryChange;
+onCategoryChange = function() {
+  const c = document.getElementById("categorySelect").value;
+  setH2eThemeActive(c === "H2E");
+  _prevOnCatChangeH2e();
+};
+
+const _prevOpenJwH2e = openJuniorWorld;
+openJuniorWorld = function() {
+  setH2eThemeActive(false);
+  _prevOpenJwH2e();
+};
+
+const _prevGoHomeHubH2e = goHomeHub;
+goHomeHub = function() {
+  setH2eThemeActive(false);
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  _prevGoHomeHubH2e();
+};
+
+const _prevOpenGamesHubH2e = openGamesHub;
+openGamesHub = function() {
+  setH2eThemeActive(false);
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  _prevOpenGamesHubH2e();
+};
+
+const _prevReplayIntroH2e = replayIntro;
+replayIntro = function() {
+  setH2eThemeActive(false);
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  _prevReplayIntroH2e();
+};
+
+if (typeof openNarration === "function") {
+  const _prevOpenNarrationH2e = openNarration;
+  openNarration = function(dir = "ALL") {
+    setH2eThemeActive(false);
+    const aBar = document.getElementById("artDirBar");
+    if (aBar) aBar.classList.remove("show");
+    _prevOpenNarrationH2e(dir);
+  };
+}
+
+if (typeof openArticles === "function") {
+  const _prevOpenArticlesH2e = openArticles;
+  openArticles = function(sub = "ALL") {
+    setH2eThemeActive(false);
+    _prevOpenArticlesH2e(sub);
   };
 }
 
